@@ -21,8 +21,9 @@ test.describe("Stocks Aero dashboard", () => {
     await expect(page).toHaveURL(/dashboard(\.html)?$/);
 
     await expect(page.locator("#clock-ny")).not.toHaveText("--:--:--");
-    await expect(page.locator("#clock-mel")).not.toHaveText("--:--:--");
-    await expect(page.locator("#clock-sg")).not.toHaveText("--:--:--");
+    await expect(page.locator("#clock-ny-label")).toHaveText(/US (ET|EST|EDT)/);
+    await expect(page.locator("#session-countdown")).not.toContainText("MEL");
+    await expect(page.locator("#session-countdown")).not.toContainText("SGT");
     await expect(page.locator("#market-pill")).toBeVisible();
 
     await page.getByRole("button", { name: "AUD" }).click();

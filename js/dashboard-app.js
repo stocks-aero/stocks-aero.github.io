@@ -14,6 +14,13 @@
   };
 
   const $ = (id) => document.getElementById(id);
+  const TZ_ET = "America/New_York";
+
+  function fmtET(date) {
+    const d = window.StocksAeroMarket.fmtDateTime(date, TZ_ET);
+    const abbr = window.StocksAeroMarket.getETAbbr(date);
+    return `${abbr} ${d}`;
+  }
 
   function fmtMoney(n, currency) {
     const sym = currency === "USD" ? "$" : currency === "AUD" ? "A$" : "S$";
@@ -193,18 +200,15 @@
   function renderCalendar() {
     const el = $("events-calendar");
     if (!el) return;
-    const fmt = window.StocksAeroMarket.fmtDateTime;
     const earn = window.StocksAeroData.EARNINGS.map(
       (e) => `<div class="event-card">
         <div class="event-title">${e.ticker} earnings (${e.when})</div>
-        <div class="event-times tabular-nums">MEL ${fmt(new Date(e.date), "Australia/Melbourne")}<br>
-        SGT ${fmt(new Date(e.date), "Asia/Singapore")}</div></div>`
+        <div class="event-times tabular-nums">${fmtET(new Date(e.date))}</div></div>`
     ).join("");
     const macro = window.StocksAeroData.MACRO.map(
       (e) => `<div class="event-card">
         <div class="event-title">${e.title}</div>
-        <div class="event-times tabular-nums">MEL ${fmt(new Date(e.date), "Australia/Melbourne")}<br>
-        SGT ${fmt(new Date(e.date), "Asia/Singapore")}</div></div>`
+        <div class="event-times tabular-nums">${fmtET(new Date(e.date))}</div></div>`
     ).join("");
     el.innerHTML = earn + macro;
   }
@@ -218,12 +222,11 @@
       sym === "ALL"
         ? items
         : items.filter((n) => n.symbol === sym || sym === "ALL");
-    const melFmt = window.StocksAeroMarket.fmtDateTime;
     el.innerHTML = filtered
       .map(
         (n) => `<article class="news-card">
           <h4>${n.headline}</h4>
-          <div class="news-meta">${n.source} · MEL ${melFmt(new Date(n.datetime), "Australia/Melbourne")}</div>
+          <div class="news-meta">${n.source} · ${fmtET(new Date(n.datetime))}</div>
         </article>`
       )
       .join("");
@@ -239,9 +242,8 @@
     }
     const lu = window.StocksAeroData.getLastUpdated();
     if (updated && lu) {
-      const mel = window.StocksAeroMarket.fmtDateTime(lu, "Australia/Melbourne");
-      const sg = window.StocksAeroMarket.fmtDateTime(lu, "Asia/Singapore");
-      updated.innerHTML = `Last updated — MEL <span class="tabular-nums">${mel}</span> · SGT <span class="tabular-nums">${sg}</span>`;
+      const et = fmtET(lu);
+      updated.innerHTML = `Last updated — <span class="tabular-nums">${et}</span>`;
     } else if (updated) {
       updated.textContent = "Press Refresh to load quotes";
     }
@@ -274,19 +276,13 @@
     const hi = (q.c || 100) * 1.15;
     const lo = (q.c || 100) * 0.82;
     const earnDate = window.StocksAeroData.EARNINGS.find((e) => e.ticker === symbol);
-    const earnMel = earnDate
-      ? window.StocksAeroMarket.fmtDateTime(new Date(earnDate.date), "Australia/Melbourne")
-      : "TBA";
-    const earnSg = earnDate
-      ? window.StocksAeroMarket.fmtDateTime(new Date(earnDate.date), "Asia/Singapore")
-      : "TBA";
+    const earnEt = earnDate ? fmtET(new Date(earnDate.date)) : "TBA";
 
     metrics.innerHTML = `
       <div class="metric-item"><span>52W Range</span>${lo.toFixed(2)} – ${hi.toFixed(2)}</div>
       <div class="metric-item"><span>Market Cap</span>—</div>
       <div class="metric-item"><span>P/E (ttm)</span>—</div>
-      <div class="metric-item"><span>Next Earnings (MEL)</span>${earnMel}</div>
-      <div class="metric-item"><span>Next Earnings (SGT)</span>${earnSg}</div>
+      <div class="metric-item"><span>Next Earnings (ET)</span>${earnEt}</div>
       <div class="metric-item"><span>Last</span>${fmtMoney(q.c || 0, "USD")}</div>`;
 
     const container = $("tv-chart-container");

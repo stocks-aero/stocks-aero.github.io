@@ -1,11 +1,9 @@
 /**
- * US market session logic & tri-clock (NY, Melbourne, Singapore)
+ * US market session logic & Eastern Time clock (America/New_York)
  */
 (function (global) {
   const TZ = {
     ny: "America/New_York",
-    mel: "Australia/Melbourne",
-    sg: "Asia/Singapore",
   };
 
   const fmtTime = (date, tz) =>
@@ -27,6 +25,17 @@
       minute: "2-digit",
       hour12: false,
     }).format(date);
+
+  /** EST / EDT (falls back to ET) for a given instant in US Eastern */
+  function getETAbbr(date = new Date()) {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: TZ.ny,
+      timeZoneName: "short",
+    }).formatToParts(date);
+    const tz = parts.find((p) => p.type === "timeZoneName")?.value;
+    if (tz === "EST" || tz === "EDT") return tz;
+    return "ET";
+  }
 
   /** NY wall-clock parts for a given instant */
   function getNYParts(date = new Date()) {
@@ -126,11 +135,9 @@
   function renderClocks() {
     const now = new Date();
     const elNy = document.getElementById("clock-ny");
-    const elMel = document.getElementById("clock-mel");
-    const elSg = document.getElementById("clock-sg");
+    const elNyLabel = document.getElementById("clock-ny-label");
     if (elNy) elNy.textContent = fmtTime(now, TZ.ny);
-    if (elMel) elMel.textContent = fmtTime(now, TZ.mel);
-    if (elSg) elSg.textContent = fmtTime(now, TZ.sg);
+    if (elNyLabel) elNyLabel.textContent = `US ${getETAbbr(now)}`;
 
     const pill = document.getElementById("market-pill");
     const countdown = document.getElementById("session-countdown");
@@ -143,51 +150,26 @@
       const next = getNextTransition(now);
       const ms = next.at.getTime() - now.getTime();
       const toLabel = sessionLabel(next.toSession);
-      const mel = fmtDateTime(next.at, TZ.mel);
-      const sg = fmtDateTime(next.at, TZ.sg);
+      const etWhen = fmtDateTime(next.at, TZ.ny);
+      const abbr = getETAbbr(next.at);
       countdown.innerHTML = `Next: <strong>${toLabel}</strong> in ${formatCountdown(ms)}<br>
-        <span class="tabular-nums">MEL ${mel} · SGT ${sg}</span>`;
+        <span class="tabular-nums">${abbr} ${etWhen}</span>`;
     }
   }
 
-  /** Timeline: map US sessions on 24h axis per timezone */
+  /** Timeline: US sessions on 24h Eastern Time axis */
   function drawTimeline(svgEl) {
     if (!svgEl) return;
     const w = 900;
-    const h = 120;
+    const h = 72;
     svgEl.setAttribute("viewBox", `0 0 ${w} ${h}`);
     svgEl.innerHTML = "";
-
-    const rows = [
-      { label: "New York", tz: TZ.ny },
-      { label: "Melbourne", tz: TZ.mel },
-      { label: "Singapore", tz: TZ.sg },
-    ];
 
     const usBlocks = [
       { id: "premarket", label: "Pre", startET: 4, endET: 9.5, color: "#6366f1" },
       { id: "regular", label: "Regular", startET: 9.5, endET: 16, color: "#22c55e" },
       { id: "afterhours", label: "AH", startET: 16, endET: 20, color: "#a855f7" },
     ];
-
-    function etHourToUtcDate(etHour, baseDate) {
-      const nyDate = new Intl.DateTimeFormat("en-CA", {
-        timeZone: TZ.ny,
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-      }).format(baseDate);
-      const h = Math.floor(etHour);
-      const m = Math.round((etHour - h) * 60);
-      const isoGuess = `${nyDate}T${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:00`;
-      let candidate = new Date(isoGuess + "Z");
-      for (let offset = -16; offset <= 16; offset++) {
-        const test = new Date(candidate.getTime() + offset * 3600000);
-        const parts = getNYParts(test);
-        if (parts.hour === h && parts.minute === m) return test;
-      }
-      return baseDate;
-    }
 
     function localHourFraction(date, tz) {
       const parts = new Intl.DateTimeFormat("en-US", {
@@ -202,79 +184,57 @@
 
     const now = new Date();
     const ns = "http://www.w3.org/2000/svg";
+    const y = 28;
 
-    rows.forEach((row, ri) => {
-      const y = 28 + ri * 32;
-      const label = document.createElementNS(ns, "text");
-      label.setAttribute("x", "8");
-      label.setAttribute("y", y + 4);
-      label.setAttribute("fill", "#8b95a5");
-      label.setAttribute("font-size", "11");
-      label.textContent = row.label;
-      svgEl.appendChild(label);
+    const label = document.createElementNS(ns, "text");
+    label.setAttribute("x", "8");
+    label.setAttribute("y", y + 4);
+    label.setAttribute("fill", "#8b95a5");
+    label.setAttribute("font-size", "11");
+    label.textContent = `US Eastern (${getETAbbr(now)})`;
+    svgEl.appendChild(label);
 
-      const track = document.createElementNS(ns, "rect");
-      track.setAttribute("x", "100");
-      track.setAttribute("y", y - 8);
-      track.setAttribute("width", w - 110);
-      track.setAttribute("height", "14");
-      track.setAttribute("fill", "#1a1f27");
-      track.setAttribute("rx", "4");
-      svgEl.appendChild(track);
+    const track = document.createElementNS(ns, "rect");
+    track.setAttribute("x", "100");
+    track.setAttribute("y", y - 8);
+    track.setAttribute("width", w - 110);
+    track.setAttribute("height", "14");
+    track.setAttribute("fill", "#1a1f27");
+    track.setAttribute("rx", "4");
+    svgEl.appendChild(track);
 
-      if (row.label === "New York") {
-        usBlocks.forEach((b) => {
-          const x1 = 100 + ((b.startET / 24) * (w - 110));
-          const x2 = 100 + ((b.endET / 24) * (w - 110));
-          const rect = document.createElementNS(ns, "rect");
-          rect.setAttribute("x", x1);
-          rect.setAttribute("y", y - 8);
-          rect.setAttribute("width", Math.max(2, x2 - x1));
-          rect.setAttribute("height", "14");
-          rect.setAttribute("fill", b.color);
-          rect.setAttribute("opacity", "0.75");
-          rect.setAttribute("rx", "3");
-          svgEl.appendChild(rect);
-        });
-      } else {
-        usBlocks.forEach((b) => {
-          const s = etHourToUtcDate(b.startET, now);
-          const e = etHourToUtcDate(b.endET, now);
-          const h1 = localHourFraction(s, row.tz);
-          const h2 = localHourFraction(e, row.tz);
-          const x1 = 100 + ((h1 / 24) * (w - 110));
-          let x2 = 100 + ((h2 / 24) * (w - 110));
-          if (x2 < x1) x2 = 100 + (w - 110);
-          const rect = document.createElementNS(ns, "rect");
-          rect.setAttribute("x", x1);
-          rect.setAttribute("y", y - 8);
-          rect.setAttribute("width", Math.max(2, x2 - x1));
-          rect.setAttribute("height", "14");
-          rect.setAttribute("fill", b.color);
-          rect.setAttribute("opacity", "0.55");
-          rect.setAttribute("rx", "3");
-          svgEl.appendChild(rect);
-        });
-      }
-
-      const nowH = localHourFraction(now, row.tz);
-      const nx = 100 + ((nowH / 24) * (w - 110));
-      const marker = document.createElementNS(ns, "line");
-      marker.setAttribute("x1", nx);
-      marker.setAttribute("x2", nx);
-      marker.setAttribute("y1", y - 14);
-      marker.setAttribute("y2", y + 10);
-      marker.setAttribute("stroke", "#e8ecf1");
-      marker.setAttribute("stroke-width", "2");
-      svgEl.appendChild(marker);
+    usBlocks.forEach((b) => {
+      const x1 = 100 + (b.startET / 24) * (w - 110);
+      const x2 = 100 + (b.endET / 24) * (w - 110);
+      const rect = document.createElementNS(ns, "rect");
+      rect.setAttribute("x", x1);
+      rect.setAttribute("y", y - 8);
+      rect.setAttribute("width", Math.max(2, x2 - x1));
+      rect.setAttribute("height", "14");
+      rect.setAttribute("fill", b.color);
+      rect.setAttribute("opacity", "0.75");
+      rect.setAttribute("rx", "3");
+      svgEl.appendChild(rect);
     });
+
+    const nowH = localHourFraction(now, TZ.ny);
+    const nx = 100 + (nowH / 24) * (w - 110);
+    const marker = document.createElementNS(ns, "line");
+    marker.setAttribute("x1", nx);
+    marker.setAttribute("x2", nx);
+    marker.setAttribute("y1", y - 14);
+    marker.setAttribute("y2", y + 10);
+    marker.setAttribute("stroke", "#e8ecf1");
+    marker.setAttribute("stroke-width", "2");
+    svgEl.appendChild(marker);
 
     const legend = document.createElementNS(ns, "text");
     legend.setAttribute("x", "100");
-    legend.setAttribute("y", "112");
+    legend.setAttribute("y", "64");
     legend.setAttribute("fill", "#8b95a5");
     legend.setAttribute("font-size", "10");
-    legend.textContent = "US Pre-Market (04:00–09:30 ET) · Regular (09:30–16:00) · After-Hours (16:00–20:00) — Now marker per zone";
+    legend.textContent =
+      "US Pre-Market (04:00–09:30 ET) · Regular (09:30–16:00) · After-Hours (16:00–20:00) — Now marker (Eastern)";
     svgEl.appendChild(legend);
   }
 
@@ -292,6 +252,7 @@
     TZ,
     fmtTime,
     fmtDateTime,
+    getETAbbr,
     getSession,
     getNextTransition,
     startClockLoop,

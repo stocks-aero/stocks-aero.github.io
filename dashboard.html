@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Stocks Aero dashboard — US equities for Melbourne & Singapore" />
+  <meta name="description" content="Stocks Aero dashboard — US equities in US Eastern Time" />
   <title>Dashboard — Stocks Aero</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,16 +17,8 @@
 
       <div class="clock-row" aria-live="polite">
         <div class="clock-block">
-          <div class="tz-label">New York</div>
+          <div class="tz-label" id="clock-ny-label">US ET</div>
           <div class="clock-time tabular-nums" id="clock-ny">--:--:--</div>
-        </div>
-        <div class="clock-block">
-          <div class="tz-label">Melbourne</div>
-          <div class="clock-time tabular-nums" id="clock-mel">--:--:--</div>
-        </div>
-        <div class="clock-block">
-          <div class="tz-label">Singapore</div>
-          <div class="clock-time tabular-nums" id="clock-sg">--:--:--</div>
         </div>
         <div class="market-pill-wrap">
           <span class="market-pill" id="market-pill" data-session="closed">Closed</span>
@@ -58,7 +50,7 @@
     <section class="zone-timeline" id="zone-timeline" aria-labelledby="timeline-heading">
       <h2 id="timeline-heading">24-Hour Session Timeline</h2>
       <div class="timeline-canvas-wrap">
-        <svg class="timeline-svg" id="timeline-svg" role="img" aria-label="US market sessions mapped to New York, Melbourne, and Singapore"></svg>
+        <svg class="timeline-svg" id="timeline-svg" role="img" aria-label="US market sessions in US Eastern Time"></svg>
       </div>
     </section>
 
