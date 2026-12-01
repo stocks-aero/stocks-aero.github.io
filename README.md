@@ -14,6 +14,7 @@ Live site: [https://stocks-aero.github.io](https://stocks-aero.github.io) (after
   4. Watchlist & holdings table + overnight rail (gainers/losers/alerts, earnings/macro calendar, news)
   5. Demo data out of the box + optional Finnhub live quotes/news
 - TradingView chart drawer with offline canvas fallback
+- **[Tesla (TSLA) page](tesla.html)** — full TradingView advanced chart, symbol/TA/financials widgets, US session card (MEL/SGT), and interactive TradingView data/API guide with copy-to-clipboard scanner builder (also at `/tesla/`)
 - Watchlist, positions, and price alerts in `localStorage`
 - Currency display: USD / AUD / SGD
 - **[TradingView MCP reference](TradingViewMCP/)** — browse all 38 official TradingView MCP tools (category filters + search); linked from the dashboard header
@@ -61,6 +62,8 @@ Live site: [https://stocks-aero.github.io](https://stocks-aero.github.io) (after
 ```
 index.html          Login
 dashboard.html      Main dashboard
+tesla.html          Tesla (NASDAQ:TSLA) tracking & TradingView API guide
+tesla/index.html    Redirect to tesla.html for /tesla/ on GitHub Pages
 TradingViewMCP/     TradingView MCP capabilities reference (38 tools)
 css/styles.css      Dark terminal theme
 js/auth-config.js   Credential hashes (documented)
@@ -70,6 +73,7 @@ js/market-session.js  Tri-clock, US session math, timeline
 js/data-service.js  Finnhub + demo fallback
 js/watchlist.js     localStorage watchlist/holdings/alerts
 js/dashboard-app.js Dashboard UI orchestration
+js/tesla-app.js     Tesla page chart controls, session card, API builder
 js/tradingview-mcp-tools.js  Generated MCP tool metadata (see scripts/build-mcp-tools-data.mjs)
 js/tradingview-mcp-app.js    MCP reference page UI
 scripts/build-mcp-tools-data.mjs  Regenerate tools JS from TradingViewMCP/tools-schema.json
@@ -90,7 +94,7 @@ npm install
 npm run test:e2e
 ```
 
-Tests cover login, redirect guard, sign-out, clocks, currency toggle, watchlist render, chart drawer, and console error checks.
+Tests cover login, redirect guard, sign-out, clocks, currency toggle, watchlist render, chart drawer, Tesla page (navigation, timezone/interval, API builder, copy), and console error checks.
 
 ## GitHub Pages publishing
 

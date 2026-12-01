@@ -141,14 +141,18 @@
           <td class="tabular-nums">${volPct >= 0 ? "+" : ""}${volPct.toFixed(0)}%</td>
           <td class="tabular-nums">${row.shares ? fmtMoney(posVal, currency) : "—"}</td>
           <td>${alertHtml}</td>
-          <td class="row-actions"><button type="button" data-remove="${row.symbol}" aria-label="Remove">×</button></td>
+          <td class="row-actions">${
+            row.symbol === "TSLA"
+              ? '<a class="btn-ghost btn-tsla-page" href="tesla.html" style="text-decoration:none;font-size:0.75rem;padding:0.25rem 0.5rem">Open TSLA Page</a>'
+              : ""
+          }<button type="button" data-remove="${row.symbol}" aria-label="Remove">×</button></td>
         </tr>`;
       })
       .join("");
 
     tbody.querySelectorAll("tr[data-symbol]").forEach((tr) => {
       tr.addEventListener("click", (e) => {
-        if (e.target.closest("[data-remove]")) return;
+        if (e.target.closest("[data-remove]") || e.target.closest(".btn-tsla-page")) return;
         openDrawer(tr.dataset.symbol);
       });
     });
@@ -265,6 +269,23 @@
     const row = window.StocksAeroWatchlist.load().find((r) => r.symbol === symbol);
     const q = state.quotes[symbol] || window.StocksAeroData.DEMO_QUOTES[symbol] || {};
     $("drawer-title").textContent = `${symbol} — ${row?.name || symbol}`;
+    const drawerHead = $("drawer-title")?.parentElement;
+    let tslaLink = $("drawer-tsla-link");
+    if (symbol === "TSLA") {
+      if (!tslaLink && drawerHead) {
+        tslaLink = document.createElement("a");
+        tslaLink.id = "drawer-tsla-link";
+        tslaLink.className = "btn-primary drawer-tsla-btn";
+        tslaLink.href = "tesla.html";
+        tslaLink.textContent = "Open TSLA Page";
+        tslaLink.style.cssText = "text-decoration:none;font-size:0.8rem;padding:0.35rem 0.75rem;margin-right:0.5rem";
+        drawerHead.insertBefore(tslaLink, $("drawer-close"));
+      } else if (tslaLink) {
+        tslaLink.hidden = false;
+      }
+    } else if (tslaLink) {
+      tslaLink.hidden = true;
+    }
     $("drawer-shares").value = row?.shares || 0;
     $("drawer-avg").value = row?.avgCost || 0;
     $("drawer-alert-above").value = row?.alertAbove ?? "";
