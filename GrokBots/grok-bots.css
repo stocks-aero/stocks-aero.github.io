@@ -282,6 +282,61 @@
   line-height: 1.3;
 }
 
+.grok-title-link {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.grok-title-link:hover {
+  color: var(--accent);
+  border-bottom-color: rgba(59, 130, 246, 0.45);
+  text-decoration: none;
+}
+
+.grok-card.has-guide {
+  border-color: rgba(59, 130, 246, 0.28);
+}
+
+.badge-guide {
+  background: rgba(59, 130, 246, 0.14);
+  color: #93c5fd;
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.grok-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.btn-read-guide {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  background: transparent;
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-read-guide:hover {
+  background: rgba(59, 130, 246, 0.12);
+  text-decoration: none;
+  color: #bfdbfe;
+}
+
+.grok-chips.guide-filter button[data-guide="guides"].active {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(59, 130, 246, 0.5);
+  color: #93c5fd;
+}
+
 .grok-author {
   display: inline-block;
   margin-top: 0.2rem;
@@ -382,6 +437,159 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Bot guide subpages */
+.grok-guide-main {
+  max-width: 820px;
+}
+
+.grok-breadcrumb {
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
+}
+
+.grok-breadcrumb a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.grok-breadcrumb a:hover {
+  color: var(--accent);
+}
+
+.grok-guide-hero h1 {
+  margin: 0.35rem 0 0.5rem;
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  line-height: 1.25;
+}
+
+.grok-guide-kicker {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.grok-guide-meta {
+  margin: 0 0 0.75rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.grok-guide-mode {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.badge-mode-lg {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.55rem;
+}
+
+.badge-focus {
+  background: rgba(59, 130, 246, 0.12);
+  color: #93c5fd;
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.grok-risk-banner {
+  margin: 0 0 0.85rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.1);
+  color: #fecaca;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.grok-guide-blurb {
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.grok-guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.btn-guide-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+  text-decoration: none;
+}
+
+.btn-guide-secondary:hover {
+  border-color: #3d4a5c;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.grok-guide-section {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.grok-guide-section h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.05rem;
+}
+
+.grok-guide-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.grok-guide-list li + li {
+  margin-top: 0.45rem;
+}
+
+.grok-transparency {
+  margin-top: 0.75rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.grok-related-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.grok-related-list li + li {
+  margin-top: 0.4rem;
+}
+
+.grok-related-list a {
+  font-weight: 500;
+}
+
+.grok-related-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-left: 0.35rem;
+}
+
+.grok-muted {
+  color: var(--text-muted);
+  font-size: 0.88rem;
 }
 
 @media (max-width: 640px) {
