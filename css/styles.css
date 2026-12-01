@@ -1178,6 +1178,312 @@ select {
   text-align: center;
 }
 
+/* —— Tesla (TSLA) page —— */
+.site-switch a.btn-ghost.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tesla-main {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2.5rem;
+}
+
+.tesla-hero {
+  margin-bottom: 1.25rem;
+  padding: 1.25rem 1.35rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.tesla-hero h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.4rem;
+}
+
+.tesla-symbol {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.tesla-hero-lead {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  max-width: 72ch;
+}
+
+.tesla-chart-panel .tesla-chart-wrap {
+  height: min(72vh, 640px);
+  min-height: 420px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius);
+  margin-top: 0.75rem;
+}
+
+.tesla-chart-head {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.65rem;
+}
+
+.chart-control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+}
+
+.control-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.filter-tabs.compact button {
+  padding: 0.3rem 0.55rem;
+  font-size: 0.75rem;
+}
+
+.study-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.study-toggles label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.offline-notice {
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.82rem;
+  color: var(--warning);
+  background: rgba(245, 158, 11, 0.1);
+  border-radius: 6px;
+}
+
+.tesla-chart-fallback {
+  min-height: 280px;
+  margin-top: 0.75rem;
+}
+
+.tesla-widgets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.tesla-widget-panel h3 {
+  margin: 0 0 0.65rem;
+  font-size: 0.95rem;
+}
+
+.tesla-financials-panel {
+  grid-column: 1 / -1;
+}
+
+.session-hint {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.tsla-session-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.session-card-row {
+  padding: 0.65rem 0.75rem;
+  background: var(--bg-elevated);
+  border-radius: 6px;
+  border: 1px solid transparent;
+}
+
+.session-card-row.session-active {
+  border-color: var(--accent);
+}
+
+.session-card-title {
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 0.35rem;
+}
+
+.session-et {
+  font-weight: 400;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.session-card-times {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.session-card-times span {
+  color: var(--text);
+  font-weight: 600;
+  margin-right: 0.25rem;
+}
+
+.widget-fallback {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.tesla-guide {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.tesla-guide > h2 {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+}
+
+.guide-callout {
+  padding: 1rem 1.1rem;
+  margin-bottom: 1.25rem;
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.guide-block {
+  margin-bottom: 1.75rem;
+}
+
+.guide-block h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.guide-block p {
+  margin: 0 0 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  max-width: 75ch;
+}
+
+.guide-steps {
+  margin: 0 0 0.75rem;
+  padding-left: 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.guide-foot {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.code-block {
+  margin: 0.75rem 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.code-block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.45rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.btn-copy {
+  font-size: 0.72rem;
+  padding: 0.2rem 0.55rem;
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.builder-tf-label {
+  display: block;
+  margin: 0.5rem 0 0.35rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+#builder-timeframe {
+  padding: 0.4rem 0.55rem;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.builder-field-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.builder-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.tradingview-widget-container {
+  min-height: 120px;
+}
+
+.row-actions .btn-tsla-page {
+  margin-right: 0.35rem;
+  white-space: nowrap;
+}
+
+.drawer-tsla-btn {
+  flex-shrink: 0;
+}
+
+.drawer-header {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 @media (max-width: 640px) {
   .header-inner {
     flex-direction: column;
@@ -1190,5 +1496,13 @@ select {
 
   .mcp-tools-grid {
     grid-template-columns: 1fr;
+  }
+
+  .tesla-widgets-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tesla-financials-panel {
+    grid-column: auto;
   }
 }

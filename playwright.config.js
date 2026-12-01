@@ -8,7 +8,7 @@ export default defineConfig({
     headless: true,
   },
   webServer: {
-    command: "npx --yes serve -l 4173 .",
+    command: "npx --yes http-server . -p 4173 -c-1 --silent",
     url: "http://127.0.0.1:4173",
     reuseExistingServer: true,
   },
