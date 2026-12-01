@@ -2,6 +2,8 @@
   "name": "stocks-aero-dashboard",
   "private": true,
   "scripts": {
+    "build:moomoo-mcp": "node scripts/build-moomoo-mcp-tools-data.mjs",
+    "build:mcp-tools": "node scripts/build-mcp-tools-data.mjs",
     "test:e2e": "playwright test",
     "serve": "npx --yes serve -l 4173 ."
   },
