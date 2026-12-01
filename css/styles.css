@@ -858,6 +858,272 @@ select {
   border: 0;
 }
 
+/* —— TradingView MCP reference —— */
+.mcp-page .dash-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.mcp-page .brand-mini a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mcp-page .brand-mini a:hover {
+  color: var(--accent);
+}
+
+.header-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.header-nav a.btn-ghost {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mcp-hero {
+  margin-bottom: 1.25rem;
+  padding: 1.25rem 1.35rem;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.mcp-hero h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.mcp-hero-lead {
+  margin: 0 0 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  max-width: 72ch;
+}
+
+.mcp-server-url {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--accent);
+  word-break: break-all;
+}
+
+.mcp-category-counts {
+  margin-top: 0.65rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.mcp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.mcp-search-wrap {
+  flex: 1 1 220px;
+  max-width: 420px;
+}
+
+.mcp-search-wrap input {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+}
+
+.mcp-search-wrap input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+  border-color: var(--accent);
+}
+
+.mcp-visible-count {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+#mcp-category-tabs.filter-tabs {
+  margin-bottom: 1rem;
+}
+
+#mcp-category-tabs button {
+  max-width: 100%;
+}
+
+.mcp-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1rem;
+}
+
+.mcp-tools-grid[data-empty="true"]::after {
+  content: "No tools match your search or filter.";
+  grid-column: 1 / -1;
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--bg-panel);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+.mcp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1rem 1.1rem;
+}
+
+.mcp-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.mcp-card-category {
+  margin: 0;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.mcp-card-title {
+  margin: 0.15rem 0 0;
+  font-size: 1.02rem;
+}
+
+.mcp-tool-id {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.25rem 0.45rem;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: #93c5fd;
+  word-break: break-all;
+}
+
+.mcp-summary {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.mcp-details {
+  font-size: 0.85rem;
+}
+
+.mcp-details summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.mcp-param-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.mcp-param-list li {
+  margin-bottom: 0.45rem;
+}
+
+.mcp-param-name {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.mcp-badge {
+  display: inline-block;
+  margin: 0 0.35rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  vertical-align: middle;
+}
+
+.mcp-badge.req {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+.mcp-badge.opt {
+  background: rgba(100, 116, 139, 0.25);
+  color: var(--text-muted);
+}
+
+.mcp-param-desc {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.mcp-notes h4,
+.mcp-example h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.mcp-notes ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.82rem;
+  color: var(--warning);
+}
+
+.mcp-example {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.mcp-example-text {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.mcp-muted {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.mcp-foot {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
 @media (max-width: 640px) {
   .header-inner {
     flex-direction: column;
@@ -866,5 +1132,9 @@ select {
 
   .watch-table {
     font-size: 0.75rem;
+  }
+
+  .mcp-tools-grid {
+    grid-template-columns: 1fr;
   }
 }

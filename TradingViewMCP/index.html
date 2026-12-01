@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="TradingView official MCP server — all 38 tools for market data, screeners, Pine, watchlists, and alerts." />
+  <title>TradingView MCP — Stocks Aero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body class="mcp-page">
+  <header class="dash-header">
+    <div class="header-inner">
+      <div class="brand-mini"><a href="../dashboard.html">Stocks Aero</a></div>
+      <nav class="header-nav" aria-label="Site">
+        <a class="btn-ghost" href="../dashboard.html">Dashboard</a>
+        <a class="btn-ghost" href="../GrokBots/">Grok Bots</a>
+        <a class="btn-ghost" href="../index.html">Sign in</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <section class="mcp-hero" aria-labelledby="mcp-heading">
+      <h1 id="mcp-heading">TradingView MCP capabilities</h1>
+      <p class="mcp-hero-lead">
+        Reference for every tool exposed by TradingView’s official Model Context Protocol server.
+        Connect MCP-aware assistants (e.g. Cursor) to live quotes, screeners, macro data, Pine Script, watchlists, and alerts
+        while you research US equities alongside the Stocks Aero dashboard.
+      </p>
+      <p class="mcp-server-url" id="mcp-server-link">https://mcp.tradingview.com/mcp</p>
+      <p class="mcp-category-counts" id="mcp-category-counts" aria-live="polite">Loading…</p>
+    </section>
+
+    <nav class="filter-tabs" id="mcp-category-tabs" role="tablist" aria-label="Filter by category"></nav>
+
+    <div class="mcp-toolbar">
+      <div class="mcp-search-wrap">
+        <label class="sr-only" for="mcp-search">Search capabilities</label>
+        <input type="search" id="mcp-search" placeholder="Search tools, parameters, examples…" autocomplete="off" />
+      </div>
+      <p class="mcp-visible-count" id="mcp-visible-count" aria-live="polite"></p>
+    </div>
+
+    <div class="mcp-tools-grid" id="mcp-tools-grid" data-empty="false"></div>
+
+    <footer class="mcp-foot">
+      Schema source: <code>TradingViewMCP/tools-schema.json</code> ·
+      <a href="https://www.tradingview.com/">TradingView</a> ·
+      <a href="../dashboard.html">Back to dashboard</a>
+    </footer>
+  </main>
+
+  <script src="../js/tradingview-mcp-tools.js"></script>
+  <script src="../js/tradingview-mcp-app.js"></script>
+</body>
+</html>

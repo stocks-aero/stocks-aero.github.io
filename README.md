@@ -16,6 +16,7 @@ Live site: [https://stocks-aero.github.io](https://stocks-aero.github.io) (after
 - TradingView chart drawer with offline canvas fallback
 - Watchlist, positions, and price alerts in `localStorage`
 - Currency display: USD / AUD / SGD
+- **[TradingView MCP reference](TradingViewMCP/)** — browse all 38 official TradingView MCP tools (category filters + search); linked from the dashboard header
 
 ## Default credentials (demo)
 
@@ -60,6 +61,7 @@ Live site: [https://stocks-aero.github.io](https://stocks-aero.github.io) (after
 ```
 index.html          Login
 dashboard.html      Main dashboard
+TradingViewMCP/     TradingView MCP capabilities reference (38 tools)
 css/styles.css      Dark terminal theme
 js/auth-config.js   Credential hashes (documented)
 js/auth.js          Session + Web Crypto helpers
@@ -68,6 +70,9 @@ js/market-session.js  Tri-clock, US session math, timeline
 js/data-service.js  Finnhub + demo fallback
 js/watchlist.js     localStorage watchlist/holdings/alerts
 js/dashboard-app.js Dashboard UI orchestration
+js/tradingview-mcp-tools.js  Generated MCP tool metadata (see scripts/build-mcp-tools-data.mjs)
+js/tradingview-mcp-app.js    MCP reference page UI
+scripts/build-mcp-tools-data.mjs  Regenerate tools JS from TradingViewMCP/tools-schema.json
 tests/              Playwright smoke tests
 ```
 
