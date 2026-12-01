@@ -1,0 +1,11 @@
+{
+  "name": "stocks-aero-dashboard",
+  "private": true,
+  "scripts": {
+    "test:e2e": "playwright test",
+    "serve": "npx --yes serve -l 4173 ."
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

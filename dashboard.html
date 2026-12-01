@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Stocks Aero dashboard — US equities for Melbourne & Singapore" />
+  <title>Dashboard — Stocks Aero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="dash-header" id="zone-header">
+    <div class="header-inner">
+      <div class="brand-mini">Stocks Aero</div>
+
+      <div class="clock-row" aria-live="polite">
+        <div class="clock-block">
+          <div class="tz-label">New York</div>
+          <div class="clock-time tabular-nums" id="clock-ny">--:--:--</div>
+        </div>
+        <div class="clock-block">
+          <div class="tz-label">Melbourne</div>
+          <div class="clock-time tabular-nums" id="clock-mel">--:--:--</div>
+        </div>
+        <div class="clock-block">
+          <div class="tz-label">Singapore</div>
+          <div class="clock-time tabular-nums" id="clock-sg">--:--:--</div>
+        </div>
+        <div class="market-pill-wrap">
+          <span class="market-pill" id="market-pill" data-session="closed">Closed</span>
+          <div class="session-countdown tabular-nums" id="session-countdown">—</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="search-add">
+          <label class="sr-only" for="ticker-search">Add ticker</label>
+          <input type="text" id="ticker-search" placeholder="Ticker" maxlength="8" />
+          <button type="button" class="btn-ghost" id="add-ticker-btn">Add</button>
+        </div>
+        <div class="currency-toggle" role="group" aria-label="Display currency">
+          <button type="button" data-currency="USD">USD</button>
+          <button type="button" data-currency="AUD">AUD</button>
+          <button type="button" data-currency="SGD">SGD</button>
+        </div>
+        <button type="button" class="btn-ghost" id="btn-settings">API Settings</button>
+        <button type="button" class="btn-ghost" id="btn-sign-out">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <section class="zone-timeline" id="zone-timeline" aria-labelledby="timeline-heading">
+      <h2 id="timeline-heading">24-Hour Session Timeline</h2>
+      <div class="timeline-canvas-wrap">
+        <svg class="timeline-svg" id="timeline-svg" role="img" aria-label="US market sessions mapped to New York, Melbourne, and Singapore"></svg>
+      </div>
+    </section>
+
+    <section id="zone-kpi" aria-label="Market pulse and FX">
+      <div class="kpi-strip" id="kpi-strip"></div>
+    </section>
+
+    <section class="workspace" id="zone-workspace">
+      <div class="panel" id="watchlist-panel">
+        <div class="panel-head">
+          <h2 style="margin:0;font-size:1rem">Watchlist &amp; Holdings</h2>
+          <div class="filter-tabs" role="tablist">
+            <button type="button" class="active" data-filter="all">All</button>
+            <button type="button" data-filter="tech">Tech / AI</button>
+            <button type="button" data-filter="etf">ETFs</button>
+            <button type="button" data-filter="holdings">Holdings</button>
+            <button type="button" data-filter="alerts">Alerts</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="watch-table tabular-nums">
+            <thead>
+              <tr>
+                <th data-sort="symbol">Ticker</th>
+                <th data-sort="price">Last</th>
+                <th data-sort="change">Regular %</th>
+                <th>Extended %</th>
+                <th>Day range</th>
+                <th data-sort="volume">Vol vs avg</th>
+                <th data-sort="value">Position</th>
+                <th>Alert</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="watchlist-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="panel" id="rail-panel">
+        <div class="rail-section">
+          <h3>While You Slept</h3>
+          <p style="margin:0 0 0.35rem;font-size:0.75rem;color:var(--text-muted)">Top gainers</p>
+          <ul class="overnight-list" id="overnight-gainers"></ul>
+          <p style="margin:0.75rem 0 0.35rem;font-size:0.75rem;color:var(--text-muted)">Top losers</p>
+          <ul class="overnight-list" id="overnight-losers"></ul>
+          <p style="margin:0.75rem 0 0.35rem;font-size:0.75rem;color:var(--text-muted)">Triggered alerts</p>
+          <ul class="overnight-list" id="overnight-alerts"></ul>
+        </div>
+        <div class="rail-section">
+          <h3>US Earnings &amp; Macro</h3>
+          <div id="events-calendar"></div>
+        </div>
+        <div class="rail-section">
+          <h3>Ticker News</h3>
+          <div class="news-filter">
+            <label class="sr-only" for="news-filter">Filter news</label>
+            <select id="news-filter">
+              <option value="ALL">All watchlist</option>
+              <option value="NVDA">NVDA</option>
+              <option value="AAPL">AAPL</option>
+              <option value="MSFT">MSFT</option>
+              <option value="TSLA">TSLA</option>
+              <option value="SPY">SPY</option>
+            </select>
+          </div>
+          <div id="news-feed"></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="data-bar" id="zone-data" aria-label="Data mode and refresh">
+      <div>
+        <span class="data-mode-badge demo" id="data-mode-badge">DEMO / FALLBACK</span>
+        <span id="last-updated" style="margin-left:0.75rem"></span>
+      </div>
+      <button type="button" class="btn-ghost" id="btn-refresh">Refresh quotes</button>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="settings-modal" role="dialog" aria-labelledby="settings-title" aria-modal="true">
+    <div class="modal">
+      <h2 id="settings-title">API Settings</h2>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-top:0">
+        Optional <a href="https://finnhub.io/register" target="_blank" rel="noopener">Finnhub</a> API key (stored in this browser only).
+      </p>
+      <label for="finnhub-key">Finnhub API key</label>
+      <input type="password" id="finnhub-key" autocomplete="off" />
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="settings-close">Cancel</button>
+        <button type="button" class="btn-primary" id="settings-save" style="width:auto;padding:0.5rem 1.25rem">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="ticker-drawer" aria-labelledby="drawer-title">
+    <div class="drawer-header">
+      <h2 id="drawer-title" style="margin:0;font-size:1.1rem">—</h2>
+      <button type="button" class="btn-ghost" id="drawer-close">Close</button>
+    </div>
+    <div class="drawer-body">
+      <div class="chart-container">
+        <div id="tv-chart-container" style="height:100%"></div>
+        <div class="chart-fallback" id="chart-fallback" style="display:none">
+          <canvas id="fallback-canvas"></canvas>
+          <p id="fallback-label" style="text-align:center;color:var(--text-muted);font-size:0.85rem"></p>
+        </div>
+      </div>
+      <div class="metrics-grid tabular-nums" id="drawer-metrics"></div>
+      <div class="drawer-form">
+        <label for="drawer-shares">Shares held</label>
+        <input type="number" id="drawer-shares" min="0" step="any" />
+        <label for="drawer-avg">Average cost (USD)</label>
+        <input type="number" id="drawer-avg" min="0" step="any" />
+        <label for="drawer-alert-above">Alert above (USD)</label>
+        <input type="number" id="drawer-alert-above" step="any" />
+        <label for="drawer-alert-below">Alert below (USD)</label>
+        <input type="number" id="drawer-alert-below" step="any" />
+        <button type="button" class="btn-primary" id="drawer-save" style="width:100%;margin-top:0.5rem">Save position &amp; alerts</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="js/auth-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/market-session.js"></script>
+  <script src="js/data-service.js"></script>
+  <script src="js/watchlist.js"></script>
+  <script src="https://s3.tradingview.com/tv.js" async></script>
+  <script src="js/dashboard-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Stocks Aero — US stock tracking for Melbourne & Singapore investors" />
+  <title>Sign in — Stocks Aero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="login-page">
+  <main class="login-card" aria-labelledby="login-heading">
+    <header class="login-brand">
+      <h1 id="login-heading">Stocks Aero</h1>
+      <p>US markets · Melbourne &amp; Singapore time</p>
+    </header>
+
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <div class="input-wrap">
+          <input type="text" id="username" name="username" autocomplete="username" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="password" name="password" autocomplete="current-password" required />
+          <button type="button" class="toggle-pw" id="toggle-pw" aria-pressed="false" aria-label="Toggle password visibility">Show</button>
+        </div>
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="remember" name="remember" />
+        <label for="remember">Keep me signed in</label>
+      </div>
+      <button type="submit" class="btn-primary" id="login-submit">Sign in</button>
+      <div id="login-error" class="form-error" role="alert"></div>
+    </form>
+
+    <p class="login-footnote">Demo: <code>admin</code> / <code>StocksAero2026!</code> — see README to rotate credentials.</p>
+  </main>
+
+  <script src="js/auth-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
