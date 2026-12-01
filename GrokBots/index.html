@@ -30,7 +30,8 @@
       <h1>315 trading Grok Bots in one directory</h1>
       <p class="grok-lede">
         Trading desks, backtesters, risk managers, prediction-market and options bots, stock and crypto scanners,
-        plus the news, macro, and AI-news bots traders actually use. Each card links to the official
+        plus the news, macro, and AI-news bots traders actually use. Stock and equity bots include
+        <strong>full explanation guides</strong> on this site (137 bots); every card still links to the official
         <strong>x.ai</strong> “Add to Grok Bot” page so you can try a bot in one tap.
       </p>
       <p class="grok-attribution">
@@ -114,6 +115,10 @@
           <button type="button" data-mode="P" aria-pressed="false">Paper trading</button>
           <button type="button" data-mode="A" aria-pressed="false">You approve</button>
           <button type="button" data-mode="T" aria-pressed="false">Real trades</button>
+        </div>
+        <div class="grok-chips guide-filter" id="grok-guide-chips" role="group" aria-label="Filter by explanation guide">
+          <button type="button" class="active" data-guide="all" aria-pressed="true">All bots</button>
+          <button type="button" data-guide="guides" aria-pressed="false">Stock guides only <span class="tabular-nums" id="grok-guide-count">137</span></button>
         </div>
       </div>
       <ul class="grok-list" id="grok-bot-list" aria-label="Grok Bot cards"></ul>

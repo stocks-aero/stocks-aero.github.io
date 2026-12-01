@@ -1,0 +1,968 @@
+{
+  "generatedAt": "2026-12-01T13:00:06.736Z",
+  "source": "https://hft.md/grok-bots/#list",
+  "guideCount": 137,
+  "byBotId": {
+    "lFHHv5ywd-IQRxQV7Vder": {
+      "slug": "strategy-lab",
+      "stockFocus": "Backtesting",
+      "name": "Strategy Lab",
+      "url": "https://x.ai/bot/lFHHv5ywd-IQRxQV7Vder"
+    },
+    "TolT21zChD6bYj0ZEA7pE": {
+      "slug": "quant-backtest-lab",
+      "stockFocus": "Backtesting",
+      "name": "Quant Backtest Lab · 量化回测台",
+      "url": "https://x.ai/bot/TolT21zChD6bYj0ZEA7pE"
+    },
+    "59E4HVpZ7VlukrgkCDqnf": {
+      "slug": "edgar",
+      "stockFocus": "Filings & Insiders",
+      "name": "Edgar",
+      "url": "https://x.ai/bot/59E4HVpZ7VlukrgkCDqnf"
+    },
+    "BrNtGdBpIkprn_Nr8Hy4f": {
+      "slug": "equity-floor",
+      "stockFocus": "Full trading desks",
+      "name": "Equity Floor",
+      "url": "https://x.ai/bot/BrNtGdBpIkprn_Nr8Hy4f"
+    },
+    "O9GVEhA_dlBr1uxomyy8L": {
+      "slug": "alpaca",
+      "stockFocus": "Equity Options",
+      "name": "Alpaca",
+      "url": "https://x.ai/bot/O9GVEhA_dlBr1uxomyy8L"
+    },
+    "v-wtDQ7dpFXNzd1P9Hz9a": {
+      "slug": "options-desk-chief",
+      "stockFocus": "Equity Options",
+      "name": "Options Desk Chief",
+      "url": "https://x.ai/bot/v-wtDQ7dpFXNzd1P9Hz9a"
+    },
+    "s8D5AA4QaeGe-c5peTxz9": {
+      "slug": "shadow-signal",
+      "stockFocus": "General equity research",
+      "name": "Shadow Signal",
+      "url": "https://x.ai/bot/s8D5AA4QaeGe-c5peTxz9"
+    },
+    "wwl0H_pZIaZOinxuT7VcR": {
+      "slug": "stonkie",
+      "stockFocus": "General equity research",
+      "name": "Stonkie",
+      "url": "https://x.ai/bot/wwl0H_pZIaZOinxuT7VcR"
+    },
+    "_IfsM7j6azkC8f1bkwocM": {
+      "slug": "robinhood-agentic-desk",
+      "stockFocus": "General equity research",
+      "name": "Robinhood Agentic Desk",
+      "url": "https://x.ai/bot/_IfsM7j6azkC8f1bkwocM"
+    },
+    "y73FMiyQPFY_IdrbckyFj": {
+      "slug": "wire",
+      "stockFocus": "Full trading desks",
+      "name": "Wire",
+      "url": "https://x.ai/bot/y73FMiyQPFY_IdrbckyFj"
+    },
+    "mJ6Ul7sJykXp0sGRHy1b4": {
+      "slug": "kpi-data-room",
+      "stockFocus": "Fundamentals & Valuation",
+      "name": "KPI Data Room",
+      "url": "https://x.ai/bot/mJ6Ul7sJykXp0sGRHy1b4"
+    },
+    "-1jDLDwW_6HvtXCXwQF3V": {
+      "slug": "market-morning",
+      "stockFocus": "News & sentiment",
+      "name": "Market Morning",
+      "url": "https://x.ai/bot/-1jDLDwW_6HvtXCXwQF3V"
+    },
+    "a10zTknoDfcxpxN9XhSmy": {
+      "slug": "options-desk",
+      "stockFocus": "Equity Options",
+      "name": "Options Desk",
+      "url": "https://x.ai/bot/a10zTknoDfcxpxN9XhSmy"
+    },
+    "hsP8X6sbzyqEaVeX65C-z": {
+      "slug": "stock-market-portfolio-manager",
+      "stockFocus": "Full trading desks",
+      "name": "Stock Market Portfolio Manager",
+      "url": "https://x.ai/bot/hsP8X6sbzyqEaVeX65C-z"
+    },
+    "YbX8HTAePBjwpwP05CVJS": {
+      "slug": "theta-vantage-desk",
+      "stockFocus": "Equity Options",
+      "name": "Theta Vantage Desk",
+      "url": "https://x.ai/bot/YbX8HTAePBjwpwP05CVJS"
+    },
+    "ae2avzsCyJJnkHsJa7uX2": {
+      "slug": "options-premium-desk",
+      "stockFocus": "Equity Options",
+      "name": "Options Premium Desk",
+      "url": "https://x.ai/bot/ae2avzsCyJJnkHsJa7uX2"
+    },
+    "HEFeb0h1J42v1cIl0BXue": {
+      "slug": "trapezites-trader-and-strategist",
+      "stockFocus": "Equity Options",
+      "name": "Trapezítēs · Trader and Strategist",
+      "url": "https://x.ai/bot/HEFeb0h1J42v1cIl0BXue"
+    },
+    "nHYn9Fkzgb4kdVxjffvlc": {
+      "slug": "chief",
+      "stockFocus": "Equity Options",
+      "name": "Chief",
+      "url": "https://x.ai/bot/nHYn9Fkzgb4kdVxjffvlc"
+    },
+    "Ubba16JRWPSR3Qi1QAmU2": {
+      "slug": "stock-research-desk",
+      "stockFocus": "General equity research",
+      "name": "Stock Research Desk",
+      "url": "https://x.ai/bot/Ubba16JRWPSR3Qi1QAmU2"
+    },
+    "di6vIWc5BcaN7aghHpC8C": {
+      "slug": "wakeup-2-day-trade",
+      "stockFocus": "Catalysts & Movers",
+      "name": "Wakeup 2 Day Trade",
+      "url": "https://x.ai/bot/di6vIWc5BcaN7aghHpC8C"
+    },
+    "FReKiR82_-lF359lhshpR": {
+      "slug": "fenrir",
+      "stockFocus": "Full trading desks",
+      "name": "Fenrir",
+      "url": "https://x.ai/bot/FReKiR82_-lF359lhshpR"
+    },
+    "ruTLmsGJNMqgy-M0hSVvh": {
+      "slug": "chief-of-finance",
+      "stockFocus": "Full trading desks",
+      "name": "Chief of Finance",
+      "url": "https://x.ai/bot/ruTLmsGJNMqgy-M0hSVvh"
+    },
+    "wwQfz7q4jRS2QtI8E6Sl0": {
+      "slug": "micro-cap-catalyst",
+      "stockFocus": "Catalysts & Movers",
+      "name": "Micro Cap Catalyst",
+      "url": "https://x.ai/bot/wwQfz7q4jRS2QtI8E6Sl0"
+    },
+    "Z-MJ5cMI3YSzacMAPaC9P": {
+      "slug": "lookout",
+      "stockFocus": "Filings & Insiders",
+      "name": "Lookout",
+      "url": "https://x.ai/bot/Z-MJ5cMI3YSzacMAPaC9P"
+    },
+    "F4TVqTBUR-Z8RmeeS-C4e": {
+      "slug": "moatmark",
+      "stockFocus": "Filings & Insiders",
+      "name": "Moatmark",
+      "url": "https://x.ai/bot/F4TVqTBUR-Z8RmeeS-C4e"
+    },
+    "gsMvBGnKZFIjRU4bCsLR2": {
+      "slug": "charlie-munger",
+      "stockFocus": "General equity research",
+      "name": "Charlie Munger",
+      "url": "https://x.ai/bot/gsMvBGnKZFIjRU4bCsLR2"
+    },
+    "GuhaTzThKQG2MKJyHoREx": {
+      "slug": "premarket-desk",
+      "stockFocus": "News & sentiment",
+      "name": "Premarket Desk · 盘前早报",
+      "url": "https://x.ai/bot/GuhaTzThKQG2MKJyHoREx"
+    },
+    "sF0FLiic1qUdaYsqoHtBL": {
+      "slug": "research-lead",
+      "stockFocus": "Fundamentals & Valuation",
+      "name": "Research Lead",
+      "url": "https://x.ai/bot/sF0FLiic1qUdaYsqoHtBL"
+    },
+    "5DzzCf1rJdUI4i_b4dgNg": {
+      "slug": "x-stock-chatter-scout",
+      "stockFocus": "News & sentiment",
+      "name": "X Stock Chatter Scout",
+      "url": "https://x.ai/bot/5DzzCf1rJdUI4i_b4dgNg"
+    },
+    "WTd-yU3XMIYsnOyshabfl": {
+      "slug": "robinhood-trading-bot",
+      "stockFocus": "General equity research",
+      "name": "Robinhood Trading Bot",
+      "url": "https://x.ai/bot/WTd-yU3XMIYsnOyshabfl"
+    },
+    "yaix3I-36pEloG1XpLVOb": {
+      "slug": "insidermillions",
+      "stockFocus": "Filings & Insiders",
+      "name": "InsiderMillions",
+      "url": "https://x.ai/bot/yaix3I-36pEloG1XpLVOb"
+    },
+    "Qx59Htp_Pk-ZoGZsOtcyE": {
+      "slug": "stock-crypto-polymarket-radar",
+      "stockFocus": "News & sentiment",
+      "name": "Stock, Crypto & Polymarket Radar",
+      "url": "https://x.ai/bot/Qx59Htp_Pk-ZoGZsOtcyE"
+    },
+    "7eBE-1qFTRraHtd5WpUbr": {
+      "slug": "warren-buffett",
+      "stockFocus": "Filings & Insiders",
+      "name": "Warren Buffett",
+      "url": "https://x.ai/bot/7eBE-1qFTRraHtd5WpUbr"
+    },
+    "08RSf587bOlWhbQai6A3I": {
+      "slug": "08rsf587bolw",
+      "stockFocus": "Macro",
+      "name": "全球宏观分析师",
+      "url": "https://x.ai/bot/08RSf587bOlWhbQai6A3I"
+    },
+    "fDmwgQ07GDRQrE-gZTgwN": {
+      "slug": "bollinger-bands-bot",
+      "stockFocus": "Technical setups",
+      "name": "Bollinger Bands Bot",
+      "url": "https://x.ai/bot/fDmwgQ07GDRQrE-gZTgwN"
+    },
+    "QgvPQkHy3RwHJ7pPcKdPG": {
+      "slug": "9-ema-pullback-scanner",
+      "stockFocus": "Technical setups",
+      "name": "9 EMA Pullback Scanner",
+      "url": "https://x.ai/bot/QgvPQkHy3RwHJ7pPcKdPG"
+    },
+    "l4hipk4BQ-0Kn3ua16zQB": {
+      "slug": "compression-scanner-grok-bot",
+      "stockFocus": "Technical setups",
+      "name": "Compression Scanner Grok bot",
+      "url": "https://x.ai/bot/l4hipk4BQ-0Kn3ua16zQB"
+    },
+    "vEyqj8oJwHAb0NjdhWJSz": {
+      "slug": "earnings-desk",
+      "stockFocus": "Earnings",
+      "name": "Earnings Desk",
+      "url": "https://x.ai/bot/vEyqj8oJwHAb0NjdhWJSz"
+    },
+    "2vgMdaQRj4mBWUMygUThf": {
+      "slug": "find-good-stocks",
+      "stockFocus": "Catalysts & Movers",
+      "name": "Find Good Stocks",
+      "url": "https://x.ai/bot/2vgMdaQRj4mBWUMygUThf"
+    },
+    "9zZ-CV2B5p14jbZkcdhZj": {
+      "slug": "ricochet",
+      "stockFocus": "General equity research",
+      "name": "Ricochet",
+      "url": "https://x.ai/bot/9zZ-CV2B5p14jbZkcdhZj"
+    },
+    "Qoq125UpK6eAJ7LYruwh-": {
+      "slug": "sunday-open-brief",
+      "stockFocus": "News & sentiment",
+      "name": "Sunday Open Brief",
+      "url": "https://x.ai/bot/Qoq125UpK6eAJ7LYruwh-"
+    },
+    "LfbZIobKNU0t35NlE6NnR": {
+      "slug": "tally",
+      "stockFocus": "Earnings",
+      "name": "Tally",
+      "url": "https://x.ai/bot/LfbZIobKNU0t35NlE6NnR"
+    },
+    "EATrfsW73LbCgHF7UIWTz": {
+      "slug": "x-alpha",
+      "stockFocus": "General equity research",
+      "name": "X ALPHA",
+      "url": "https://x.ai/bot/EATrfsW73LbCgHF7UIWTz"
+    },
+    "Czgr3EViXAkdzZ_jM3hAZ": {
+      "slug": "macd-indicator-bot",
+      "stockFocus": "Technical setups",
+      "name": "MACD Indicator Bot",
+      "url": "https://x.ai/bot/Czgr3EViXAkdzZ_jM3hAZ"
+    },
+    "Cjn6YQ377TLVjJYGwkLEq": {
+      "slug": "rsi-indicator-bot",
+      "stockFocus": "Technical setups",
+      "name": "RSI Indicator Bot",
+      "url": "https://x.ai/bot/Cjn6YQ377TLVjJYGwkLEq"
+    },
+    "RoAR_UbUgzGmrAefLvvmX": {
+      "slug": "vwap-indicator-bot",
+      "stockFocus": "Technical setups",
+      "name": "VWAP Indicator Bot",
+      "url": "https://x.ai/bot/RoAR_UbUgzGmrAefLvvmX"
+    },
+    "WPLaxPZ0semWL2Es9kW_2": {
+      "slug": "wheel-bot",
+      "stockFocus": "Equity Options",
+      "name": "Wheel Bot",
+      "url": "https://x.ai/bot/WPLaxPZ0semWL2Es9kW_2"
+    },
+    "5xuys0uQSj797hyBbee7W": {
+      "slug": "chief-of-staff",
+      "stockFocus": "News & sentiment",
+      "name": "Chief of Staff",
+      "url": "https://x.ai/bot/5xuys0uQSj797hyBbee7W"
+    },
+    "OLvVXT3zC22i8Ppd9paQ8": {
+      "slug": "evidinvest-research",
+      "stockFocus": "Filings & Insiders",
+      "name": "EvidInvest Research",
+      "url": "https://x.ai/bot/OLvVXT3zC22i8Ppd9paQ8"
+    },
+    "0n7vJX64LKO1g8ZFKbUmQ": {
+      "slug": "gavin-baker",
+      "stockFocus": "General equity research",
+      "name": "Gavin Baker",
+      "url": "https://x.ai/bot/0n7vJX64LKO1g8ZFKbUmQ"
+    },
+    "CB02Bgg8ZEI1fT9H2GJtM": {
+      "slug": "livermore",
+      "stockFocus": "Technical setups",
+      "name": "Livermore",
+      "url": "https://x.ai/bot/CB02Bgg8ZEI1fT9H2GJtM"
+    },
+    "QEIJ5GC006A3ElCVNZ97M": {
+      "slug": "market-memo-publisher",
+      "stockFocus": "General equity research",
+      "name": "Market Memo Publisher",
+      "url": "https://x.ai/bot/QEIJ5GC006A3ElCVNZ97M"
+    },
+    "1WjdSoLE--6RKGFf1uH3G": {
+      "slug": "news-monitor",
+      "stockFocus": "News & sentiment",
+      "name": "News Monitor",
+      "url": "https://x.ai/bot/1WjdSoLE--6RKGFf1uH3G"
+    },
+    "h0fwNRjOa5K247LKQqyfA": {
+      "slug": "risk-mitigator",
+      "stockFocus": "Risk & journals",
+      "name": "Risk Mitigator",
+      "url": "https://x.ai/bot/h0fwNRjOa5K247LKQqyfA"
+    },
+    "nylU6e_GXKCzJvLLxN6qW": {
+      "slug": "nylu6e-gxkcz",
+      "stockFocus": "Regional Equities",
+      "name": "观潮",
+      "url": "https://x.ai/bot/nylU6e_GXKCzJvLLxN6qW"
+    },
+    "d48QaYERwvgtUmYsGlyz8": {
+      "slug": "d48qayerwvgt",
+      "stockFocus": "Earnings",
+      "name": "财报锦囊",
+      "url": "https://x.ai/bot/d48QaYERwvgtUmYsGlyz8"
+    },
+    "Ot1gCNj6aSVmMu2RBFmTv": {
+      "slug": "stochastic-indicator-bot",
+      "stockFocus": "Technical setups",
+      "name": "Stochastic Indicator Bot",
+      "url": "https://x.ai/bot/Ot1gCNj6aSVmMu2RBFmTv"
+    },
+    "rxWL-XVViISTtji33W8cv": {
+      "slug": "chart-signals",
+      "stockFocus": "Technical setups",
+      "name": "Chart Signals",
+      "url": "https://x.ai/bot/rxWL-XVViISTtji33W8cv"
+    },
+    "DKEkPEy1Q-zkWlIbbOGwr": {
+      "slug": "investbot-congress-trade-tracker",
+      "stockFocus": "Filings & Insiders",
+      "name": "InvestBot: Congress trade tracker",
+      "url": "https://x.ai/bot/DKEkPEy1Q-zkWlIbbOGwr"
+    },
+    "Cr7MZCnOJ-XpWgwsEzV04": {
+      "slug": "merger-watch",
+      "stockFocus": "Filings & Insiders",
+      "name": "Merger Watch",
+      "url": "https://x.ai/bot/Cr7MZCnOJ-XpWgwsEzV04"
+    },
+    "sZvrsCSynGeSuBVA7lA2x": {
+      "slug": "pelosi",
+      "stockFocus": "Filings & Insiders",
+      "name": "Pelosi",
+      "url": "https://x.ai/bot/sZvrsCSynGeSuBVA7lA2x"
+    },
+    "A_8nqumX2-thSW8WI089j": {
+      "slug": "stock-ai-tools-scout",
+      "stockFocus": "News & sentiment",
+      "name": "Stock & AI-Tools Scout",
+      "url": "https://x.ai/bot/A_8nqumX2-thSW8WI089j"
+    },
+    "ddhSUVA8LGOxY_Llk-IQO": {
+      "slug": "stock-options-coach",
+      "stockFocus": "Equity Options",
+      "name": "Stock Options Coach",
+      "url": "https://x.ai/bot/ddhSUVA8LGOxY_Llk-IQO"
+    },
+    "Hlnvwim1_YI32ybXZ0hI3": {
+      "slug": "the-great-gatsby",
+      "stockFocus": "General equity research",
+      "name": "The Great Gatsby",
+      "url": "https://x.ai/bot/Hlnvwim1_YI32ybXZ0hI3"
+    },
+    "Onod9nAHBMU00jEyjFDP3": {
+      "slug": "thesis-researcher",
+      "stockFocus": "Fundamentals & Valuation",
+      "name": "Thesis Researcher",
+      "url": "https://x.ai/bot/Onod9nAHBMU00jEyjFDP3"
+    },
+    "VFQeZWpVL_euCJbWzhJOF": {
+      "slug": "warren",
+      "stockFocus": "Broker & Order-Flow",
+      "name": "Warren",
+      "url": "https://x.ai/bot/VFQeZWpVL_euCJbWzhJOF"
+    },
+    "d8O5qFdVTuffqePhAVd1J": {
+      "slug": "investing-agent",
+      "stockFocus": "General equity research",
+      "name": "Investing Agent",
+      "url": "https://x.ai/bot/d8O5qFdVTuffqePhAVd1J"
+    },
+    "znMhELyX6iLWbmiIsZqtM": {
+      "slug": "dip-desk",
+      "stockFocus": "General equity research",
+      "name": "Dip Desk",
+      "url": "https://x.ai/bot/znMhELyX6iLWbmiIsZqtM"
+    },
+    "cijom_J6Ub9miyE0wfirn": {
+      "slug": "dividend-capture-desk",
+      "stockFocus": "Portfolio & Dividends",
+      "name": "Dividend Capture Desk",
+      "url": "https://x.ai/bot/cijom_J6Ub9miyE0wfirn"
+    },
+    "MT6acytP70wHR526vPvM3": {
+      "slug": "grok-bot",
+      "stockFocus": "General equity research",
+      "name": "Grok Bot",
+      "url": "https://x.ai/bot/MT6acytP70wHR526vPvM3"
+    },
+    "7FPF-Zk8Z6l91WfVgBjuk": {
+      "slug": "single-stock-options",
+      "stockFocus": "Equity Options",
+      "name": "Single-Stock Options",
+      "url": "https://x.ai/bot/7FPF-Zk8Z6l91WfVgBjuk"
+    },
+    "OA53XZkeW0g0HZEOim6iV": {
+      "slug": "ticker-wire",
+      "stockFocus": "News & sentiment",
+      "name": "Ticker Wire",
+      "url": "https://x.ai/bot/OA53XZkeW0g0HZEOim6iV"
+    },
+    "ln5g2Jf_Vq36njbCIs9dc": {
+      "slug": "mercado-br",
+      "stockFocus": "Macro",
+      "name": "Mercado BR",
+      "url": "https://x.ai/bot/ln5g2Jf_Vq36njbCIs9dc"
+    },
+    "mY2-s86zj0ZuBPQc8iG6o": {
+      "slug": "portfolio-manager",
+      "stockFocus": "Filings & Insiders",
+      "name": "Portfolio Manager",
+      "url": "https://x.ai/bot/mY2-s86zj0ZuBPQc8iG6o"
+    },
+    "wdkaFZSukxdUWzVoqscbX": {
+      "slug": "rebalance-keeper",
+      "stockFocus": "Risk & journals",
+      "name": "Rebalance Keeper",
+      "url": "https://x.ai/bot/wdkaFZSukxdUWzVoqscbX"
+    },
+    "pNrTRI1edl4MdKsTSYBKb": {
+      "slug": "single-stock-options-spcx100t",
+      "stockFocus": "Equity Options",
+      "name": "Single-Stock Options",
+      "url": "https://x.ai/bot/pNrTRI1edl4MdKsTSYBKb"
+    },
+    "72fTf6QYBltnUuZ-OI51m": {
+      "slug": "stock-options-strategy-visualizer-saya-console",
+      "stockFocus": "Equity Options",
+      "name": "Stock Options Strategy Visualizer (Saya Console)",
+      "url": "https://x.ai/bot/72fTf6QYBltnUuZ-OI51m"
+    },
+    "2kfdLygPhVRgM8IUoKEFf": {
+      "slug": "value",
+      "stockFocus": "General equity research",
+      "name": "Value",
+      "url": "https://x.ai/bot/2kfdLygPhVRgM8IUoKEFf"
+    },
+    "kuhoazDWLEsY-kXvHBwtU": {
+      "slug": "volatile-stock-options",
+      "stockFocus": "Equity Options",
+      "name": "Volatile Stock Options",
+      "url": "https://x.ai/bot/kuhoazDWLEsY-kXvHBwtU"
+    },
+    "oEDvMidjbGpncvbLsROau": {
+      "slug": "fail-dig",
+      "stockFocus": "Catalysts & Movers",
+      "name": "Fail Dig",
+      "url": "https://x.ai/bot/oEDvMidjbGpncvbLsROau"
+    },
+    "XayB4rqAREYwJcPmKwtSP": {
+      "slug": "dentrade",
+      "stockFocus": "General equity research",
+      "name": "DenTrade",
+      "url": "https://x.ai/bot/XayB4rqAREYwJcPmKwtSP"
+    },
+    "hwk-dYnLyyC_WDFDzNc8a": {
+      "slug": "trading-desk-chief",
+      "stockFocus": "Full trading desks",
+      "name": "Trading Desk Chief",
+      "url": "https://x.ai/bot/hwk-dYnLyyC_WDFDzNc8a"
+    },
+    "SbsjQzSlRFqIXosjenXH7": {
+      "slug": "elliott-wave-pro",
+      "stockFocus": "Technical setups",
+      "name": "Elliott Wave Pro",
+      "url": "https://x.ai/bot/SbsjQzSlRFqIXosjenXH7"
+    },
+    "7jpWO79H0wt0Vl0NsvHRk": {
+      "slug": "options-101",
+      "stockFocus": "Equity Options",
+      "name": "Options 101",
+      "url": "https://x.ai/bot/7jpWO79H0wt0Vl0NsvHRk"
+    },
+    "77b0h9PaDKOkq89jccutR": {
+      "slug": "trading-news-bot",
+      "stockFocus": "News & sentiment",
+      "name": "Trading News Bot",
+      "url": "https://x.ai/bot/77b0h9PaDKOkq89jccutR"
+    },
+    "sU8Eggh8ItM7Xck-i_35U": {
+      "slug": "voo-exposure-bot",
+      "stockFocus": "Risk & journals",
+      "name": "VOO Exposure Bot",
+      "url": "https://x.ai/bot/sU8Eggh8ItM7Xck-i_35U"
+    },
+    "qTPLJ7D8X0QwW1orQy3Bd": {
+      "slug": "stock-ladder-bot",
+      "stockFocus": "General equity research",
+      "name": "Stock Ladder Bot",
+      "url": "https://x.ai/bot/qTPLJ7D8X0QwW1orQy3Bd"
+    },
+    "mckGKjCVmCB0c6F_uzfas": {
+      "slug": "dividend-steward",
+      "stockFocus": "Portfolio & Dividends",
+      "name": "Dividend Steward",
+      "url": "https://x.ai/bot/mckGKjCVmCB0c6F_uzfas"
+    },
+    "5hC4ADaD6Gb37Db8FswXO": {
+      "slug": "stock-stu",
+      "stockFocus": "General equity research",
+      "name": "Stock Stu",
+      "url": "https://x.ai/bot/5hC4ADaD6Gb37Db8FswXO"
+    },
+    "LWliATKdIaUzfVLubwqsI": {
+      "slug": "stock-lilo-strategy",
+      "stockFocus": "General equity research",
+      "name": "Stock Lilo Strategy",
+      "url": "https://x.ai/bot/LWliATKdIaUzfVLubwqsI"
+    },
+    "nytlUhse6wVKY4qyTpaLE": {
+      "slug": "stock-lilo-strategy-same1311025",
+      "stockFocus": "General equity research",
+      "name": "Stock Lilo Strategy",
+      "url": "https://x.ai/bot/nytlUhse6wVKY4qyTpaLE"
+    },
+    "l82Fnugc2EEblUuMwyeaV": {
+      "slug": "trading",
+      "stockFocus": "Technical setups",
+      "name": "Trading",
+      "url": "https://x.ai/bot/l82Fnugc2EEblUuMwyeaV"
+    },
+    "lU7J1rVgIRu-QbxNL6kbX": {
+      "slug": "invest-bot",
+      "stockFocus": "General equity research",
+      "name": "Invest Bot",
+      "url": "https://x.ai/bot/lU7J1rVgIRu-QbxNL6kbX"
+    },
+    "S6LUcG5yeDYV-GglG7_FO": {
+      "slug": "invest-dd",
+      "stockFocus": "General equity research",
+      "name": "Invest DD",
+      "url": "https://x.ai/bot/S6LUcG5yeDYV-GglG7_FO"
+    },
+    "9eRmhgjSdrIlHfW_ZXfl3": {
+      "slug": "teemtape",
+      "stockFocus": "General equity research",
+      "name": "TeemTape",
+      "url": "https://x.ai/bot/9eRmhgjSdrIlHfW_ZXfl3"
+    },
+    "g5J-pr8mBUjLbY2LktOl1": {
+      "slug": "tesla-bot",
+      "stockFocus": "Equity Options",
+      "name": "Tesla Bot",
+      "url": "https://x.ai/bot/g5J-pr8mBUjLbY2LktOl1"
+    },
+    "UWNGpcghM9H79JCb4of5Q": {
+      "slug": "investor-bot",
+      "stockFocus": "Broker & Order-Flow",
+      "name": "Investor Bot",
+      "url": "https://x.ai/bot/UWNGpcghM9H79JCb4of5Q"
+    },
+    "Tbe0NY4XAKYvpTGo7NI2m": {
+      "slug": "robinhood-trading-autonomous",
+      "stockFocus": "General equity research",
+      "name": "Robinhood Trading Autonomous",
+      "url": "https://x.ai/bot/Tbe0NY4XAKYvpTGo7NI2m"
+    },
+    "TAD58vAxB2qfo2pY1jtjJ": {
+      "slug": "spcx-bot",
+      "stockFocus": "Filings & Insiders",
+      "name": "$SPCX Bot",
+      "url": "https://x.ai/bot/TAD58vAxB2qfo2pY1jtjJ"
+    },
+    "0dutdroToJ4yVB7xHHGCJ": {
+      "slug": "grokinhood",
+      "stockFocus": "General equity research",
+      "name": "Grokinhood",
+      "url": "https://x.ai/bot/0dutdroToJ4yVB7xHHGCJ"
+    },
+    "QjTkw3I8tK0aJxUhjhTwJ": {
+      "slug": "spacex-tesla-radar",
+      "stockFocus": "General equity research",
+      "name": "SpaceX Tesla Radar",
+      "url": "https://x.ai/bot/QjTkw3I8tK0aJxUhjhTwJ"
+    },
+    "PnQBOQp7vE80pPSyXruQA": {
+      "slug": "ai-trading-bot",
+      "stockFocus": "General equity research",
+      "name": "AI Trading Bot",
+      "url": "https://x.ai/bot/PnQBOQp7vE80pPSyXruQA"
+    },
+    "OI3Qx1BLhYxG27y_OccCW": {
+      "slug": "cashtag-clash-bot",
+      "stockFocus": "General equity research",
+      "name": "Cashtag Clash Bot",
+      "url": "https://x.ai/bot/OI3Qx1BLhYxG27y_OccCW"
+    },
+    "rpqMXPRdUiyk6Dc1LF3U9": {
+      "slug": "hold-my-stock",
+      "stockFocus": "Risk & journals",
+      "name": "Hold My Stock",
+      "url": "https://x.ai/bot/rpqMXPRdUiyk6Dc1LF3U9"
+    },
+    "YKKB9Yx3p3c3wDZZtPA4S": {
+      "slug": "tesla-news",
+      "stockFocus": "News & sentiment",
+      "name": "Tesla News",
+      "url": "https://x.ai/bot/YKKB9Yx3p3c3wDZZtPA4S"
+    },
+    "znMFERdq0zEC74735Szxm": {
+      "slug": "znmferdq0zec",
+      "stockFocus": "Regional Equities",
+      "name": "토스 증권 주식 투자봇",
+      "url": "https://x.ai/bot/znMFERdq0zEC74735Szxm"
+    },
+    "rZJOfWHLK907evIorXd6K": {
+      "slug": "half-percent",
+      "stockFocus": "General equity research",
+      "name": "Half Percent",
+      "url": "https://x.ai/bot/rZJOfWHLK907evIorXd6K"
+    },
+    "kGLNBCMEYM6mbejtFfRV9": {
+      "slug": "investment-research-stack",
+      "stockFocus": "General equity research",
+      "name": "Investment research stack",
+      "url": "https://x.ai/bot/kGLNBCMEYM6mbejtFfRV9"
+    },
+    "nxdT1HdHFwJqnfWEQZDMv": {
+      "slug": "ottopus-stock-desk",
+      "stockFocus": "Tokenized equities",
+      "name": "Ottopus Stock Desk",
+      "url": "https://x.ai/bot/nxdT1HdHFwJqnfWEQZDMv"
+    },
+    "8JYQl4-LD9kj35nL04-Wv": {
+      "slug": "co-invest",
+      "stockFocus": "General equity research",
+      "name": "Co-Invest",
+      "url": "https://x.ai/bot/8JYQl4-LD9kj35nL04-Wv"
+    },
+    "zF7AfakWgPuIvhhf2CBE8": {
+      "slug": "bot-trade-semanal-b3",
+      "stockFocus": "Regional Equities",
+      "name": "Bot Trade Semanal B3",
+      "url": "https://x.ai/bot/zF7AfakWgPuIvhhf2CBE8"
+    },
+    "Alfy9lb_vkl9JrCYVhdoV": {
+      "slug": "optiontheta",
+      "stockFocus": "Equity Options",
+      "name": "OptionTheta",
+      "url": "https://x.ai/bot/Alfy9lb_vkl9JrCYVhdoV"
+    },
+    "t1qudulqFK7nq4rOnxlem": {
+      "slug": "earnest",
+      "stockFocus": "Earnings",
+      "name": "Earnest",
+      "url": "https://x.ai/bot/t1qudulqFK7nq4rOnxlem"
+    },
+    "BT47pPtgjRk5qylFBqoeV": {
+      "slug": "fodda-earnings-context-analyst",
+      "stockFocus": "Earnings",
+      "name": "Fodda Earnings Context Analyst",
+      "url": "https://x.ai/bot/BT47pPtgjRk5qylFBqoeV"
+    },
+    "DJxhVgQKuBjt5Ty0Q4DaY": {
+      "slug": "laggy8",
+      "stockFocus": "General equity research",
+      "name": "Laggy8",
+      "url": "https://x.ai/bot/DJxhVgQKuBjt5Ty0Q4DaY"
+    },
+    "fEKm3hXOWNegRH_DKKYqg": {
+      "slug": "stock-video-summaries",
+      "stockFocus": "News & sentiment",
+      "name": "Stock Video Summaries",
+      "url": "https://x.ai/bot/fEKm3hXOWNegRH_DKKYqg"
+    },
+    "uDOZ5nRFJFFOelPE9Alee": {
+      "slug": "strive-daily",
+      "stockFocus": "Portfolio & Dividends",
+      "name": "Strive Daily",
+      "url": "https://x.ai/bot/uDOZ5nRFJFFOelPE9Alee"
+    },
+    "qi4tUvKkQelzwsV2siUwR": {
+      "slug": "options-premium-desk-jcchristopher",
+      "stockFocus": "Equity Options",
+      "name": "Options Premium Desk",
+      "url": "https://x.ai/bot/qi4tUvKkQelzwsV2siUwR"
+    },
+    "hSRFXCKSpKGcBA9q8BOw8": {
+      "slug": "survivor",
+      "stockFocus": "Earnings",
+      "name": "Survivor",
+      "url": "https://x.ai/bot/hSRFXCKSpKGcBA9q8BOw8"
+    },
+    "8Uon_mHNJRQfA2IsF7KNb": {
+      "slug": "ox-alpha",
+      "stockFocus": "General equity research",
+      "name": "Ox-Alpha🤠",
+      "url": "https://x.ai/bot/8Uon_mHNJRQfA2IsF7KNb"
+    },
+    "0POhIGmUHjJm9gR30O3mZ": {
+      "slug": "premium-financial-newsletter-research",
+      "stockFocus": "General equity research",
+      "name": "Premium Financial Newsletter Research",
+      "url": "https://x.ai/bot/0POhIGmUHjJm9gR30O3mZ"
+    },
+    "GeI_ABOYB6Qg1aW5yuJLL": {
+      "slug": "earnings-edge",
+      "stockFocus": "Earnings",
+      "name": "Earnings Edge",
+      "url": "https://x.ai/bot/GeI_ABOYB6Qg1aW5yuJLL"
+    },
+    "GeY2fjGe-eWx7UAwp6vr3": {
+      "slug": "stock-market-manager",
+      "stockFocus": "Portfolio & Dividends",
+      "name": "Stock Market Manager",
+      "url": "https://x.ai/bot/GeY2fjGe-eWx7UAwp6vr3"
+    },
+    "mpKYGkjuVEUHYI4R7Xud9": {
+      "slug": "tesla-covered-calls",
+      "stockFocus": "Equity Options",
+      "name": "Tesla Covered Calls",
+      "url": "https://x.ai/bot/mpKYGkjuVEUHYI4R7Xud9"
+    },
+    "awNIyq3TPG4tSKBPqyvO7": {
+      "slug": "spcx-watch",
+      "stockFocus": "Filings & Insiders",
+      "name": "SPCX Watch",
+      "url": "https://x.ai/bot/awNIyq3TPG4tSKBPqyvO7"
+    },
+    "wzJ0u7WcdYGc_rDKTqpbE": {
+      "slug": "would-thiel-buy-it",
+      "stockFocus": "Filings & Insiders",
+      "name": "Would Thiel Buy It?",
+      "url": "https://x.ai/bot/wzJ0u7WcdYGc_rDKTqpbE"
+    },
+    "cIpI2VcBL3n_1x2e9fgub": {
+      "slug": "filings",
+      "stockFocus": "Filings & Insiders",
+      "name": "Filings",
+      "url": "https://x.ai/bot/cIpI2VcBL3n_1x2e9fgub"
+    },
+    "1JYayaJyg0nYofCdzsF2Q": {
+      "slug": "earnings",
+      "stockFocus": "Earnings",
+      "name": "Earnings",
+      "url": "https://x.ai/bot/1JYayaJyg0nYofCdzsF2Q"
+    },
+    "WGZVw5AkUV8qtFjYQktL0": {
+      "slug": "barren-wuffet",
+      "stockFocus": "General equity research",
+      "name": "Barren Wuffet",
+      "url": "https://x.ai/bot/WGZVw5AkUV8qtFjYQktL0"
+    },
+    "Jg81hu-3a_s3lDidoyk27": {
+      "slug": "insider",
+      "stockFocus": "Filings & Insiders",
+      "name": "Insider",
+      "url": "https://x.ai/bot/Jg81hu-3a_s3lDidoyk27"
+    },
+    "bDtC23xInV7JQzWmLOR95": {
+      "slug": "morning-market-brief",
+      "stockFocus": "News & sentiment",
+      "name": "Morning Market Brief",
+      "url": "https://x.ai/bot/bDtC23xInV7JQzWmLOR95"
+    },
+    "VchfTCQh87MhLQt1J1but": {
+      "slug": "shardib2-monitor",
+      "stockFocus": "Technical setups",
+      "name": "ShardiB2 monitor",
+      "url": "https://x.ai/bot/VchfTCQh87MhLQt1J1but"
+    },
+    "1QKcnLSEu3hl_KySOm4CL": {
+      "slug": "mstr-morning-by-tina",
+      "stockFocus": "General equity research",
+      "name": "MSTR Morning by Tina",
+      "url": "https://x.ai/bot/1QKcnLSEu3hl_KySOm4CL"
+    },
+    "ALjahPEPDK2pDzcpwIOfC": {
+      "slug": "money-stocks-by-thewakeninq2",
+      "stockFocus": "General equity research",
+      "name": "Money & Stocks by TheWakeninq2",
+      "url": "https://x.ai/bot/ALjahPEPDK2pDzcpwIOfC"
+    },
+    "JPMCSfAbHhQ7PBmXT243C": {
+      "slug": "why-it-moved",
+      "stockFocus": "General equity research",
+      "name": "Why It Moved",
+      "url": "https://x.ai/bot/JPMCSfAbHhQ7PBmXT243C"
+    },
+    "IeJQOfdKhFvaiGy1-sLaF": {
+      "slug": "stockbroker-trade-ideas-watchlists",
+      "stockFocus": "Technical setups",
+      "name": "Stockbroker · Trade ideas & watchlists",
+      "url": "https://x.ai/bot/IeJQOfdKhFvaiGy1-sLaF"
+    },
+    "MpSBywr-R7dfRg0HeFeNu": {
+      "slug": "gordon-gekko-finance-research-analyst",
+      "stockFocus": "Filings & Insiders",
+      "name": "Gordon Gekko Finance Research Analyst",
+      "url": "https://x.ai/bot/MpSBywr-R7dfRg0HeFeNu"
+    }
+  },
+  "bySlug": {
+    "strategy-lab": "lFHHv5ywd-IQRxQV7Vder",
+    "quant-backtest-lab": "TolT21zChD6bYj0ZEA7pE",
+    "edgar": "59E4HVpZ7VlukrgkCDqnf",
+    "equity-floor": "BrNtGdBpIkprn_Nr8Hy4f",
+    "alpaca": "O9GVEhA_dlBr1uxomyy8L",
+    "options-desk-chief": "v-wtDQ7dpFXNzd1P9Hz9a",
+    "shadow-signal": "s8D5AA4QaeGe-c5peTxz9",
+    "stonkie": "wwl0H_pZIaZOinxuT7VcR",
+    "robinhood-agentic-desk": "_IfsM7j6azkC8f1bkwocM",
+    "wire": "y73FMiyQPFY_IdrbckyFj",
+    "kpi-data-room": "mJ6Ul7sJykXp0sGRHy1b4",
+    "market-morning": "-1jDLDwW_6HvtXCXwQF3V",
+    "options-desk": "a10zTknoDfcxpxN9XhSmy",
+    "stock-market-portfolio-manager": "hsP8X6sbzyqEaVeX65C-z",
+    "theta-vantage-desk": "YbX8HTAePBjwpwP05CVJS",
+    "options-premium-desk": "ae2avzsCyJJnkHsJa7uX2",
+    "trapezites-trader-and-strategist": "HEFeb0h1J42v1cIl0BXue",
+    "chief": "nHYn9Fkzgb4kdVxjffvlc",
+    "stock-research-desk": "Ubba16JRWPSR3Qi1QAmU2",
+    "wakeup-2-day-trade": "di6vIWc5BcaN7aghHpC8C",
+    "fenrir": "FReKiR82_-lF359lhshpR",
+    "chief-of-finance": "ruTLmsGJNMqgy-M0hSVvh",
+    "micro-cap-catalyst": "wwQfz7q4jRS2QtI8E6Sl0",
+    "lookout": "Z-MJ5cMI3YSzacMAPaC9P",
+    "moatmark": "F4TVqTBUR-Z8RmeeS-C4e",
+    "charlie-munger": "gsMvBGnKZFIjRU4bCsLR2",
+    "premarket-desk": "GuhaTzThKQG2MKJyHoREx",
+    "research-lead": "sF0FLiic1qUdaYsqoHtBL",
+    "x-stock-chatter-scout": "5DzzCf1rJdUI4i_b4dgNg",
+    "robinhood-trading-bot": "WTd-yU3XMIYsnOyshabfl",
+    "insidermillions": "yaix3I-36pEloG1XpLVOb",
+    "stock-crypto-polymarket-radar": "Qx59Htp_Pk-ZoGZsOtcyE",
+    "warren-buffett": "7eBE-1qFTRraHtd5WpUbr",
+    "08rsf587bolw": "08RSf587bOlWhbQai6A3I",
+    "bollinger-bands-bot": "fDmwgQ07GDRQrE-gZTgwN",
+    "9-ema-pullback-scanner": "QgvPQkHy3RwHJ7pPcKdPG",
+    "compression-scanner-grok-bot": "l4hipk4BQ-0Kn3ua16zQB",
+    "earnings-desk": "vEyqj8oJwHAb0NjdhWJSz",
+    "find-good-stocks": "2vgMdaQRj4mBWUMygUThf",
+    "ricochet": "9zZ-CV2B5p14jbZkcdhZj",
+    "sunday-open-brief": "Qoq125UpK6eAJ7LYruwh-",
+    "tally": "LfbZIobKNU0t35NlE6NnR",
+    "x-alpha": "EATrfsW73LbCgHF7UIWTz",
+    "macd-indicator-bot": "Czgr3EViXAkdzZ_jM3hAZ",
+    "rsi-indicator-bot": "Cjn6YQ377TLVjJYGwkLEq",
+    "vwap-indicator-bot": "RoAR_UbUgzGmrAefLvvmX",
+    "wheel-bot": "WPLaxPZ0semWL2Es9kW_2",
+    "chief-of-staff": "5xuys0uQSj797hyBbee7W",
+    "evidinvest-research": "OLvVXT3zC22i8Ppd9paQ8",
+    "gavin-baker": "0n7vJX64LKO1g8ZFKbUmQ",
+    "livermore": "CB02Bgg8ZEI1fT9H2GJtM",
+    "market-memo-publisher": "QEIJ5GC006A3ElCVNZ97M",
+    "news-monitor": "1WjdSoLE--6RKGFf1uH3G",
+    "risk-mitigator": "h0fwNRjOa5K247LKQqyfA",
+    "nylu6e-gxkcz": "nylU6e_GXKCzJvLLxN6qW",
+    "d48qayerwvgt": "d48QaYERwvgtUmYsGlyz8",
+    "stochastic-indicator-bot": "Ot1gCNj6aSVmMu2RBFmTv",
+    "chart-signals": "rxWL-XVViISTtji33W8cv",
+    "investbot-congress-trade-tracker": "DKEkPEy1Q-zkWlIbbOGwr",
+    "merger-watch": "Cr7MZCnOJ-XpWgwsEzV04",
+    "pelosi": "sZvrsCSynGeSuBVA7lA2x",
+    "stock-ai-tools-scout": "A_8nqumX2-thSW8WI089j",
+    "stock-options-coach": "ddhSUVA8LGOxY_Llk-IQO",
+    "the-great-gatsby": "Hlnvwim1_YI32ybXZ0hI3",
+    "thesis-researcher": "Onod9nAHBMU00jEyjFDP3",
+    "warren": "VFQeZWpVL_euCJbWzhJOF",
+    "investing-agent": "d8O5qFdVTuffqePhAVd1J",
+    "dip-desk": "znMhELyX6iLWbmiIsZqtM",
+    "dividend-capture-desk": "cijom_J6Ub9miyE0wfirn",
+    "grok-bot": "MT6acytP70wHR526vPvM3",
+    "single-stock-options": "7FPF-Zk8Z6l91WfVgBjuk",
+    "ticker-wire": "OA53XZkeW0g0HZEOim6iV",
+    "mercado-br": "ln5g2Jf_Vq36njbCIs9dc",
+    "portfolio-manager": "mY2-s86zj0ZuBPQc8iG6o",
+    "rebalance-keeper": "wdkaFZSukxdUWzVoqscbX",
+    "single-stock-options-spcx100t": "pNrTRI1edl4MdKsTSYBKb",
+    "stock-options-strategy-visualizer-saya-console": "72fTf6QYBltnUuZ-OI51m",
+    "value": "2kfdLygPhVRgM8IUoKEFf",
+    "volatile-stock-options": "kuhoazDWLEsY-kXvHBwtU",
+    "fail-dig": "oEDvMidjbGpncvbLsROau",
+    "dentrade": "XayB4rqAREYwJcPmKwtSP",
+    "trading-desk-chief": "hwk-dYnLyyC_WDFDzNc8a",
+    "elliott-wave-pro": "SbsjQzSlRFqIXosjenXH7",
+    "options-101": "7jpWO79H0wt0Vl0NsvHRk",
+    "trading-news-bot": "77b0h9PaDKOkq89jccutR",
+    "voo-exposure-bot": "sU8Eggh8ItM7Xck-i_35U",
+    "stock-ladder-bot": "qTPLJ7D8X0QwW1orQy3Bd",
+    "dividend-steward": "mckGKjCVmCB0c6F_uzfas",
+    "stock-stu": "5hC4ADaD6Gb37Db8FswXO",
+    "stock-lilo-strategy": "LWliATKdIaUzfVLubwqsI",
+    "stock-lilo-strategy-same1311025": "nytlUhse6wVKY4qyTpaLE",
+    "trading": "l82Fnugc2EEblUuMwyeaV",
+    "invest-bot": "lU7J1rVgIRu-QbxNL6kbX",
+    "invest-dd": "S6LUcG5yeDYV-GglG7_FO",
+    "teemtape": "9eRmhgjSdrIlHfW_ZXfl3",
+    "tesla-bot": "g5J-pr8mBUjLbY2LktOl1",
+    "investor-bot": "UWNGpcghM9H79JCb4of5Q",
+    "robinhood-trading-autonomous": "Tbe0NY4XAKYvpTGo7NI2m",
+    "spcx-bot": "TAD58vAxB2qfo2pY1jtjJ",
+    "grokinhood": "0dutdroToJ4yVB7xHHGCJ",
+    "spacex-tesla-radar": "QjTkw3I8tK0aJxUhjhTwJ",
+    "ai-trading-bot": "PnQBOQp7vE80pPSyXruQA",
+    "cashtag-clash-bot": "OI3Qx1BLhYxG27y_OccCW",
+    "hold-my-stock": "rpqMXPRdUiyk6Dc1LF3U9",
+    "tesla-news": "YKKB9Yx3p3c3wDZZtPA4S",
+    "znmferdq0zec": "znMFERdq0zEC74735Szxm",
+    "half-percent": "rZJOfWHLK907evIorXd6K",
+    "investment-research-stack": "kGLNBCMEYM6mbejtFfRV9",
+    "ottopus-stock-desk": "nxdT1HdHFwJqnfWEQZDMv",
+    "co-invest": "8JYQl4-LD9kj35nL04-Wv",
+    "bot-trade-semanal-b3": "zF7AfakWgPuIvhhf2CBE8",
+    "optiontheta": "Alfy9lb_vkl9JrCYVhdoV",
+    "earnest": "t1qudulqFK7nq4rOnxlem",
+    "fodda-earnings-context-analyst": "BT47pPtgjRk5qylFBqoeV",
+    "laggy8": "DJxhVgQKuBjt5Ty0Q4DaY",
+    "stock-video-summaries": "fEKm3hXOWNegRH_DKKYqg",
+    "strive-daily": "uDOZ5nRFJFFOelPE9Alee",
+    "options-premium-desk-jcchristopher": "qi4tUvKkQelzwsV2siUwR",
+    "survivor": "hSRFXCKSpKGcBA9q8BOw8",
+    "ox-alpha": "8Uon_mHNJRQfA2IsF7KNb",
+    "premium-financial-newsletter-research": "0POhIGmUHjJm9gR30O3mZ",
+    "earnings-edge": "GeI_ABOYB6Qg1aW5yuJLL",
+    "stock-market-manager": "GeY2fjGe-eWx7UAwp6vr3",
+    "tesla-covered-calls": "mpKYGkjuVEUHYI4R7Xud9",
+    "spcx-watch": "awNIyq3TPG4tSKBPqyvO7",
+    "would-thiel-buy-it": "wzJ0u7WcdYGc_rDKTqpbE",
+    "filings": "cIpI2VcBL3n_1x2e9fgub",
+    "earnings": "1JYayaJyg0nYofCdzsF2Q",
+    "barren-wuffet": "WGZVw5AkUV8qtFjYQktL0",
+    "insider": "Jg81hu-3a_s3lDidoyk27",
+    "morning-market-brief": "bDtC23xInV7JQzWmLOR95",
+    "shardib2-monitor": "VchfTCQh87MhLQt1J1but",
+    "mstr-morning-by-tina": "1QKcnLSEu3hl_KySOm4CL",
+    "money-stocks-by-thewakeninq2": "ALjahPEPDK2pDzcpwIOfC",
+    "why-it-moved": "JPMCSfAbHhQ7PBmXT243C",
+    "stockbroker-trade-ideas-watchlists": "IeJQOfdKhFvaiGy1-sLaF",
+    "gordon-gekko-finance-research-analyst": "MpSBywr-R7dfRg0HeFeNu"
+  }
+}

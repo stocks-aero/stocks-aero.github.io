@@ -9,12 +9,30 @@
 
   if (!listEl) return;
 
-  /** @type {{ bots: object[], categories: object[], modes: object[] }} */
+  /** @type {{ bots: object[], categories: object[], modes: object[], totalBots?: number }} */
   let data;
+
+  /** @type {{ byBotId?: Record<string, { slug: string }>, guideCount?: number }} */
+  let guideManifest = { byBotId: {} };
 
   let activeCategory = "all";
   let activeMode = "all";
+  let activeGuide = "all";
   let searchQuery = "";
+
+  function botIdFromUrl(url) {
+    const parts = String(url || "").split("/bot/");
+    return parts.length > 1 ? parts[1].split(/[?#]/)[0] : "";
+  }
+
+  function guideForBot(bot) {
+    const id = botIdFromUrl(bot.url);
+    return guideManifest.byBotId && guideManifest.byBotId[id];
+  }
+
+  function guideHref(slug) {
+    return `bots/${slug}/`;
+  }
 
   function escapeHtml(str) {
     return String(str)
@@ -47,13 +65,30 @@
       ? `<span class="badge badge-lang">${escapeHtml(bot.language)}</span>`
       : "";
 
+    const guide = guideForBot(bot);
+    const guideBadge = guide
+      ? `<span class="badge badge-guide" title="Full explanation page on Stocks Aero">Full guide</span>`
+      : "";
+    const titleInner = escapeHtml(bot.name);
+    const titleHtml = guide
+      ? `<h3><a class="grok-title-link" href="${escapeHtml(guideHref(guide.slug))}">${titleInner}</a></h3>`
+      : `<h3>${titleInner}</h3>`;
+
+    const actions = guide
+      ? `<div class="grok-card-actions">
+        <a class="btn-read-guide" href="${escapeHtml(guideHref(guide.slug))}">Read Guide →</a>
+        <a class="btn-add-grok" href="${escapeHtml(bot.url)}" target="_blank" rel="noopener noreferrer">Add to Grok Bot</a>
+      </div>`
+      : `<a class="btn-add-grok" href="${escapeHtml(bot.url)}" target="_blank" rel="noopener noreferrer">Add to Grok Bot</a>`;
+
     const li = document.createElement("li");
     li.className = "grok-card";
+    if (guide) li.classList.add("has-guide");
     li.dataset.cat = bot.categorySlug;
     li.dataset.mode = bot.modeCode;
     li.innerHTML = `
       <div class="grok-card-head">
-        <h3>${escapeHtml(bot.name)}</h3>
+        ${titleHtml}
         ${author || ""}
       </div>
       <p class="grok-desc">${escapeHtml(bot.description)}</p>
@@ -61,9 +96,10 @@
         <div class="grok-badges">
           <span class="badge badge-cat">${escapeHtml(bot.category)}</span>
           <span class="badge badge-mode" data-mode="${escapeHtml(bot.modeCode)}" title="${escapeHtml(bot.modeTitle || "")}">${escapeHtml(bot.mode)}</span>
+          ${guideBadge}
           ${langBadge}
         </div>
-        <a class="btn-add-grok" href="${escapeHtml(bot.url)}" target="_blank" rel="noopener noreferrer">Add to Grok Bot</a>
+        ${actions}
       </div>
     `;
     return li;
@@ -74,6 +110,7 @@
     return data.bots.filter((bot) => {
       if (activeCategory !== "all" && bot.categorySlug !== activeCategory) return false;
       if (activeMode !== "all" && bot.modeCode !== activeMode) return false;
+      if (activeGuide === "guides" && !guideForBot(bot)) return false;
       return botMatchesSearch(bot, q);
     });
   }
@@ -124,15 +161,27 @@
     });
   }
 
-  fetch("bots-data.json")
-    .then((r) => {
+  const guideChipsEl = document.getElementById("grok-guide-chips");
+
+  Promise.all([
+    fetch("bots-data.json").then((r) => {
       if (!r.ok) throw new Error("Failed to load bot data");
       return r.json();
-    })
-    .then((json) => {
+    }),
+    fetch("stock-guide-manifest.json").then((r) => {
+      if (!r.ok) return { byBotId: {} };
+      return r.json();
+    }),
+  ])
+    .then(([json, manifest]) => {
       data = json;
+      guideManifest = manifest;
       if (data.bots.length !== 315) {
         console.warn("Expected 315 bots, got", data.bots.length);
+      }
+      const guideCountEl = document.getElementById("grok-guide-count");
+      if (guideCountEl && manifest.guideCount) {
+        guideCountEl.textContent = String(manifest.guideCount);
       }
       bindChips(catChipsEl, "data-cat", (v) => {
         activeCategory = v;
@@ -140,6 +189,11 @@
       bindChips(modeChipsEl, "data-mode", (v) => {
         activeMode = v;
       });
+      if (guideChipsEl) {
+        bindChips(guideChipsEl, "data-guide", (v) => {
+          activeGuide = v;
+        });
+      }
       bindSearch();
       updateList();
     })
