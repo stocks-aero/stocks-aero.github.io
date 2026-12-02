@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Combined reference for all 145 Moomoo (107) and TradingView (38) official MCP tools — parameters, categories, and examples." />
+  <title>MCP Capabilities Reference — Stocks Aero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+
+  <script src="../js/auth-guard.js" data-login="../index.html"></script>
+</head>
+<body class="mcp-page mcp-details-page">
+  <header class="dash-header" id="zone-header"></header>
+
+  <main class="dash-main">
+    <section class="mcp-hero" aria-labelledby="mcp-details-heading">
+      <h1 id="mcp-details-heading">MCP capabilities reference</h1>
+      <p class="mcp-hero-lead">
+        Side-by-side documentation for every tool on Moomoo’s and TradingView’s official Model Context Protocol servers
+        (<strong>145 tools</strong>: 107 Moomoo + 38 TradingView). Use this page to pick the right server, filter by category,
+        and inspect full parameter schemas before wiring an assistant in Cursor or another MCP client.
+      </p>
+      <p class="mcp-category-counts" id="mcp-details-summary" aria-live="polite">Loading…</p>
+    </section>
+
+    <section class="mcp-compare panel" aria-labelledby="mcp-compare-heading">
+      <h2 id="mcp-compare-heading" class="mcp-compare-title">When to use which server</h2>
+      <div class="mcp-compare-grid">
+        <article>
+          <h3><span class="mcp-server-pill moomoo">Moomoo MCP</span> · 107 tools</h3>
+          <p>
+            Live and paper brokerage accounts, real order routing, crypto wallets, Level 2 order book,
+            options chains, unusual derivatives flow, short volume, fundamentals, capital flow, and multi-market news.
+            OAuth scopes: <code>quote:read</code>, <code>quote:write</code>, <code>trade:read</code>, <code>trade:write</code>.
+          </p>
+          <p class="mcp-server-url"><a href="https://mcp.moomoo.com/mcp">https://mcp.moomoo.com/mcp</a></p>
+        </article>
+        <article>
+          <h3><span class="mcp-server-pill tradingview">TradingView MCP</span> · 38 tools</h3>
+          <p>
+            Pine Script compile, validate, indicator runs and strategy backtests, price alerts, technical ratings,
+            market screeners, watchlists, macro calendar, economic series, filings, transcripts, and symbol news.
+          </p>
+          <p class="mcp-server-url"><a href="https://mcp.tradingview.com/mcp">https://mcp.tradingview.com/mcp</a></p>
+        </article>
+      </div>
+      <div class="mcp-caveats">
+        <h3>Important caveats (from tool schemas)</h3>
+        <ul>
+          <li>
+            <strong>TradingView alerts:</strong> MCP supports <em>simple price conditions</em> only (cross / cross_up / cross_down / greater / less).
+            Multi-condition and indicator (study) alerts are rejected; webhooks cannot be created via MCP (2FA required on tradingview.com).
+          </li>
+          <li>
+            <strong>Moomoo trading:</strong> Before any live or paper order, call <code>account_authorized_trd_accs</code> with
+            <code>sim_trade_account_list</code> and have the user confirm the target account.
+            <code>trade:write</code> can place, modify, or cancel <em>real</em> orders.
+          </li>
+          <li>
+            <strong>TradingView screener columns:</strong> Many fundamentals, estimates, dividend, sector/industry, and ETF columns are unavailable and may be dropped from responses.
+          </li>
+          <li>
+            <strong>Pine scripts:</strong> Only <code>USER;</code> scripts can be updated via MCP; published or built-in scripts must be forked with <code>mcp-tv-create-pine-script</code>.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <nav class="mcp-server-tabs filter-tabs" id="mcp-server-tabs" role="tablist" aria-label="Filter by MCP server">
+      <button type="button" role="tab" class="active" data-server="all" aria-selected="true">All (145)</button>
+      <button type="button" role="tab" data-server="moomoo" aria-selected="false">Moomoo MCP (107)</button>
+      <button type="button" role="tab" data-server="tradingview" aria-selected="false">TradingView MCP (38)</button>
+    </nav>
+
+    <nav class="filter-tabs" id="mcp-category-tabs" role="tablist" aria-label="Filter by category"></nav>
+
+    <div class="mcp-toolbar mcp-details-toolbar">
+      <div class="mcp-search-wrap">
+        <label class="sr-only" for="mcp-search">Search tools</label>
+        <input type="search" id="mcp-search" placeholder="Search names, descriptions, parameters…" autocomplete="off" />
+      </div>
+      <div class="mcp-access-filter" role="group" aria-label="Filter by read or write">
+        <button type="button" class="active" data-access="all">All access</button>
+        <button type="button" data-access="read">Read</button>
+        <button type="button" data-access="write">Write</button>
+      </div>
+      <p class="mcp-visible-count" id="mcp-visible-count" aria-live="polite"></p>
+    </div>
+
+    <div class="mcp-tools-grid" id="mcp-tools-grid" data-empty="false"></div>
+
+    <footer class="mcp-foot">
+      Schema sources: <code>MCP_details/moomoo-tools-schema.json</code>,
+      <code>MCP_details/tradingview-tools-schema.json</code> ·
+      Regenerate: <code>npm run build:mcp-details</code> ·
+      <a href="../MoomooMCP/">Moomoo only</a> ·
+      <a href="../TradingViewMCP/">TradingView only</a> ·
+      <a href="../dashboard.html">Dashboard</a>
+    </footer>
+  </main>
+
+  <script src="../js/auth-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>window.StocksAeroAuth?.requireAuth("../index.html");</script>
+  <script src="../js/market-session.js"></script>
+  <script src="../js/nav.js" data-active="mcp"></script>
+
+  <script src="tools-data.js"></script>
+  <script src="../js/mcp-details-app.js"></script>
+</body>
+</html>

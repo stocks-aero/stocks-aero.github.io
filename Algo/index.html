@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Moomoo Algo MACD 10m crossover strategy — interactive flow, MCP tool mapping, Pine Script and agent-loop build guides." />
+  <title>Moomoo Algo — MACD Crossover — Stocks Aero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="../js/auth-guard.js" data-login="../index.html"></script>
+</head>
+<body class="algo-page mcp-page">
+  <header class="dash-header" id="zone-header"></header>
+
+  <main class="dash-main algo-main">
+    <section class="algo-hero" aria-labelledby="algo-heading">
+      <h1 id="algo-heading">Moomoo Algo — MACD 10-minute crossover</h1>
+      <p class="algo-hero-lead">
+        Recreation of the owner’s <strong>Live Trade</strong> visual strategy from the Moomoo desktop app (Strategy tab, 75% zoom, <span class="tabular-nums">8/500</span> nodes).
+        Variable names such as <code>Trigger_Symbol1</code>, <code>Buying_Power</code>, and <code>Allocation_Ratio</code> match the canvas.
+        Truncated node text from the screenshot stays truncated—nothing invented beyond that.
+      </p>
+      <p class="algo-hero-links">
+        Tool references: <a href="../MoomooMCP/">MoomooMCP</a> (107 tools) ·
+        <a href="../TradingViewMCP/">TradingViewMCP</a> (38 tools) ·
+        <a href="../MCP_details/">MCP details</a>
+      </p>
+    </section>
+
+    <section class="algo-canvas-section" aria-labelledby="flow-heading">
+      <div class="algo-canvas-toolbar" role="group" aria-label="Canvas chrome (decorative)">
+        <span class="algo-mode-pill">Live Trade</span>
+        <span class="algo-zoom tabular-nums">75%</span>
+        <span class="algo-node-count tabular-nums">8/500 nodes</span>
+        <span class="algo-ts">Dec 2 · reference screenshot</span>
+      </div>
+
+      <h2 id="flow-heading">Strategy flow</h2>
+      <p class="algo-hint">Hover, focus, or click a node for a plain-English explanation.</p>
+
+      <div class="algo-flow-wrap">
+        <svg id="algo-flow-svg" class="algo-flow-svg" viewBox="0 0 1200 680" role="img" aria-label="MACD crossover strategy flow diagram">
+          <rect class="algo-canvas-bg" width="100%" height="100%" fill="transparent" />
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#6b7280" />
+            </marker>
+          </defs>
+          <!-- edges -->
+          <path class="algo-edge" d="M600 88 L600 118" marker-end="url(#arrow)" />
+          <path class="algo-edge" d="M540 168 Q340 200 300 218" marker-end="url(#arrow)" />
+          <path class="algo-edge" d="M660 168 Q860 200 900 218" marker-end="url(#arrow)" />
+          <text class="algo-branch" x="470" y="188">Yes</text>
+          <text class="algo-branch" x="690" y="188">No</text>
+          <path class="algo-edge" d="M300 278 L300 298" marker-end="url(#arrow)" />
+          <text class="algo-branch" x="318" y="272">Yes</text>
+          <path class="algo-edge" d="M300 398 L300 418" marker-end="url(#arrow)" />
+          <path class="algo-edge" d="M300 518 L300 538" marker-end="url(#arrow)" />
+          <text class="algo-branch" x="318" y="512">Yes</text>
+          <path class="algo-edge" d="M900 278 L900 298" marker-end="url(#arrow)" />
+          <text class="algo-branch" x="918" y="272">Yes</text>
+
+          <!-- nodes as foreignObject HTML for wrapping -->
+          <foreignObject x="500" y="20" width="200" height="72" class="algo-flow-node" data-node="start" tabindex="0">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="algo-node algo-node--start"><span class="algo-stripe"></span><div><strong>Start</strong><div class="algo-node-body">Securities Strategy</div></div></div>
+          </foreignObject>
+          <foreignObject x="380" y="118" width="440" height="56" class="algo-flow-node" data-node="positions" tabindex="0">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="algo-node algo-node--condition"><span class="algo-stripe"></span><div><strong>Positions Held</strong><div class="algo-node-body">Holding Qty of <span class="algo-var">Trigger_Symbol1</span> = 0 share(s) ?</div></div></div>
+          </foreignObject>
+          <foreignObject x="130" y="218" width="340" height="64" class="algo-flow-node" data-node="golden" tabindex="0">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="algo-node algo-node--condition"><span class="algo-stripe"></span><div><strong>Golden Cross</strong><div class="algo-node-body">MACD · Technical Pattern (10m) of <span class="algo-var">Trigger_Symbol1</span> is Golden Cross ?</div></div></div>
+          </foreignObject>
+          <foreignObject x="730" y="218" width="340" height="64" class="algo-flow-node" data-node="death" tabindex="0">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="algo-node algo-node--condition"><span class="algo-stripe"></span><div><strong>Deadth Cross</strong><div class="algo-node-body">MACD · Technical Pattern (10m) of <span class="algo-var">Trigger_Symbol1</span> is Death Cross ?</div></div></div>
+          </foreignObject>
+          <foreignObject x="130" y="298" width="340" height="56" class="algo-flow-node" data-node="buying" tabindex="0">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="algo-node algo-node--action"><span class="algo-stripe"></span><div><strong>Buying_Power</strong><div class="algo-node-body">Assign Max Qty to… to <span class="algo-var">Buying_Power</span></div></div></div>
+          </foreignObject>
+          <foreignObject x="130" y="418" width="340" height="56" class="algo-flow-node" data-node="open" tabindex="0">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="algo-node algo-node--condition"><span class="algo-stripe"></span><div><strong>Open New Position</strong><div class="algo-node-body">Lot Size of <span class="algo-var">Trigger_Symbol1</span> ≤ <span class="algo-var">Buying_Power</span> ?</div></div></div>
+          </foreignObject>
+          <foreignObject x="130" y="538" width="340" height="56" class="algo-flow-node" data-node="buy" tabindex="0">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="algo-node algo-node--action"><span class="algo-stripe"></span><div><strong>Buy Specified Shares</strong><div class="algo-node-body">Buy <span class="algo-var">Allocation_Ratio</span> Max Qty to Buy (Cash) of <span class="algo-var">Trigger_Symbol1</span> with L…</div></div></div>
+          </foreignObject>
+          <foreignObject x="730" y="298" width="340" height="56" class="algo-flow-node" data-node="sell" tabindex="0">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="algo-node algo-node--action"><span class="algo-stripe"></span><div><strong>Sell Available Holdings</strong><div class="algo-node-body">Sell 100% Max Qty to Sell of <span class="algo-var">Trigger_Symbol1</span> with Lmt order at Lmt Price (Bar Clos…</div></div></div>
+          </foreignObject>
+        </svg>
+
+        <aside id="algo-node-detail" class="algo-detail-panel" aria-live="polite">
+          <p class="algo-detail-kicker">Selected node</p>
+          <h3 id="algo-node-title">Start</h3>
+          <p><span id="algo-node-type" class="algo-type-badge" data-kind="start">Start</span></p>
+          <p id="algo-node-explain" class="algo-detail-text"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="logic-heading">
+      <h2 id="logic-heading">What this strategy does</h2>
+      <p>
+        This is a <strong>long-only MACD crossover</strong> on <strong>10-minute</strong> bars for a single trigger symbol (<code>Trigger_Symbol1</code>):
+      </p>
+      <ol class="algo-ol">
+        <li>If you hold <strong>zero shares</strong>, wait for a <strong>golden cross</strong> (MACD line crosses above signal). Then size the order from cash (<code>Buying_Power</code> / <code>Allocation_Ratio</code>), confirm one lot fits, and <strong>buy</strong> with a limit order.</li>
+        <li>If you <strong>already hold</strong> shares, wait for a <strong>death cross</strong>. Then <strong>sell 100%</strong> of sellable quantity with a limit at bar close (per node label; remainder truncated in screenshot).</li>
+      </ol>
+      <h3>Risks and limitations</h3>
+      <ul class="algo-ul-warn">
+        <li><strong>Whipsaws:</strong> 10m MACD crossovers flip often in sideways markets; each round-trip pays spread, fees, and slippage.</li>
+        <li><strong>No stop-loss:</strong> The canvas shows no protective exit except the death cross while holding—gaps can overshoot before the next 10m bar.</li>
+        <li><strong>Limit at bar close:</strong> A close-priced limit may not fill in fast markets; the strategy can signal without execution.</li>
+        <li><strong>Single symbol, long-only:</strong> No hedge, no short, no position scaling rules beyond allocation.</li>
+        <li><strong>Bar timing:</strong> Logic evaluates on Moomoo’s bar schedule; MCP polling agents are not tick-synchronous.</li>
+      </ul>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="mcp-heading">
+      <h2 id="mcp-heading">How to build this with MCP</h2>
+      <p class="algo-callout">
+        <strong>Can MCP deploy this Moomoo Algo canvas?</strong>
+        No. None of the 107 Moomoo MCP tools create, edit, or publish a visual Algo strategy graph.
+        <code>trading_order_place</code> supports exchange <em>algo order types</em> (TWAP, VWAP, …)—not the Moomoo Strategy tab.
+        Build the canvas in the Moomoo app; use MCP to <em>reproduce the logic</em> via polling plus (after your confirmation) orders.
+      </p>
+
+      <div class="algo-table-wrap">
+        <table class="algo-table">
+          <thead>
+            <tr>
+              <th scope="col">Flow node</th>
+              <th scope="col">Moomoo MCP</th>
+              <th scope="col">TradingView MCP</th>
+              <th scope="col">Gap / notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Start</strong> (Securities Strategy)</td>
+              <td colspan="2">—</td>
+              <td>No tool deploys a Moomoo Strategy canvas; configure in the desktop app.</td>
+            </tr>
+            <tr>
+              <td><strong>Positions Held</strong> (qty = 0?)</td>
+              <td><code>account_positions</code> (<code>acc_id</code>, optional <code>code</code>) or paper <code>sim_trade_position_list</code> (<code>acc_id</code>, <code>market</code>)</td>
+              <td>—</td>
+              <td>Derive holding qty for <code>Trigger_Symbol1</code>; no boolean “flat?” helper.</td>
+            </tr>
+            <tr>
+              <td><strong>Golden / Death Cross</strong> (MACD 10m)</td>
+              <td><code>quote_history_kline</code> (<code>symbol</code>, <code>ktype</code>: <strong>26</strong> = 10-min, <code>end</code>, <code>num</code>) then compute MACD cross in the agent; or <code>quote_unusual_technical</code> (<code>symbol</code>, <code>indicator_filters</code>: <code>MACD</code>) for recent anomaly text—not a structured golden/death flag on 10m</td>
+              <td><code>mcp-tv-get-technicals-rating</code> (<code>symbol</code>, <code>interval</code>: <code>10m</code>) for MACD snapshot; <code>mcp-tv-get-ohlcv</code> (<code>symbol</code>, <code>interval</code>: <code>10m</code>, <code>count</code>) to compute crossover; <code>mcp-tv-run-pine-indicator</code> with MACD logic on <code>10m</code></td>
+              <td>Neither MCP exposes Moomoo’s exact “Technical Pattern is Golden Cross?” predicate.</td>
+            </tr>
+            <tr>
+              <td><strong>Buying_Power</strong></td>
+              <td><code>account_funds</code> (<code>acc_id</code>, <code>currency</code>); <code>account_trading_info</code> (<code>acc_id</code>, <code>code</code>, <code>order_type</code>, <code>price</code> when limit); paper: <code>sim_trade_cash_info</code>, <code>sim_trade_max_buy_sell</code></td>
+              <td>—</td>
+              <td><code>Allocation_Ratio</code> is strategy-side math on max qty, not an MCP field.</td>
+            </tr>
+            <tr>
+              <td><strong>Open New Position</strong> (lot ≤ power)</td>
+              <td><code>quote_stock_basicinfo</code> (<code>code_list</code>) → <code>lot size</code>; compare to max buy from <code>account_trading_info</code></td>
+              <td>—</td>
+              <td>Comparison is agent logic, not a single tool call.</td>
+            </tr>
+            <tr>
+              <td><strong>Buy Specified Shares</strong></td>
+              <td><code>trading_order_place</code> (<code>acc_id</code>, <code>side</code>: <code>BUY</code>, <code>order_type</code>: <code>LIMIT</code>, <code>qty</code>, <code>time_in_force</code>, <code>code</code>, <code>price</code>) or <code>sim_trade_input_order</code>; confirm account via <code>account_authorized_trd_accs</code> + <code>sim_trade_account_list</code>; <code>trading_order_confirm</code> if <code>need_order_confirm</code></td>
+              <td>—</td>
+              <td>Limit at bar close: use <code>quote_stock_quote</code> or last 10m bar from klines for <code>price</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Sell Available Holdings</strong></td>
+              <td><code>account_trading_info</code> for max sell; <code>trading_order_place</code> (<code>side</code>: <code>SELL</code>, …) or <code>sim_trade_input_order</code> (<code>order_side</code>: <code>2</code>)</td>
+              <td>—</td>
+              <td>“100% max qty to sell” maps to sellable qty from trading info, not a dedicated MCP flag.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="algo-muted">
+        Account pickers: always pair live tools with paper counterparts and confirm with the owner before any <code>trade:write</code> call.
+      </p>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="tv-heading">
+      <h2 id="tv-heading">Approach A — TradingView Pine v6 + MCP</h2>
+      <p>Encode the same long-only MACD 10m logic in Pine, validate and backtest via TradingView MCP, save to your account, then run alerts from TradingView (MCP cannot create indicator-based alerts).</p>
+      <pre class="algo-code" id="pine-sample"><code>//@version=6
+strategy("MACD 10m Long-Only Crossover", overlay=true, pyramiding=0,
+     default_qty_type=strategy.percent_of_equity, default_qty_value=100)
+
+fastLen = input.int(12, "MACD fast")
+slowLen = input.int(26, "MACD slow")
+sigLen  = input.int(9,  "MACD signal")
+
+[macdLine, signalLine, histLine] = ta.macd(close, fastLen, slowLen, sigLen)
+golden = ta.crossover(macdLine, signalLine)
+death  = ta.crossunder(macdLine, signalLine)
+
+if strategy.position_size == 0 and golden
+    strategy.entry("Long", strategy.long)
+if strategy.position_size &gt; 0 and death
+    strategy.close_all()</code></pre>
+      <ol class="algo-ol">
+        <li><strong>Validate:</strong> <code>mcp-tv-validate-pine-script</code> with <code>code</code> (above).</li>
+        <li><strong>Backtest:</strong> <code>mcp-tv-run-pine-backtest</code> with <code>symbol</code> (e.g. <code>NASDAQ:TSLA</code>), <code>timeframe</code>: <code>10m</code>, <code>code</code>.</li>
+        <li><strong>Save:</strong> <code>mcp-tv-create-pine-script</code> with <code>code</code> and optional <code>name</code>.</li>
+        <li><strong>Alerts:</strong> <code>mcp-tv-create-alert</code> only supports simple <em>price</em> conditions—not MACD studies (schema rejects indicator alerts). Add strategy alerts in the TradingView UI after saving the script.</li>
+      </ol>
+      <p><strong>Example prompt:</strong> “Validate this Pine v6 MACD 10m long-only strategy, backtest on NASDAQ:TSLA for the last 90 days, then save it if compile-clean.”</p>
+      <pre class="algo-code algo-json"><code>{
+  "tool": "mcp-tv-run-pine-backtest",
+  "arguments": {
+    "symbol": "NASDAQ:TSLA",
+    "timeframe": "10m",
+    "code": "//@version=6\nstrategy(...)",
+    "date_from": "2025-09-01",
+    "include_trades": 10
+  }
+}</code></pre>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="agent-heading">
+      <h2 id="agent-heading">Approach B — Moomoo MCP agent loop (10m cadence)</h2>
+      <p class="algo-callout algo-callout--confirm">
+        <strong>Owner rule:</strong> Scheduled assistant runs may <em>check and report</em> only.
+        They must <strong>wait for your explicit confirmation in chat</strong> before calling <code>trading_order_place</code>, <code>sim_trade_input_order</code>, or any other order placement tool. Never auto-trade on a timer.
+      </p>
+      <h3>Scheduled check (every 10 minutes)</h3>
+      <ol class="algo-ol">
+        <li><code>account_authorized_trd_accs</code> — confirm which live account to use (or paper via <code>sim_trade_account_list</code>).</li>
+        <li><code>account_positions</code> with <code>code</code> for <code>US.&lt;TICKER&gt;</code> — branch flat vs holding.</li>
+        <li>MACD cross: <code>quote_history_kline</code> (<code>ktype</code>: 26, <code>num</code>: 50, <code>end</code>: today) <em>or</em> <code>mcp-tv-get-ohlcv</code> (<code>interval</code>: <code>10m</code>) and detect crossover in code.</li>
+        <li>If buy path: <code>account_funds</code>, <code>account_trading_info</code>, <code>quote_stock_basicinfo</code> for lot size; summarize proposed limit price from last bar close.</li>
+        <li>If sell path: <code>account_trading_info</code> for max sell qty; summarize proposed limit sell.</li>
+        <li>Post a concise report to chat; <strong>stop</strong> unless the owner replies “confirm” (or equivalent).</li>
+      </ol>
+      <p><strong>Example check prompt:</strong> “Every 10 minutes during US RTH, report MACD 10m state and position for US.AAPL on my confirmed account—do not place orders.”</p>
+      <pre class="algo-code algo-json"><code>{
+  "tool": "account_positions",
+  "arguments": {
+    "acc_id": "&lt;confirmed-acc-id&gt;",
+    "code": "US.AAPL"
+  }
+}</code></pre>
+      <p><strong>Example confirm prompt (after you approve):</strong> “Yes—place the limit buy we discussed on the live account I confirmed.”</p>
+      <pre class="algo-code algo-json"><code>{
+  "tool": "trading_order_place",
+  "arguments": {
+    "acc_id": "&lt;confirmed-acc-id&gt;",
+    "code": "US.AAPL",
+    "side": "BUY",
+    "order_type": "LIMIT",
+    "qty": "&lt;computed-qty&gt;",
+    "price": "&lt;bar-close-price&gt;",
+    "time_in_force": "DAY"
+  }
+}</code></pre>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="compare-heading">
+      <h2 id="compare-heading">Comparison</h2>
+      <div class="algo-table-wrap">
+        <table class="algo-table algo-table--compare">
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">Moomoo Algo (native)</th>
+              <th scope="col">TradingView Pine + alerts</th>
+              <th scope="col">Moomoo MCP agent loop</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Latency</th>
+              <td>Runs on Moomoo bar close in-app</td>
+              <td>Chart alerts near real time (plan limits)</td>
+              <td>Polling ≤10m + human confirm delay</td>
+            </tr>
+            <tr>
+              <th scope="row">Automation</th>
+              <td>Fully automated live trade mode</td>
+              <td>Alerts yes; brokerage bridge is separate</td>
+              <td>Semi-auto—orders only after you confirm</td>
+            </tr>
+            <tr>
+              <th scope="row">Backtesting</th>
+              <td>Moomoo Backtest button on canvas</td>
+              <td><code>mcp-tv-run-pine-backtest</code> / Deep Backtest</td>
+              <td>Replay via Pine or paper <code>sim_trade_*</code>; no native MCP backtester</td>
+            </tr>
+            <tr>
+              <th scope="row">Where it runs</th>
+              <td>Moomoo desktop / mobile</td>
+              <td>TradingView cloud + your devices</td>
+              <td>Cursor / MCP host + Moomoo API</td>
+            </tr>
+            <tr>
+              <th scope="row">Key risks</th>
+              <td>Platform logic; limit fill uncertainty</td>
+              <td>Alert ≠ execution; no MCP indicator alerts</td>
+              <td>Poll gaps, manual step, API / OAuth failures</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="mcp-foot">
+      Screenshot reference · No credentials on this page ·
+      <a href="../dashboard.html">Dashboard</a>
+    </footer>
+  </main>
+
+  <script src="../js/auth-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>window.StocksAeroAuth?.requireAuth("../index.html");</script>
+  <script src="../js/market-session.js"></script>
+  <script src="../js/nav.js" data-active="algo"></script>
+  <script src="../js/algo-app.js"></script>
+</body>
+</html>

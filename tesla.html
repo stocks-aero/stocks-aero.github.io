@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Tesla (NASDAQ:TSLA) tracking, TradingView charts, and API integration guide" />
+  <title>Tesla (TSLA) — Stocks Aero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="tesla-page">
+  <header class="dash-header" id="zone-header"></header>
+
+  <main class="dash-main tesla-main">
+  <section class="tesla-hero" aria-labelledby="tesla-heading">
+      <h1 id="tesla-heading">Tesla, Inc. <span class="tesla-symbol">NASDAQ:TSLA</span></h1>
+      <p class="tesla-hero-lead">
+        Live chart, symbol widgets, and a practical guide to pulling <code>NASDAQ:TSLA</code> data from TradingView
+        (embedded widgets, scanner endpoint, webhooks, and Python/MCP).
+      </p>
+    </section>
+
+    <section class="tesla-chart-section" aria-labelledby="chart-heading">
+      <div class="panel tesla-chart-panel">
+        <div class="panel-head tesla-chart-head">
+          <h2 id="chart-heading" style="margin:0;font-size:1rem">Advanced chart</h2>
+          <div class="chart-control-bar">
+            <span class="control-label">Timezone</span>
+            <div class="filter-tabs compact" role="group" aria-label="Chart timezone">
+              <button type="button" data-tz="Australia/Melbourne">Melbourne</button>
+              <button type="button" data-tz="Asia/Singapore">Singapore</button>
+              <button type="button" class="active" data-tz="America/New_York">New York</button>
+            </div>
+            <span class="control-label">Interval</span>
+            <div class="filter-tabs compact" role="group" aria-label="Chart interval">
+              <button type="button" data-interval="1m">1m</button>
+              <button type="button" data-interval="5m">5m</button>
+              <button type="button" data-interval="15m">15m</button>
+              <button type="button" data-interval="1H">1H</button>
+              <button type="button" data-interval="4H">4H</button>
+              <button type="button" class="active" data-interval="1D">1D</button>
+              <button type="button" data-interval="1W">1W</button>
+            </div>
+          </div>
+          <div class="study-toggles" aria-label="Studies">
+            <label><input type="checkbox" data-study="volume" checked /> Volume</label>
+            <label><input type="checkbox" data-study="ema20" /> EMA 20</label>
+            <label><input type="checkbox" data-study="ema50" /> EMA 50</label>
+            <label><input type="checkbox" data-study="rsi" /> RSI</label>
+            <label><input type="checkbox" data-study="macd" /> MACD</label>
+          </div>
+        </div>
+        <p class="offline-notice" id="tesla-chart-offline-notice" hidden>
+          TradingView scripts are blocked or offline — showing canvas fallback so layout stays intact.
+        </p>
+        <div class="tesla-chart-wrap" id="tesla-chart-host">
+          <div id="tesla-tv-advanced-chart" style="height:100%;width:100%"></div>
+        </div>
+        <div class="chart-fallback tesla-chart-fallback" id="tesla-chart-fallback" style="display:none">
+          <canvas id="tesla-fallback-canvas"></canvas>
+          <p id="tesla-fallback-label" style="text-align:center;color:var(--text-muted);font-size:0.85rem"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tesla-widgets-grid" aria-label="TSLA market widgets">
+      <div class="panel tesla-widget-panel">
+        <h3>Symbol info</h3>
+        <div class="tradingview-widget-container" id="tv-symbol-info-root">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>
+          {
+            "symbol": "NASDAQ:TSLA",
+            "width": "100%",
+            "locale": "en",
+            "colorTheme": "dark",
+            "isTransparent": false
+          }
+          </script>
+        </div>
+        <p class="widget-fallback" id="tv-symbol-info-fallback" hidden>Widget unavailable — check network or ad blockers.</p>
+      </div>
+      <div class="panel tesla-widget-panel">
+        <h3>Technical analysis</h3>
+        <div class="tradingview-widget-container" id="tv-ta-root">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
+          {
+            "interval": "1D",
+            "width": "100%",
+            "isTransparent": false,
+            "height": 400,
+            "symbol": "NASDAQ:TSLA",
+            "showIntervalTabs": true,
+            "displayMode": "multiple",
+            "locale": "en",
+            "colorTheme": "dark"
+          }
+          </script>
+        </div>
+      </div>
+      <div class="panel tesla-widget-panel tesla-session-panel">
+        <h3>TSLA US session today</h3>
+        <p class="session-hint">Pre-market, regular, and after-hours in Melbourne &amp; Singapore local time.</p>
+        <div id="tsla-session-card" class="tsla-session-card"></div>
+      </div>
+      <div class="panel tesla-widget-panel tesla-financials-panel">
+        <h3>Financials &amp; key stats</h3>
+        <div class="tradingview-widget-container" id="tv-financials-root">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-financials.js" async>
+          {
+            "symbol": "NASDAQ:TSLA",
+            "colorTheme": "dark",
+            "displayMode": "regular",
+            "isTransparent": false,
+            "locale": "en",
+            "width": "100%",
+            "height": 480
+          }
+          </script>
+        </div>
+      </div>
+    </section>
+
+    <section class="tesla-guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading">TradingView API Guide for TSLA</h2>
+      <div class="guide-callout">
+        <strong>Accuracy note:</strong>
+        TradingView does <em>not</em> ship a documented public REST quote API with API keys for arbitrary server-side polling.
+        For <code>NASDAQ:TSLA</code>, use the approaches below — each with different trade-offs (CORS, rate limits, auth).
+      </div>
+
+      <article class="guide-block">
+        <h3>1. Official embedded widgets (HTML/JS)</h3>
+        <p>Free, client-side, ideal for GitHub Pages. Set <code>symbol: "NASDAQ:TSLA"</code> and your viewer timezone.</p>
+        <div class="code-block">
+          <div class="code-block-head">
+            <span>Widget bootstrap</span>
+            <button type="button" class="btn-ghost btn-copy" data-copy-target="snippet-widgets">Copy</button>
+          </div>
+          <pre id="snippet-widgets"><code>&lt;script src="https://s3.tradingview.com/tv.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+new TradingView.widget({
+  container_id: "chart",
+  symbol: "NASDAQ:TSLA",
+  interval: "D",
+  timezone: "Australia/Melbourne", // or "Asia/Singapore"
+  theme: "dark",
+  locale: "en",
+});
+&lt;/script&gt;</code></pre>
+        </div>
+      </article>
+
+      <article class="guide-block">
+        <h3>2. TradingView scanner endpoint (unofficial JSON POST)</h3>
+        <p>
+          <code>POST https://scanner.tradingview.com/america/scan</code> returns screener fields for tickers.
+          Undocumented and rate-limited; browsers hit CORS — run from a backend, script, or GitHub Action.
+        </p>
+        <p>Build a custom request below, or start from this minimal scan:</p>
+        <div class="code-block">
+          <div class="code-block-head"><span>Minimal scan body</span><button type="button" class="btn-ghost btn-copy" data-copy-target="snippet-min-scan">Copy</button></div>
+          <pre id="snippet-min-scan"><code>{
+  "symbols": { "tickers": ["NASDAQ:TSLA"] },
+  "columns": ["close", "change", "volume"]
+}</code></pre>
+        </div>
+      </article>
+
+      <article class="guide-block guide-builder">
+        <h3>Interactive scanner request builder</h3>
+        <p>Toggle fields and timeframe suffix; snippets update live for <code>NASDAQ:TSLA</code>.</p>
+        <label class="builder-tf-label" for="builder-timeframe">Indicator timeframe suffix</label>
+        <select id="builder-timeframe">
+          <option value="1D">1D (no suffix)</option>
+          <option value="1H">1H (|60)</option>
+          <option value="15m">15m (|15)</option>
+          <option value="4H">4H (|240)</option>
+          <option value="1W">1W (|1W)</option>
+        </select>
+        <div class="builder-field-toggles" id="builder-field-toggles"></div>
+        <div class="code-block">
+          <div class="code-block-head"><span>curl</span><button type="button" class="btn-ghost btn-copy" data-copy-target="snippet-curl">Copy</button></div>
+          <pre id="snippet-curl"><code></code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block-head"><span>Python (requests)</span><button type="button" class="btn-ghost btn-copy" data-copy-target="snippet-python">Copy</button></div>
+          <pre id="snippet-python"><code></code></pre>
+        </div>
+        <div class="code-block">
+          <div class="code-block-head"><span>Node.js (fetch)</span><button type="button" class="btn-ghost btn-copy" data-copy-target="snippet-node">Copy</button></div>
+          <pre id="snippet-node"><code></code></pre>
+        </div>
+        <pre id="snippet-json-note" class="sr-only" aria-hidden="true"></pre>
+      </article>
+
+      <article class="guide-block">
+        <h3>3. TradingView webhook alerts (push API)</h3>
+        <ol class="guide-steps">
+          <li>Create a TradingView account with 2FA if you need webhook delivery.</li>
+          <li>On a <code>NASDAQ:TSLA</code> chart, create an alert (price, indicator, or Pine).</li>
+          <li>Enable <strong>Webhook URL</strong> and point at your endpoint (Cloudflare Worker, FastAPI, or GitHub Actions <code>repository_dispatch</code>).</li>
+          <li>Use the JSON message template TradingView sends, e.g. <code>ticker</code>, <code>exchange</code>, <code>price</code>, <code>volume</code>, <code>interval</code>, <code>time</code>.</li>
+        </ol>
+        <div class="code-block">
+          <div class="code-block-head"><span>Example webhook payload</span><button type="button" class="btn-ghost btn-copy" data-copy-target="snippet-webhook">Copy</button></div>
+          <pre id="snippet-webhook"><code>{
+  "ticker": "TSLA",
+  "exchange": "NASDAQ",
+  "price": "352.10",
+  "volume": "12500000",
+  "interval": "15",
+  "time": "2026-12-01T14:30:00Z"
+}</code></pre>
+        </div>
+      </article>
+
+      <article class="guide-block">
+        <h3>4. Python <code>tradingview-ta</code> &amp; TradingView MCP</h3>
+        <p>Unofficial Python TA plus official MCP tools in Cursor for OHLCV, ratings, screener fields, and news.</p>
+        <div class="code-block">
+          <div class="code-block-head"><span>Python tradingview-ta</span><button type="button" class="btn-ghost btn-copy" data-copy-target="snippet-tvta">Copy</button></div>
+          <pre id="snippet-tvta"><code>from tradingview_ta import TA_Handler, Interval
+
+analysis = TA_Handler(
+    symbol="TSLA",
+    screener="america",
+    exchange="NASDAQ",
+    interval=Interval.INTERVAL_1_DAY,
+)
+print(analysis.get_analysis().summary)</code></pre>
+        </div>
+        <p class="guide-foot">TradingView MCP (<a href="TradingViewMCP/">reference on this site</a>): use tools such as <code>get_symbol_data</code>, <code>get_ohlcv</code>, <code>get_technicals_rating</code>, and <code>get_news</code> with <code>NASDAQ:TSLA</code>.</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="js/auth-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>window.StocksAeroAuth?.requireAuth("index.html");</script>
+  <script src="js/market-session.js"></script>
+  <script src="js/nav.js" data-active="tesla"></script>
+  <script src="js/data-service.js"></script>
+  <script src="https://s3.tradingview.com/tv.js" async></script>
+  <script src="js/tesla-app.js"></script>
+</body>
+</html>

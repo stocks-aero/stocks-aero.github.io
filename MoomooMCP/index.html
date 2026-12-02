@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Moomoo official MCP server — all 107 tools for quotes, accounts, live and paper trading, crypto, and news." />
+  <title>Moomoo MCP — Stocks Aero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+
+  <script src="../js/auth-guard.js" data-login="../index.html"></script>
+</head>
+<body class="mcp-page">
+  <header class="dash-header" id="zone-header"></header>
+
+  <main class="dash-main">
+    <section class="mcp-hero" aria-labelledby="mcp-heading">
+      <h1 id="mcp-heading">Moomoo MCP capabilities</h1>
+      <p class="mcp-hero-lead">
+        Reference for every tool exposed by Moomoo’s official Model Context Protocol server (OAuth 2.1).
+        Connect MCP-aware assistants (e.g. Cursor) to multi-market quotes, fundamentals, account readouts,
+        paper trading, live order routing, crypto balances, and news—alongside the Stocks Aero dashboard.
+      </p>
+      <p class="mcp-server-url" id="mcp-server-link">https://mcp.moomoo.com/mcp</p>
+      <p class="mcp-category-counts" id="mcp-category-counts" aria-live="polite">Loading…</p>
+      <div class="mcp-oauth-block" aria-labelledby="mcp-oauth-heading">
+        <h2 id="mcp-oauth-heading" class="mcp-oauth-title">OAuth 2.1 scopes</h2>
+        <ul class="mcp-oauth-list" id="mcp-oauth-scopes"></ul>
+        <p class="mcp-oauth-warning">
+          <strong>quote:read</strong> and <strong>trade:read</strong> are read-only.
+          <strong>trade:write</strong> can place, modify, or cancel <em>real</em> brokerage orders (and simulated orders on paper accounts)—always confirm the account and order details with the user first.
+        </p>
+      </div>
+    </section>
+
+    <nav class="filter-tabs" id="mcp-category-tabs" role="tablist" aria-label="Filter by category"></nav>
+
+    <div class="mcp-toolbar">
+      <div class="mcp-search-wrap">
+        <label class="sr-only" for="mcp-search">Search capabilities</label>
+        <input type="search" id="mcp-search" placeholder="Search tools, parameters, examples…" autocomplete="off" />
+      </div>
+      <p class="mcp-visible-count" id="mcp-visible-count" aria-live="polite"></p>
+    </div>
+
+    <div class="mcp-tools-grid" id="mcp-tools-grid" data-empty="false"></div>
+
+    <footer class="mcp-foot">
+      Schema source: <code>MoomooMCP/tools-schema.json</code> ·
+      <a href="../MCP_details/">All MCP tools (145)</a> ·
+      <a href="https://www.moomoo.com/">Moomoo</a> ·
+      <a href="../dashboard.html">Back to dashboard</a>
+    </footer>
+  </main>
+
+  <script src="../js/auth-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>window.StocksAeroAuth?.requireAuth("../index.html");</script>
+  <script src="../js/market-session.js"></script>
+  <script src="../js/nav.js" data-active="moomoo"></script>
+
+  <script src="../js/moomoo-mcp-tools.js"></script>
+  <script src="../js/moomoo-mcp-app.js"></script>
+</body>
+</html>
