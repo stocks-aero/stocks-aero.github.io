@@ -10,6 +10,7 @@ test.describe("TradingView MCP reference page", () => {
     });
 
     await signIn(page);
+    await signIn(page);
     await page.goto("/TradingViewMCP/");
     await expect(page).toHaveTitle(/TradingView MCP/);
     await expect(page.locator("#mcp-tools-grid .mcp-card")).toHaveCount(38);
@@ -24,7 +25,7 @@ test.describe("TradingView MCP reference page", () => {
     await expect(page.locator(".mcp-tool-id")).toContainText("mcp-tv-get-ohlcv");
 
     await expect(
-      page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Dashboard" })
+      page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Dashboard", exact: true })
     ).toHaveAttribute("href", /dashboard\.html/);
 
     expect(errors).toEqual([]);

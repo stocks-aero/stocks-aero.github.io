@@ -45,7 +45,9 @@ test.describe("Combined MCP details reference", () => {
     ).toBeVisible();
 
     await expect(
-      page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "MoomooMCP" })
+      page
+        .getByRole("navigation", { name: "Primary" })
+        .getByRole("link", { name: "Moomoo", exact: true })
     ).toHaveAttribute("href", /MoomooMCP/);
 
     expect(errors).toEqual([]);
