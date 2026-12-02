@@ -18,6 +18,7 @@ Live site: [https://stocks-aero.github.io](https://stocks-aero.github.io) (after
 - Watchlist, positions, and price alerts in `localStorage`
 - Currency display: USD / AUD / SGD
 - **[TradingView MCP reference](TradingViewMCP/)** — browse all 38 official TradingView MCP tools (category filters + search); linked from the dashboard header
+- **[Combined MCP reference](MCP_details/)** — all **145** tools (107 Moomoo + 38 TradingView) with server tabs, read/write filters, full parameter tables, and side-by-side comparison notes
 
 ## Default credentials (demo)
 
@@ -65,6 +66,8 @@ dashboard.html      Main dashboard
 tesla.html          Tesla (NASDAQ:TSLA) tracking & TradingView API guide
 tesla/index.html    Redirect to tesla.html for /tesla/ on GitHub Pages
 TradingViewMCP/     TradingView MCP capabilities reference (38 tools)
+MCP_details/        Combined Moomoo + TradingView MCP reference (145 tools)
+MoomooMCP/          Moomoo MCP capabilities reference (107 tools)
 css/styles.css      Dark terminal theme
 js/auth-config.js   Credential hashes (documented)
 js/auth.js          Session + Web Crypto helpers
@@ -77,6 +80,8 @@ js/tesla-app.js     Tesla page chart controls, session card, API builder
 js/tradingview-mcp-tools.js  Generated MCP tool metadata (see scripts/build-mcp-tools-data.mjs)
 js/tradingview-mcp-app.js    MCP reference page UI
 scripts/build-mcp-tools-data.mjs  Regenerate tools JS from TradingViewMCP/tools-schema.json
+scripts/build-mcp-details-data.mjs  Build MCP_details/tools-data.js (run npm run build:mcp-details)
+js/mcp-details-app.js      Combined MCP reference UI
 tests/              Playwright smoke tests
 ```
 

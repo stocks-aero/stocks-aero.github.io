@@ -1,0 +1,1108 @@
+{
+  "mode": "namespace",
+  "namespace": "user-tradingview",
+  "namespaceStatus": "ready",
+  "tools": [
+    {
+      "tool": "mcp-tv-create-alert",
+      "description": "Create a TradingView alert with a simple price condition (price + cross/cross_up/cross_down/greater/less). Multi-condition and indicator-based (study) alerts are NOT supported yet and are rejected with an explanatory error. Webhook alerts can't be created through MCP: TradingView requires two-factor authentication to be verified before enabling webhooks, and this check isn't available for MCP connections yet — create the alert without a webhook, or set it up on tradingview.com. Returns the created alert payload with alert_id (persist it for updates/deletion) and status=\"starting\": TradingView starts the alert asynchronously, so the active flag is not returned — verify the actual state via get_alerts or list_alerts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "Symbol in EXCHANGE:TICKER format"
+          },
+          "price": {
+            "type": "number",
+            "description": "Price threshold for a simple price condition"
+          },
+          "condition": {
+            "type": "string",
+            "description": "Price condition type: cross, cross_up, cross_down, greater, less. Default cross"
+          },
+          "message": {
+            "type": "string",
+            "description": "Message shown when the alert fires (max 4000 chars)"
+          },
+          "name": {
+            "type": "string",
+            "description": "Alert name (max 300 chars)"
+          },
+          "resolution": {
+            "type": "string",
+            "description": "Chart resolution the alert is evaluated on: 1, 60 (hour), 1D, ... Default 1"
+          },
+          "expiration": {
+            "type": "string",
+            "description": "ISO expiration time; default now+30d"
+          },
+          "auto_deactivate": {
+            "type": "boolean",
+            "description": "Deactivate the alert after the first fire. Default false"
+          },
+          "email": {
+            "type": "boolean",
+            "description": "Send email on fire. Default false"
+          },
+          "mobile_push": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Send mobile push on fire. Default true"
+          },
+          "popup": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Show popup on fire. Default true"
+          },
+          "conditions": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Raw condition payload (overrides price/condition). Only a single price condition with barset/value series is accepted; multi-condition and indicator (study) conditions are not supported yet and are rejected"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "patternProperties": {
+          "^(webhook|monitor)$": true
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-create-pine-script",
+      "description": "Creates a new Pine script in the user's TradingView account from the passed code and returns script_id and version. The code is fully compiled first: invalid scripts won't be saved (compile_failed with errors[]). An existing script with the same name is never overwritten (name_taken).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Pine Script source code of the new script"
+          },
+          "name": {
+            "type": "string",
+            "description": "Script name (max 128 chars); default is the title from indicator()/strategy()/library()"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-delete-alert",
+      "description": "Delete alerts by ids (their fire history is deleted too).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "alert_ids": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Alert ids"
+          }
+        },
+        "required": [
+          "alert_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-get-alerts",
+      "description": "Full payload of specific alerts by id including raw conditions — required before recreating an alert copy with changed conditions. The message and webhook URL fields are filtered out (has_webhook flag is returned instead).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "alert_ids": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Alert ids"
+          }
+        },
+        "required": [
+          "alert_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-get-alerts-log",
+      "description": "Alert fire history: when each alert fired, with symbol, message and webhook delivery status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "description": "Look-back window in days, default 7"
+          },
+          "symbol": {
+            "type": "string",
+            "description": "Filter by symbol in EXCHANGE:TICKER format"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max events to return, default 100, cap 2000"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-get-document-view",
+      "description": "Text of a specific document view (summary/transcript) by views[].id from get_documents. Never construct view ids manually.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "view_id": {
+            "type": "string",
+            "description": "Document view id from get_documents views[].id, verbatim — never construct or edit it"
+          }
+        },
+        "required": [
+          "view_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-get-documents",
+      "description": "List filings and transcripts (10-K/10-Q/8-K, earnings calls) for a symbol with view ids for get_document_view. Supports category/event filters and historical event-date windows.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "Symbol in EXCHANGE:TICKER format"
+          },
+          "category": {
+            "type": "string",
+            "description": "Category slug: all, annual_reports, quarterly_reports, interim_reports, company_events, insider_transactions, transcripts, presentations, press_releases, other. Also accepts 10-K / 10-Q / 8-K aliases"
+          },
+          "event": {
+            "type": "string",
+            "description": "Event filter: earning or corporate_event"
+          },
+          "start_date": {
+            "type": "string",
+            "description": "RFC3339 start of the EVENT-date window (inclusive), historical windows work"
+          },
+          "end_date": {
+            "type": "string",
+            "description": "RFC3339 end of the EVENT-date window (inclusive)"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max documents to return, default 20"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-get-economic-calendar",
+      "description": "Macro events (CPI, GDP, rates) filtered by countries, currencies, category and importance. Past windows work (data since 2003-09-01), forward ~31 days.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "countries": {
+            "type": "string",
+            "description": "Comma-separated 2-letter country codes plus regions like EU. Default US"
+          },
+          "currencies": {
+            "type": "string",
+            "description": "Comma-separated ISO currency codes to filter by: USD,JPY,EUR"
+          },
+          "category": {
+            "type": "string",
+            "description": "Event category: gdp, bonds, business, consumer, goverment, health, housing, labor, money, prices, trade, taxes. Default all"
+          },
+          "date_from": {
+            "type": "string",
+            "description": "UTC date/time: YYYY-MM-DD or RFC3339 (other formats are rejected). Default today 00:00. Past works (data since 2003-09-01)"
+          },
+          "date_to": {
+            "type": "string",
+            "description": "UTC date/time: YYYY-MM-DD or RFC3339 (other formats are rejected), default today 23:59. Forward window ~31 days"
+          },
+          "min_importance": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Minimum importance: -1 (all), 0 (medium+high), 1 (high only). Default -1"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-get-economic-data",
+      "description": "Time series for an economic indicator (e.g. ECONOMICS:USIRYY): [{date, value}] where value is the actual release value, plus unit/scale when available. Tickers are ECONOMICS:; use get_economic_symbols to discover the available countries and indicator codes instead of guessing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "Economic ticker ECONOMICS:<COUNTRY><INDICATOR>, e.g. ECONOMICS:USIRYY. Use get_economic_symbols to discover valid tickers"
+          },
+          "date_from": {
+            "type": "string",
+            "description": "ISO date YYYY-MM-DD (or RFC3339), start of the series window (inclusive); other formats are rejected"
+          },
+          "date_to": {
+            "type": "string",
+            "description": "ISO date YYYY-MM-DD (or RFC3339), end of the series window (inclusive); other formats are rejected"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-get-economic-symbols",
+      "description": "Catalog of economic tickers accepted by get_economic_data (ECONOMICS:). Without arguments returns a compact overview: indicator categories with counts plus every country code. Pass category (e.g. prce, lbr, gdp) or search (substring) for indicator codes and names; add country (e.g. US) to get ready-to-use tickers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "description": "Two-letter country/region code, e.g. US, DE, EU, CN. When set, returns ready-to-use ECONOMICS:* tickers instead of bare indicator codes"
+          },
+          "category": {
+            "type": "string",
+            "description": "Return indicators of one category: gdp, lbr, prce, hlth, mny, trd, gov, bsnss, cnsm, hse, txs, enrg, clmt"
+          },
+          "search": {
+            "type": "string",
+            "description": "Return indicators whose code or name contains this substring (case-insensitive), e.g. inflation"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-get-news",
+      "description": "Latest news headlines for a symbol: id, title, published (unix), provider, urgency (1=top, 2=normal), storyPath, link, permission, relatedSymbols, paywall. Paginated: returns limit (default 25) headlines from offset; response carries total_available and has_more — increase offset to read older headlines (up to 200 total).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "Symbol in EXCHANGE:TICKER format"
+          },
+          "lang": {
+            "type": "string",
+            "description": "Language code: en ru de fr es pt it pl tr ar he ko ja vi th ms id zh-Hans zh-Hant ro en_IN. Default en"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max headlines per call, default 25, cap 200"
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Skip this many newest headlines; use with limit to page through all available news (see has_more/total_available in the response)"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-get-news-story",
+      "description": "Full text of a news story by its id from get_news: ast_description (AST as string), short_description, summary, permission, provider, copyright.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Story id in urn format from get_news, e.g. urn:newsml:mtnewswires.com:20260810:A123:0"
+          },
+          "lang": {
+            "type": "string",
+            "description": "ISO 639-1 language code, default en"
+          },
+          "user_prostatus": {
+            "type": "string",
+            "description": "pro or non_pro, default non_pro"
+          },
+          "user_country": {
+            "type": "string",
+            "description": "ISO country code"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-get-ohlcv",
+      "description": "Fetch historical OHLCV bars for a symbol at an interval, up to the full available history: at most 5000 bars per call as rows or 8000 as columns (count is capped, see count_limit), optional date_from/date_to window, and paging back in time via date_to=next_date_to when has_more=true. Daily/weekly history goes back to the listing; intraday depth is limited by the data feed to a few thousand bars. Returns aggregate summary and (unless summary=true) the bars as rows [{t (unix sec UTC), o, h, l, c, v}] or, with format=\"columns\", as compact arrays.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "Symbol in EXCHANGE:TICKER format, e.g. NASDAQ:NVDA or BINANCE:BTCUSDT. A bare ticker is resolved by the data server to one listing that may not be the intended one (VOD → NASDAQ:VOD ADR, not LSE:VOD); the response symbol shows the listing used"
+          },
+          "interval": {
+            "type": "string",
+            "description": "Bar interval: 1m 5m 15m 30m 1h 4h 1D 1W 1M. Case matters only for months: 1M (also 1mo) is a month, 1m is a minute. Default 1D"
+          },
+          "count": {
+            "type": "integer",
+            "description": "Max bars in this response, default 300; capped to 5000 for format=rows and 8000 for format=columns (response size limit, see count_limit); the most recent bars of the window are returned, older ones are reachable via date_to paging (see has_more / next_date_to)"
+          },
+          "date_from": {
+            "type": "string",
+            "description": "ISO date YYYY-MM-DD (or RFC3339), inclusive start of the window; other formats are rejected"
+          },
+          "date_to": {
+            "type": "string",
+            "description": "ISO date YYYY-MM-DD (or RFC3339), inclusive end of the window; use next_date_to from the previous response to page back in history"
+          },
+          "format": {
+            "type": "string",
+            "description": "Bars layout: rows (default, array of {t,o,h,l,c,v}) or columns (arrays t[], o[], h[], l[], c[], v[] — about 40% smaller for large windows)"
+          },
+          "summary": {
+            "type": "boolean",
+            "description": "If true, omit the raw bars array and return aggregate statistics only"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-get-pine-script-info",
+      "description": "Returns compact script info: kind (indicator/strategy/library), title, overlay, inputs (id, type, defval, min/max/options) and plots. With code: full compilation without saving, returns compile errors if any. With script_id (+ optional version): info of a saved or published script. Pass exactly one of code and script_id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Pine Script source code to compile without saving. Pass exactly one of code and script_id"
+          },
+          "script_id": {
+            "type": "string",
+            "description": "Saved or published script id (USER;..., PUB;..., STD;...). Pass exactly one of code and script_id"
+          },
+          "version": {
+            "type": "string",
+            "description": "Script version (e.g. 1.0) when script_id is passed; default last"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-get-pine-script-source",
+      "description": "Retrieve Pine Script source code of a saved or published script by script_id (optional version, default last) with standard permissions check: own scripts and open-source publications are readable, protected and invite-only ones are not.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "script_id": {
+            "type": "string",
+            "description": "Saved or published script id (USER;..., PUB;..., STD;...)"
+          },
+          "version": {
+            "type": "string",
+            "description": "Script version (e.g. 1.0); default last"
+          }
+        },
+        "required": [
+          "script_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-get-screener-columns",
+      "description": "Catalog of all TradingView screener column names accepted by get_symbol_data, get_symbol_data_batch and run_screener. Without group/search returns a compact overview: groups with column names only. Pass group (e.g. technicals, price) or search (substring) to get descriptions and period/timeframe variants; market narrows to stock, etf, crypto or bond.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "market": {
+            "type": "string",
+            "description": "Filter by screener market: stock, etf, crypto, bond or all. Default all"
+          },
+          "group": {
+            "type": "string",
+            "description": "Return full details (descriptions and timeframe variants) for one group, e.g. technicals, price, performance"
+          },
+          "search": {
+            "type": "string",
+            "description": "Return full details for columns whose name or description contains this substring (case-insensitive), e.g. volume"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-get-symbol-data",
+      "description": "Fetch arbitrary TradingView screener columns for one symbol (escape hatch for advanced queries): stocks, ETFs, crypto, forex, futures, indices, bonds and government bond yields. Use get_screener_columns to discover valid column names. Fundamentals, analyst estimates, earnings, dividends, sector/industry and ETF data columns are not available: such columns are dropped from the request and named in the response hint; do not retry them under other names. Sector and industry symbols (SECTOR_*, INDUSTRY_*) are not available either.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "Symbol in EXCHANGE:TICKER format"
+          },
+          "columns": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "TradingView screener columns to fetch. Default: name description close change change_abs volume. Fundamentals, analyst estimates, earnings, dividends, sector/industry and ETF data columns are not available and are dropped (named in the response hint)"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-get-symbol-data-batch",
+      "description": "Quotes/columns for up to 50 symbols (EXCHANGE:TICKER) in one call; unresolved symbols are reported in `missing` with a reason instead of fabricated zeros. Screener backend errors (429/5xx) are returned as success=false, or as partial=true + warnings when only some markets failed — such symbols are unavailable, not unknown. Use get_screener_columns to discover valid column names. Fundamentals, analyst estimates, earnings, dividends, sector/industry and ETF data columns are not available: such columns are dropped from the request and named in the response hint; do not retry them under other names. Sector and industry symbols (SECTOR_*, INDUSTRY_*) are not available either.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbols": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Symbols in EXCHANGE:TICKER format, up to 50, deduplicated"
+          },
+          "columns": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "TradingView screener columns to fetch. Default: name description close change change_abs volume. Fundamentals, analyst estimates, earnings, dividends, sector/industry and ETF data columns are not available and are dropped (named in the response hint)"
+          }
+        },
+        "required": [
+          "symbols"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-get-technicals-rating",
+      "description": "Full single-timeframe indicator snapshot: RSI, Stoch K/D, CCI20, ADX, MACD, Momentum, AO, EMA/SMA 10-200, VWMA, HullMA9 plus 3 Recommend aggregates (summary/MA/other).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "Symbol in EXCHANGE:TICKER format"
+          },
+          "interval": {
+            "type": "string",
+            "description": "Timeframe: 1m 5m 15m 30m 1h 2h 4h 1D 1W 1M. Default 1D"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-list-alerts",
+      "description": "List all user alerts (active + inactive) in normalized form: alert_id, name, symbol, active, condition_type, threshold, resolution, timestamps.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "Filter by symbol in EXCHANGE:TICKER format"
+          },
+          "active": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Filter by active state"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-restart-alerts",
+      "description": "Resume paused alerts without recreating them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "alert_ids": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Alert ids"
+          }
+        },
+        "required": [
+          "alert_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-run-pine-backtest",
+      "description": "Backtests a Pine strategy on a symbol and timeframe and returns its performance report: net profit, profit factor, max drawdown, win rate, average trade, Sharpe, Sortino for all/long/short, plus the latest trades. Takes code or script_id + version and optional input values by id (including strategy properties such as initial capital and commission). Without date_from it tests the whole chart history available on the user's plan (report.range shows the tested period); with date_from/date_to it runs Deep Backtesting over that period. All *_percent fields and percent_profitable are fractions (0.25 = 25%): multiply by 100 before showing them. Compile errors come back in the validate_pine_script format.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Pine strategy source to compile and backtest without saving. Pass exactly one of code and script_id"
+          },
+          "script_id": {
+            "type": "string",
+            "description": "Saved or published strategy id (USER;..., PUB;..., STD;...) from search_pine_scripts or create_pine_script. Pass exactly one of code and script_id"
+          },
+          "version": {
+            "type": "string",
+            "description": "Script version (e.g. 1.0) when script_id is passed; default last"
+          },
+          "inputs": {
+            "type": "object",
+            "description": "Input values by id from metainfo.inputs, including strategy properties (internal_id initial_capital, commission_value, pyramiding, ...), e.g. {\"in_0\": 9, \"in_8\": 50000}",
+            "additionalProperties": true
+          },
+          "symbol": {
+            "type": "string",
+            "description": "Symbol in EXCHANGE:TICKER format, e.g. NASDAQ:AAPL. A bare ticker is resolved by the data server to one listing that may not be the intended one (VOD → NASDAQ:VOD ADR, not LSE:VOD); the response symbol shows the listing used"
+          },
+          "timeframe": {
+            "type": "string",
+            "description": "Chart timeframe: 1m 5m 15m 30m 1h 4h 1D 1W 1M. Default 1D"
+          },
+          "date_from": {
+            "type": "string",
+            "description": "ISO date YYYY-MM-DD (or RFC3339), start of the backtest period. With a period the backtest runs in Deep Backtesting mode on the full history inside it (plan permitting)"
+          },
+          "date_to": {
+            "type": "string",
+            "description": "ISO date YYYY-MM-DD (or RFC3339), inclusive end of the backtest period, default now; requires date_from"
+          },
+          "include_trades": {
+            "type": "integer",
+            "description": "How many latest closed trades to return, default 20, max 200; 0 keeps the default"
+          },
+          "include_raw": {
+            "type": "boolean",
+            "description": "If true, also return raw_performance: the performance block as the server sent it (all metrics)"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-run-pine-indicator",
+      "description": "Calculates a Pine script on a symbol and timeframe and returns the latest plot values (no chart rendering, nothing is saved). Takes code (compiled here: compile errors come back in the validate_pine_script format) or script_id + version, plus optional input values by id from metainfo.inputs. Returns the compact script info (inputs, plots), values of the last return_bars bars and last_values for the last closed bar. For strategies use run_pine_backtest.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Pine Script source to compile and run without saving. Pass exactly one of code and script_id"
+          },
+          "script_id": {
+            "type": "string",
+            "description": "Saved or published script id (USER;..., PUB;..., STD;...) from search_pine_scripts or create_pine_script. Pass exactly one of code and script_id"
+          },
+          "version": {
+            "type": "string",
+            "description": "Script version (e.g. 1.0) when script_id is passed; default last"
+          },
+          "inputs": {
+            "type": "object",
+            "description": "Input values by id from metainfo.inputs, e.g. {\"in_0\": 21, \"in_1\": \"close\"}; omitted inputs keep their defaults. Only existing inputs can be set",
+            "additionalProperties": true
+          },
+          "symbol": {
+            "type": "string",
+            "description": "Symbol in EXCHANGE:TICKER format, e.g. NASDAQ:AAPL. A bare ticker is resolved by the data server to one listing that may not be the intended one (VOD → NASDAQ:VOD ADR, not LSE:VOD); the response symbol shows the listing used"
+          },
+          "timeframe": {
+            "type": "string",
+            "description": "Chart timeframe: 1m 5m 15m 30m 1h 4h 1D 1W 1M. Default 1D"
+          },
+          "calc_bars_count": {
+            "type": "integer",
+            "description": "How many latest bars of the series to load and return (bars_count), default 300; capped by the server limit (see calc_bars_limit). It does not limit the calculation: the chart server calculates the script on all the history it has for the symbol and timeframe, so bar_index, var state and cumulative values reflect that full history. To limit the calculation use calc_bars_count in indicator() or the script's Calculated bars input"
+          },
+          "return_bars": {
+            "type": "integer",
+            "description": "How many latest bars of plot values to return, default 50, max 1000"
+          },
+          "format": {
+            "type": "string",
+            "description": "Values layout: rows (default, [{t, plots: {plot_id: value}}]) or columns ({t: [], plots: {plot_id: []}})"
+          }
+        },
+        "required": [
+          "symbol"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-run-screener",
+      "description": "Run the TradingView screener with filters ({field: [min, max]} plus index/analyst_rating), sorting, presets and column selection. Returns rows and totalCount. Use get_screener_columns to discover valid column names for columns and filters. Fundamentals, analyst estimates, earnings, dividends, sector/industry and ETF data columns are not available: such columns are dropped from the request and named in the response hint; do not retry them under other names. Sector and industry symbols (SECTOR_*, INDUSTRY_*) are not available either.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "market": {
+            "type": "string",
+            "description": "Screener market: america (USA, default), global (the entire world), crypto, forex, futures, bond (bond issues; filters and sorting are not applied there, the result is a fixed sample), bonds (government bond yields), cfd, or a country market: uk, germany, india, japan, egypt, … (country names like USA or United Kingdom are accepted; an unknown market is rejected with the list)"
+          },
+          "filters": {
+            "type": "object",
+            "description": "Filters as {field: [min, max]} (null side = unbounded) plus special keys index / analyst_rating, e.g. {\"index\": \"S&P 500\", \"rsi\": [null, 40], \"relative_volume_10d_calc\": [1.5, null]}. Equality: a plain value, e.g. {\"is_primary\": true, \"type\": \"stock\"}; any-of: a list of strings, e.g. {\"exchange\": [\"NYSE\", \"NASDAQ\"]}; explicit operation: {field: {\"<op>\": value}} with op equal, not_equal, in, not_in, has, has_none_of (typespecs takes has / has_none_of). Filters on fundamentals, estimates, earnings, dividends, sector/industry and ETF data columns are not available and are dropped (named in the response hint)",
+            "additionalProperties": true
+          },
+          "sort_by": {
+            "type": "string",
+            "description": "Column to sort by, default volume; an unavailable (fundamentals etc.) column falls back to volume"
+          },
+          "sort_order": {
+            "type": "string",
+            "description": "asc or desc, default desc"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max rows to return, default 100, cap 1000"
+          },
+          "columns": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Screener columns to return; fundamentals, estimates, earnings, dividends, sector/industry and ETF data columns are not available"
+          },
+          "symbol_types": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Instrument types to include, e.g. [\"stock\"]; the sector and industry types are not available"
+          },
+          "filter_preset": {
+            "type": "string",
+            "description": "Named preset: pullback_with_reversal, breakout_with_volume, oversold_healthy, relative_strength, new_highs"
+          },
+          "symbolset": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Explicit symbol universe, e.g. [\"SYML:SP;SPX\"]"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-search-pine-scripts",
+      "description": "Finds indicators and strategies by text among the user's own scripts, TradingView built-ins and community publications. Returns script_id, version, name, kind and source (user | standard | published); pass script_id and version to get_pine_script_info, run_pine_indicator or run_pine_backtest (no version: omit it, the latest one is used). Short names work best (RSI, EMA, MACD, Supertrend).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search text: script name, title or short title (e.g. RSI, EMA, supertrend, my strategy name). Published scripts need at least 2 characters"
+          },
+          "scope": {
+            "type": "string",
+            "description": "Where to search: all (default) | mine (the user's own saved and published scripts) | standard (TradingView built-ins) | public (community publications)"
+          },
+          "kind": {
+            "type": "string",
+            "description": "Script kind filter: all (default) | indicator | strategy. Libraries are never returned: they can't be run"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max scripts in the result, default 20, max 50"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-search-symbols",
+      "description": "Resolve a ticker or company name into routable EXCHANGE:TICKER symbols via fuzzy search. Returns symbol, description, type, exchange, logoid.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Ticker, company name or description to fuzzy-search"
+          },
+          "type_filter": {
+            "type": "string",
+            "description": "Filter by instrument type: stock, etf, bond, forex, index, futures, crypto. Default all"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-stop-alerts",
+      "description": "Pause alerts without deleting: id, history and settings are preserved.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "alert_ids": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "integer"
+            },
+            "description": "Alert ids"
+          }
+        },
+        "required": [
+          "alert_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-update-alert",
+      "description": "Update settings of an existing alert (message, name, expiration, notifications) and restart it. Conditions/symbol/timeframe can NOT be changed — delete and create instead. Alerts with a webhook can't be updated through MCP (TradingView requires two-factor authentication to be verified for webhooks, which isn't available for MCP connections yet) — edit those on tradingview.com. Returns the updated payload with status=\"starting\": the restart is asynchronous, so the active flag is not returned — verify the actual state via get_alerts or list_alerts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "alert_id": {
+            "type": "integer",
+            "description": "Alert id returned by create_alert / list_alerts"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "New message; omit to keep current"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "New name; omit to keep current"
+          },
+          "expiration": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "New ISO expiration; empty string removes expiration (premium); omit to keep current"
+          },
+          "auto_deactivate": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "New auto-deactivate flag; omit to keep current"
+          },
+          "email": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "New email flag; omit to keep current"
+          },
+          "mobile_push": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "New mobile push flag; omit to keep current"
+          },
+          "popup": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "New popup flag; omit to keep current"
+          }
+        },
+        "required": [
+          "alert_id"
+        ],
+        "patternProperties": {
+          "^(webhook)$": true
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-update-pine-script",
+      "description": "Modifies the user's own saved script (USER;... id from create_pine_script): the code is stored as a new version, previous versions are kept. Invalid scripts won't be saved (compile_failed with errors[]). Published (PUB;) and built-in (STD;) scripts can't be updated — create a copy with create_pine_script.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "script_id": {
+            "type": "string",
+            "description": "Id of the user's own saved script (USER;...) returned by create_pine_script"
+          },
+          "code": {
+            "type": "string",
+            "description": "New Pine Script source code; saved as the next version of the script"
+          }
+        },
+        "required": [
+          "script_id",
+          "code"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-tv-validate-pine-script",
+      "description": "Quick validation of Pine Script code without saving: returns valid plus compiler errors[] and warnings[] as {message, start: {line, column}, end: {line, column}}. If there are errors, fix the code and validate again. Warnings don't block running: the full compilation happens in run_pine_indicator / run_pine_backtest, which return compile errors in the same format.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Pine Script source code to validate"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-watchlist-add-to-watchlist",
+      "description": "Add symbols to a watchlist. A symbol already present in the watchlist is moved to the end",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "watchlist_id": {
+            "type": "string",
+            "description": "Numeric id of the watchlist"
+          },
+          "symbols": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Symbols in EXCHANGE:TICKER format, e.g. NASDAQ:AAPL"
+          }
+        },
+        "required": [
+          "watchlist_id",
+          "symbols"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-watchlist-create-watchlist",
+      "description": "Create a new watchlist",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Optional name of the new watchlist (max 500 chars)"
+          },
+          "symbols": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Optional initial symbols in EXCHANGE:TICKER format, e.g. NASDAQ:AAPL"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-watchlist-delete-watchlist",
+      "description": "Delete a watchlist",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "watchlist_id": {
+            "type": "string",
+            "description": "Numeric id of the watchlist"
+          }
+        },
+        "required": [
+          "watchlist_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-watchlist-get-active-watchlist",
+      "description": "Get the active watchlist with its companies. If no watchlist is active, the first custom one is activated; if the user has no watchlists at all, a default one is created",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-watchlist-get-watchlist",
+      "description": "Get a watchlist data with its companies by id. Resolves the user's own watchlists and, as a fallback, watchlists shared publicly by other users (the ones opened on the site as /watchlists/{id}/); a shared watchlist of another user is returned with read_only=true and cannot be modified.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "watchlist_id": {
+            "type": "string",
+            "description": "Numeric id of the watchlist"
+          }
+        },
+        "required": [
+          "watchlist_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-watchlist-list-watchlists",
+      "description": "List the user's watchlists",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-watchlist-remove-from-watchlist",
+      "description": "Remove companies from a watchlist",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "watchlist_id": {
+            "type": "string",
+            "description": "Numeric id of the watchlist"
+          },
+          "symbols": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Symbols in EXCHANGE:TICKER format, e.g. NASDAQ:AAPL"
+          }
+        },
+        "required": [
+          "watchlist_id",
+          "symbols"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "tool": "mcp-watchlist-update-watchlist",
+      "description": "Update an existing watchlist: change its name and/or description",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "watchlist_id": {
+            "type": "string",
+            "description": "Numeric id of the watchlist"
+          },
+          "name": {
+            "type": "string",
+            "description": "New name of the watchlist (max 500 chars)"
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "New description text for the watchlist"
+          }
+        },
+        "required": [
+          "watchlist_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
