@@ -20,13 +20,6 @@ Live site: [https://stocks-aero.github.io](https://stocks-aero.github.io) (after
 - **[TradingView MCP reference](TradingViewMCP/)** — browse all 38 official TradingView MCP tools (category filters + search); linked from the dashboard header
 - **[Combined MCP reference](MCP_details/)** — all **145** tools (107 Moomoo + 38 TradingView) with server tabs, read/write filters, full parameter tables, and side-by-side comparison notes
 
-## Default credentials (demo)
-
-| Field    | Value              |
-|----------|--------------------|
-| Username | `admin`            |
-| Password | `StocksAero2026!`  |
-
 > **Security note:** Static GitHub Pages authentication is a casual front-door lock, not server-side security. Anyone can inspect `js/auth-config.js` or bypass checks in browser devtools. Do not rely on this for sensitive portfolios or data.
 
 ## Change the password

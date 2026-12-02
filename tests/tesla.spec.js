@@ -1,15 +1,5 @@
 import { test, expect } from "@playwright/test";
-
-const USER = "admin";
-const PASS = "StocksAero2026!";
-
-async function signIn(page) {
-  await page.goto("/index.html");
-  await page.locator("#username").fill(USER);
-  await page.locator("#password").fill(PASS);
-  await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page).toHaveURL(/dashboard(\.html)?$/);
-}
+import { signIn } from "./helpers/auth.js";
 
 test.describe("Tesla TSLA page", () => {
   test("auth guard redirects logged-out users", async ({ page }) => {

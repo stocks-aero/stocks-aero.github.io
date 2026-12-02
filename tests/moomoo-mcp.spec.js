@@ -37,11 +37,7 @@ test.describe("Moomoo MCP reference page", () => {
   });
 
   test("cross-link from dashboard", async ({ page }) => {
-    await page.goto("/index.html");
-    await page.locator("#username").fill("admin");
-    await page.locator("#password").fill("StocksAero2026!");
-    await page.getByRole("button", { name: "Sign in" }).click();
-    await expect(page).toHaveURL(/dashboard/);
+    await signIn(page);
     await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Moomoo", exact: true }).click();
     await expect(page).toHaveURL(/MoomooMCP/);
     await expect(page.locator("#mcp-tools-grid .mcp-card")).toHaveCount(107);
