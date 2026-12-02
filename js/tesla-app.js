@@ -375,13 +375,6 @@ console.log("values:", row?.d);`;
     });
   }
 
-  function bindAuth() {
-    $("btn-sign-out")?.addEventListener("click", () => {
-      window.StocksAeroAuth.clearSession();
-      window.location.replace("index.html");
-    });
-  }
-
   function detectScriptBlocked() {
     const tvScript = document.querySelector('script[src*="s3.tradingview.com/tv.js"]');
     if (!tvScript) return;
@@ -412,8 +405,6 @@ console.log("values:", row?.d);`;
     bindCopyButtons();
     renderBuilderFieldToggles();
     updateBuilderSnippets();
-    bindAuth();
-    window.StocksAeroMarket?.startClockLoop();
     renderSessionCard();
     setInterval(renderSessionCard, 60000);
     detectScriptBlocked();

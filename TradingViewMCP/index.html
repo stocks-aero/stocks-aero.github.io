@@ -13,19 +13,7 @@
   <script src="../js/auth-guard.js" data-login="../index.html"></script>
 </head>
 <body class="mcp-page">
-  <header class="dash-header">
-    <div class="header-inner">
-      <div class="brand-mini"><a href="../dashboard.html">Stocks Aero</a></div>
-      <nav class="header-nav" aria-label="Site">
-        <a class="btn-ghost" href="../dashboard.html">Dashboard</a>
-        <a class="btn-ghost" href="../Algo/">Algo</a>
-        <a class="btn-ghost" href="../MoomooMCP/">MoomooMCP</a>
-        <a class="btn-ghost" href="../MCP_details/">MCP Reference</a>
-        <a class="btn-ghost" href="../GrokBots/">Grok Bots</a>
-        <a class="btn-ghost" href="../index.html">Sign in</a>
-      </nav>
-    </div>
-  </header>
+  <header class="dash-header" id="zone-header"></header>
 
   <main class="dash-main">
     <section class="mcp-hero" aria-labelledby="mcp-heading">
@@ -62,6 +50,8 @@
   <script src="../js/auth-config.js"></script>
   <script src="../js/auth.js"></script>
   <script>window.StocksAeroAuth?.requireAuth("../index.html");</script>
+  <script src="../js/market-session.js"></script>
+  <script src="../js/nav.js" data-active="tradingview"></script>
 
   <script src="../js/tradingview-mcp-tools.js"></script>
   <script src="../js/tradingview-mcp-app.js"></script>

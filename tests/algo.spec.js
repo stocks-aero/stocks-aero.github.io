@@ -32,12 +32,19 @@ test.describe("Algo strategy page", () => {
     await expect(page.getByText(/wait for your explicit confirmation/i)).toBeVisible();
     await expect(page.locator("#pine-sample")).toContainText("@version=6");
 
-    await expect(
-      page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "MoomooMCP" })
-    ).toHaveAttribute("href", /MoomooMCP/);
-    await expect(
-      page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "MCP details" })
-    ).toHaveAttribute("href", /MCP_details/);
+    const nav = page.getByRole("navigation", { name: "Primary" });
+    await expect(nav.getByRole("link", { name: "Moomoo", exact: true })).toHaveAttribute(
+      "href",
+      /MoomooMCP/
+    );
+    await expect(nav.getByRole("link", { name: "MCP Reference", exact: true })).toHaveAttribute(
+      "href",
+      /MCP_details/
+    );
+    await expect(nav.getByRole("link", { name: "Algo", exact: true })).toHaveAttribute(
+      "aria-current",
+      "page"
+    );
 
     expect(errors).toEqual([]);
   });

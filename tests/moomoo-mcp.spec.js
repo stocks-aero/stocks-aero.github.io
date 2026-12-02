@@ -23,13 +23,15 @@ test.describe("Moomoo MCP reference page", () => {
     await expect(page.locator("#mcp-tools-grid .mcp-card")).toHaveCount(1);
     await expect(page.locator(".mcp-tool-id")).toContainText("quote_history_kline");
 
-    await expect(
-      page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Dashboard" })
-    ).toHaveAttribute("href", /dashboard\.html/);
-
-    await expect(
-      page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "TradingViewMCP" })
-    ).toHaveAttribute("href", /TradingViewMCP/);
+    const nav = page.getByRole("navigation", { name: "Primary" });
+    await expect(nav.getByRole("link", { name: "Dashboard", exact: true })).toHaveAttribute(
+      "href",
+      /dashboard\.html/
+    );
+    await expect(nav.getByRole("link", { name: "TradingView", exact: true })).toHaveAttribute(
+      "href",
+      /TradingViewMCP/
+    );
 
     expect(errors).toEqual([]);
   });
@@ -40,7 +42,7 @@ test.describe("Moomoo MCP reference page", () => {
     await page.locator("#password").fill("StocksAero2026!");
     await page.getByRole("button", { name: "Sign in" }).click();
     await expect(page).toHaveURL(/dashboard/);
-    await page.getByRole("link", { name: "MoomooMCP" }).click();
+    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Moomoo", exact: true }).click();
     await expect(page).toHaveURL(/MoomooMCP/);
     await expect(page.locator("#mcp-tools-grid .mcp-card")).toHaveCount(107);
   });

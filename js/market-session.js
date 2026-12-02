@@ -278,13 +278,16 @@
     svgEl.appendChild(legend);
   }
 
+  let clockTimer = null;
+
   function startClockLoop() {
     renderClocks();
     const svg = document.getElementById("timeline-svg");
-    drawTimeline(svg);
-    setInterval(() => {
+    if (svg) drawTimeline(svg);
+    if (clockTimer) return;
+    clockTimer = setInterval(() => {
       renderClocks();
-      drawTimeline(svg);
+      if (svg) drawTimeline(svg);
     }, 1000);
   }
 

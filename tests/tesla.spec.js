@@ -27,7 +27,7 @@ test.describe("Tesla TSLA page", () => {
 
     await signIn(page);
 
-    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Tesla (TSLA)" }).click();
+    await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Tesla", exact: true }).click();
     await expect(page).toHaveURL(/tesla(\.html)?$/);
     await expect(page.locator("#tesla-heading")).toBeVisible();
     await expect(page.locator("#clock-ny")).not.toHaveText("--:--:--");

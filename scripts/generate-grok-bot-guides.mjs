@@ -296,17 +296,7 @@ function renderPage(bot, related) {
   <script src="../../../js/auth-guard.js" data-login="../../../index.html"></script>
 </head>
 <body class="grok-page grok-guide-page">
-  <header class="grok-header">
-    <div class="grok-header-inner">
-      <div class="grok-brand">Stocks Aero <span>· Grok Bots</span></div>
-      <nav class="grok-nav" aria-label="Site">
-        <a href="../../../index.html">Home</a>
-        <a href="../../../dashboard.html">Dashboard</a>
-        <a href="../../../TradingViewMCP/">TradingViewMCP</a>
-        <a href="../../index.html" aria-current="page">Grok Bots</a>
-      </nav>
-    </div>
-  </header>
+  <header class="dash-header" id="zone-header"></header>
 
   <main class="grok-main grok-guide-main">
     <nav class="grok-breadcrumb" aria-label="Breadcrumb">
@@ -355,6 +345,8 @@ function renderPage(bot, related) {
   <script src="../../../js/auth-config.js"></script>
   <script src="../../../js/auth.js"></script>
   <script>window.StocksAeroAuth?.requireAuth("../../../index.html");</script>
+  <script src="../../../js/market-session.js"></script>
+  <script src="../../../js/nav.js" data-active="grokbots"></script>
 </body>
 </html>
 `;

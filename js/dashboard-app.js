@@ -371,11 +371,6 @@
   }
 
   function bindUi() {
-    $("btn-sign-out")?.addEventListener("click", () => {
-      window.StocksAeroAuth.clearSession();
-      window.location.replace("index.html");
-    });
-
     $("btn-settings")?.addEventListener("click", () => {
       $("settings-modal").classList.add("open");
       $("finnhub-key").value = window.StocksAeroData.getApiKey();
@@ -456,7 +451,6 @@
       refreshQuotes();
     });
 
-    window.StocksAeroMarket.startClockLoop();
   }
 
   function init() {

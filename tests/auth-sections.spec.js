@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import { signIn } from "./helpers/auth.js";
 
 const GATED_PATHS = [
+  { path: "/Algo/", title: /Moomoo Algo/ },
   { path: "/MCP_details/", heading: /MCP capabilities reference/i },
   { path: "/MoomooMCP/", title: /Moomoo MCP/ },
   { path: "/TradingViewMCP/", title: /TradingView MCP/ },
@@ -20,8 +21,11 @@ test.describe("Protected MCP & Grok sections", () => {
     });
   }
 
-  test("single sign-in unlocks dashboard and all four sections", async ({ page }) => {
+  test("single sign-in unlocks dashboard and all gated sections", async ({ page }) => {
     await signIn(page);
+
+    await page.goto("/Algo/");
+    await expect(page).toHaveTitle(/Moomoo Algo/);
 
     await page.goto("/MCP_details/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
