@@ -323,12 +323,14 @@
 
       const nowH = localHourFraction(now, row.tz);
       const nx = trackX + (nowH / 24) * trackW;
-      const markerExtent = row.ruler === "above" ? yBar - 18 : yBar + barH + 20;
+      const markerPad = 3;
+      const markerY1 = row.ruler === "below" ? yBar - markerPad : yBar;
+      const markerY2 = row.ruler === "above" ? yBar + barH + markerPad : yBar + barH;
       const marker = document.createElementNS(ns, "line");
       marker.setAttribute("x1", nx);
       marker.setAttribute("x2", nx);
-      marker.setAttribute("y1", row.ruler === "above" ? yBar - 16 : yBar - 2);
-      marker.setAttribute("y2", row.ruler === "below" ? markerExtent : yBar + barH + 8);
+      marker.setAttribute("y1", markerY1);
+      marker.setAttribute("y2", markerY2);
       marker.setAttribute("stroke", "#e8ecf1");
       marker.setAttribute("stroke-width", "2");
       svgEl.appendChild(marker);
