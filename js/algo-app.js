@@ -2,6 +2,8 @@
  * Moomoo Algo strategy flow — node tooltips and canvas chrome.
  */
 (function () {
+  if (!window.StocksAeroAuth?.requireAuth("../index.html")) return;
+
   const nodes = {
     start: {
       title: "Start",

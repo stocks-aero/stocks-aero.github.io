@@ -1,6 +1,12 @@
 import { test, expect } from "@playwright/test";
+import { signIn } from "./helpers/auth.js";
 
 test.describe("Algo strategy page", () => {
+  test("auth guard redirects logged-out users", async ({ page }) => {
+    await page.goto("/Algo/", { waitUntil: "domcontentloaded" });
+    await expect(page).toHaveURL(/\/(index\.html)?$/);
+  });
+
   test("loads flow, MCP sections, and nav", async ({ page }) => {
     const errors = [];
     page.on("pageerror", (e) => errors.push(e.message));
@@ -8,6 +14,7 @@ test.describe("Algo strategy page", () => {
       if (msg.type() === "error") errors.push(msg.text());
     });
 
+    await signIn(page);
     await page.goto("/Algo/");
     await expect(page).toHaveTitle(/Moomoo Algo/);
     await expect(page.getByRole("heading", { name: /MACD 10-minute crossover/i })).toBeVisible();

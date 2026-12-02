@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/styles.css" />
+  <script src="../js/auth-guard.js" data-login="../index.html"></script>
 </head>
 <body class="algo-page mcp-page">
   <header class="dash-header">
@@ -327,6 +328,9 @@ if strategy.position_size &gt; 0 and death
     </footer>
   </main>
 
+  <script src="../js/auth-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>window.StocksAeroAuth?.requireAuth("../index.html");</script>
   <script src="../js/algo-app.js"></script>
 </body>
 </html>
