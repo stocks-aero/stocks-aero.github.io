@@ -16,6 +16,12 @@
       icon: `<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 17h14l-1.5-9H6.5L5 17z"/><path d="M7 8l1-3h8l1 3"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>`,
     },
     {
+      id: "spacexxx",
+      label: "SpaceX",
+      href: (root) => `${root}SPACEXXX/`,
+      icon: `<svg class="nav-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l2 5h5l-4 3 2 5-5-3-5 3 2-5-4-3h5z"/><circle cx="12" cy="18" r="3"/></svg>`,
+    },
+    {
       id: "algo",
       label: "Algo",
       href: (root) => `${root}Algo/`,
