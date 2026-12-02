@@ -1178,6 +1178,173 @@ select {
   text-align: center;
 }
 
+/* —— Combined MCP details reference —— */
+.mcp-details-page .mcp-compare {
+  margin-bottom: 1.25rem;
+  padding: 1.15rem 1.25rem;
+}
+
+.mcp-compare-title {
+  margin: 0 0 0.85rem;
+  font-size: 1.05rem;
+}
+
+.mcp-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.mcp-compare-grid article h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.mcp-compare-grid article p {
+  margin: 0 0 0.5rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.mcp-caveats {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.mcp-caveats h3 {
+  margin: 0 0 0.45rem;
+  font-size: 0.88rem;
+}
+
+.mcp-caveats ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.mcp-server-tabs {
+  margin-bottom: 0.65rem;
+}
+
+.mcp-server-pill {
+  display: inline-block;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+
+.mcp-server-pill.moomoo {
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+}
+
+.mcp-server-pill.tradingview {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+.mcp-details-toolbar {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+
+.mcp-access-filter {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.mcp-access-filter button {
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.mcp-access-filter button.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mcp-tool-id-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.mcp-copy-btn {
+  padding: 0.2rem 0.45rem;
+  font-size: 0.68rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.mcp-copy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mcp-full-desc {
+  margin: 0.5rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+}
+
+.mcp-table-wrap {
+  overflow-x: auto;
+  margin-top: 0.5rem;
+}
+
+.mcp-param-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.mcp-param-table th,
+.mcp-param-table td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  text-align: left;
+}
+
+.mcp-param-table th {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.mcp-param-type {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+.mcp-param-enum {
+  margin-top: 0.25rem;
+  font-size: 0.74rem;
+  color: var(--warning);
+}
+
 /* —— Tesla (TSLA) page —— */
 .site-switch a.btn-ghost.active {
   border-color: var(--accent);
