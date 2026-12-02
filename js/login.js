@@ -44,7 +44,7 @@
         window.StocksAeroAuth.setSession(rememberEl.checked);
         window.location.replace("dashboard.html");
       } else {
-        showError("Invalid username or password. Try the demo credentials from the README.");
+        showError("Invalid username or password.");
       }
     } catch (err) {
       console.error(err);

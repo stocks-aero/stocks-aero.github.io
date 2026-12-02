@@ -3,10 +3,6 @@
  *
  * Passwords are stored as SHA-256 hex digests (never store plaintext here).
  *
- * Default demo login:
- *   Username: admin
- *   Password: StocksAero2026!
- *
  * Generate a new SHA-256 hash (Node.js):
  *   node -e "const c=require('crypto');console.log(c.createHash('sha256').update('YOUR_PASSWORD').digest('hex'))"
  *
@@ -19,5 +15,5 @@
  */
 window.STOCKS_AERO_AUTH = {
   usernameSha256: "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
-  passwordSha256: "0e0cd6235fd118a29560b6d69310450b200a5466d8505537f7cde5791adb6ced",
+  passwordSha256: "d18ade37721632e56ec9c43191dd0674ab593f5bed371ec850e03c864b4357d1",
 };

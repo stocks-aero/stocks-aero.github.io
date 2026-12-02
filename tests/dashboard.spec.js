@@ -1,7 +1,14 @@
 import { test, expect } from "@playwright/test";
+import {
+  installLoginFixtureAuth,
+  seedAuthenticatedSession,
+  AUTH_SESSION_KEY,
+} from "./helpers/auth.js";
 
-const USER = "admin";
-const PASS = "StocksAero2026!";
+/** Matches hashed `testuser` in installLoginFixtureAuth (test fixture only). */
+const FIXTURE_USER = "testuser";
+/** Matches hashed `test-fixture-only` in installLoginFixtureAuth (test fixture only). */
+const FIXTURE_PASS = "test-fixture-only";
 
 test.describe("Stocks Aero dashboard", () => {
   test("login guard, dashboard load, core interactions", async ({ page }) => {
@@ -14,9 +21,10 @@ test.describe("Stocks Aero dashboard", () => {
     await page.goto("/dashboard.html");
     await expect(page).toHaveURL(/\/(index\.html)?$/);
 
+    await installLoginFixtureAuth(page);
     await page.goto("/index.html");
-    await page.locator("#username").fill(USER);
-    await page.locator("#password").fill(PASS);
+    await page.locator("#username").fill(FIXTURE_USER);
+    await page.locator("#password").fill(FIXTURE_PASS);
     await page.getByRole("button", { name: "Sign in" }).click();
     await expect(page).toHaveURL(/dashboard(\.html)?$/);
 
@@ -47,12 +55,48 @@ test.describe("Stocks Aero dashboard", () => {
     expect(benign).toEqual([]);
   });
 
+  test("fixture login succeeds with valid credentials", async ({ page }) => {
+    await installLoginFixtureAuth(page);
+    await page.goto("/index.html");
+    await page.locator("#username").fill(FIXTURE_USER);
+    await page.locator("#password").fill(FIXTURE_PASS);
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page).toHaveURL(/dashboard(\.html)?$/);
+  });
+
   test("invalid login shows error", async ({ page }) => {
+    await installLoginFixtureAuth(page);
     await page.goto("/index.html");
     await page.locator("#username").fill("wrong");
     await page.locator("#password").fill("wrong");
     await page.getByRole("button", { name: "Sign in" }).click();
     await expect(page.locator("#login-error.visible")).toBeVisible();
+  });
+
+  test("remember-me persists session in localStorage", async ({ page }) => {
+    await installLoginFixtureAuth(page);
+    await page.goto("/index.html");
+    await page.locator("#username").fill(FIXTURE_USER);
+    await page.locator("#password").fill(FIXTURE_PASS);
+    await page.locator("#remember").check();
+    await page.getByRole("button", { name: "Sign in" }).click();
+    await expect(page).toHaveURL(/dashboard(\.html)?$/);
+
+    const stored = await page.evaluate((key) => localStorage.getItem(key), AUTH_SESSION_KEY);
+    expect(stored).toBeTruthy();
+    const data = JSON.parse(stored);
+    expect(data.status).toBe("authenticated");
+    expect(data.remember).toBe(true);
+
+    await page.reload();
+    await expect(page).toHaveURL(/dashboard(\.html)?$/);
+  });
+
+  test("seeded sessionStorage unlocks dashboard without login form", async ({ page }) => {
+    await seedAuthenticatedSession(page, { remember: false });
+    await page.goto("/dashboard.html");
+    await expect(page).toHaveURL(/dashboard(\.html)?$/);
+    await expect(page.locator("#watchlist-body tr")).toHaveCount(10);
   });
 
   test("password show/hide toggle", async ({ page }) => {

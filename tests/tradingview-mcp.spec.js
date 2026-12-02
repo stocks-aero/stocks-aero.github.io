@@ -10,7 +10,6 @@ test.describe("TradingView MCP reference page", () => {
     });
 
     await signIn(page);
-    await signIn(page);
     await page.goto("/TradingViewMCP/");
     await expect(page).toHaveTitle(/TradingView MCP/);
     await expect(page.locator("#mcp-tools-grid .mcp-card")).toHaveCount(38);
