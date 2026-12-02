@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { signIn } from "./helpers/auth.js";
 
 test.describe("Combined MCP details reference", () => {
   test("loads 145 tools, filters, and expands parameters", async ({ page }) => {
@@ -8,6 +9,7 @@ test.describe("Combined MCP details reference", () => {
       if (msg.type() === "error") errors.push(msg.text());
     });
 
+    await signIn(page);
     await page.goto("/MCP_details/");
     await expect(page).toHaveTitle(/MCP Capabilities Reference/);
     await expect(page.locator("#mcp-tools-grid .mcp-card")).toHaveCount(145);

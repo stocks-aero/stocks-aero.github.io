@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../../css/styles.css" />
   <link rel="stylesheet" href="../../grok-bots.css" />
+
+  <script src="../../../js/auth-guard.js" data-login="../../../index.html"></script>
 </head>
 <body class="grok-page grok-guide-page">
   <header class="grok-header">
@@ -68,5 +70,9 @@
       <ul class="grok-related-list"><li><a href="../edgar/">Edgar</a> <span class="grok-related-meta">Research only</span></li><li><a href="../lookout/">Lookout</a> <span class="grok-related-meta">Research only</span></li><li><a href="../moatmark/">Moatmark</a> <span class="grok-related-meta">Research only</span></li><li><a href="../warren-buffett/">Warren Buffett</a> <span class="grok-related-meta">Research only</span></li><li><a href="../evidinvest-research/">EvidInvest Research</a> <span class="grok-related-meta">Research only</span></li><li><a href="../investbot-congress-trade-tracker/">InvestBot: Congress trade tracker</a> <span class="grok-related-meta">Research only</span></li><li><a href="../merger-watch/">Merger Watch</a> <span class="grok-related-meta">Research only</span></li><li><a href="../pelosi/">Pelosi</a> <span class="grok-related-meta">Research only</span></li></ul>
     </section>
   </main>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+  <script>window.StocksAeroAuth?.requireAuth("../../../index.html");</script>
+
 </body>
 </html>
