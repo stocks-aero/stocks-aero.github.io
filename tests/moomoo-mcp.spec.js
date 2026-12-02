@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { signIn } from "./helpers/auth.js";
 
 test.describe("Moomoo MCP reference page", () => {
   test("loads all 107 tools, filter and search", async ({ page }) => {
@@ -8,6 +9,7 @@ test.describe("Moomoo MCP reference page", () => {
       if (msg.type() === "error") errors.push(msg.text());
     });
 
+    await signIn(page);
     await page.goto("/MoomooMCP/");
     await expect(page).toHaveTitle(/Moomoo MCP/);
     await expect(page.locator("#mcp-tools-grid .mcp-card")).toHaveCount(107);

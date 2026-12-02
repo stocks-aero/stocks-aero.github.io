@@ -2,6 +2,8 @@
  * Combined Moomoo + TradingView MCP reference (145 tools)
  */
 (function () {
+  if (!window.StocksAeroAuth?.requireAuth("../index.html")) return;
+
   const data = window.MCP_DETAILS;
   if (!data) return;
 

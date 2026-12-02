@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../../css/styles.css" />
   <link rel="stylesheet" href="../../grok-bots.css" />
+
+  <script src="../../../js/auth-guard.js" data-login="../../../index.html"></script>
 </head>
 <body class="grok-page grok-guide-page">
   <header class="grok-header">
@@ -68,5 +70,9 @@
       <ul class="grok-related-list"><li><a href="../market-morning/">Market Morning</a> <span class="grok-related-meta">Research only</span></li><li><a href="../premarket-desk/">Premarket Desk · 盘前早报</a> <span class="grok-related-meta">Research only</span></li><li><a href="../x-stock-chatter-scout/">X Stock Chatter Scout</a> <span class="grok-related-meta">Research only</span></li><li><a href="../stock-crypto-polymarket-radar/">Stock, Crypto &amp; Polymarket Radar</a> <span class="grok-related-meta">Research only</span></li><li><a href="../sunday-open-brief/">Sunday Open Brief</a> <span class="grok-related-meta">Research only</span></li><li><a href="../chief-of-staff/">Chief of Staff</a> <span class="grok-related-meta">Research only</span></li><li><a href="../news-monitor/">News Monitor</a> <span class="grok-related-meta">Research only</span></li><li><a href="../stock-ai-tools-scout/">Stock &amp; AI-Tools Scout</a> <span class="grok-related-meta">Research only</span></li></ul>
     </section>
   </main>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+  <script>window.StocksAeroAuth?.requireAuth("../../../index.html");</script>
+
 </body>
 </html>

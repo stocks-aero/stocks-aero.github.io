@@ -2,6 +2,8 @@
  * TradingView MCP capabilities browser — category tabs + live search
  */
 (function () {
+  if (!window.StocksAeroAuth?.requireAuth("../index.html")) return;
+
   const data = window.TRADINGVIEW_MCP;
   if (!data) return;
 

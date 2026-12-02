@@ -2,6 +2,8 @@
  * Moomoo MCP capabilities browser — category tabs, scopes, live search
  */
 (function () {
+  if (!window.StocksAeroAuth?.requireAuth("../index.html")) return;
+
   const data = window.MOOMOO_MCP;
   if (!data) return;
 

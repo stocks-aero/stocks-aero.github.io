@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/styles.css" />
+
+  <script src="../js/auth-guard.js" data-login="../index.html"></script>
 </head>
 <body class="mcp-page mcp-details-page">
   <header class="dash-header">
@@ -111,6 +113,10 @@
       <a href="../dashboard.html">Dashboard</a>
     </footer>
   </main>
+
+  <script src="../js/auth-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>window.StocksAeroAuth?.requireAuth("../index.html");</script>
 
   <script src="tools-data.js"></script>
   <script src="../js/mcp-details-app.js"></script>

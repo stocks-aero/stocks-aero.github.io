@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "fs";
 import { join } from "path";
+import { signIn } from "./helpers/auth.js";
 
 const manifest = JSON.parse(
   readFileSync(join(process.cwd(), "GrokBots/stock-guide-manifest.json"), "utf8")
@@ -14,6 +15,7 @@ test.describe("Grok Bots directory & guides", () => {
       if (msg.type() === "error") errors.push(msg.text());
     });
 
+    await signIn(page);
     await page.goto("/GrokBots/");
     await expect(page.getByRole("heading", { name: /315 trading Grok Bots/i })).toBeVisible();
     await expect(page.locator("#grok-bot-list .grok-card")).not.toHaveCount(0);

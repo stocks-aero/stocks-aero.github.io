@@ -293,6 +293,7 @@ function renderPage(bot, related) {
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../../css/styles.css" />
   <link rel="stylesheet" href="../../grok-bots.css" />
+  <script src="../../../js/auth-guard.js" data-login="../../../index.html"></script>
 </head>
 <body class="grok-page grok-guide-page">
   <header class="grok-header">
@@ -351,6 +352,9 @@ function renderPage(bot, related) {
       ${relatedHtml}
     </section>
   </main>
+  <script src="../../../js/auth-config.js"></script>
+  <script src="../../../js/auth.js"></script>
+  <script>window.StocksAeroAuth?.requireAuth("../../../index.html");</script>
 </body>
 </html>
 `;

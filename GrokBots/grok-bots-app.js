@@ -1,6 +1,8 @@
 (function () {
   "use strict";
 
+  if (!window.StocksAeroAuth?.requireAuth("../index.html")) return;
+
   const listEl = document.getElementById("grok-bot-list");
   const countEl = document.getElementById("grok-result-count");
   const searchEl = document.getElementById("grok-search");

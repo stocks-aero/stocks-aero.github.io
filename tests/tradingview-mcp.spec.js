@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { signIn } from "./helpers/auth.js";
 
 test.describe("TradingView MCP reference page", () => {
   test("loads all 38 tools, filter and search", async ({ page }) => {
@@ -8,6 +9,7 @@ test.describe("TradingView MCP reference page", () => {
       if (msg.type() === "error") errors.push(msg.text());
     });
 
+    await signIn(page);
     await page.goto("/TradingViewMCP/");
     await expect(page).toHaveTitle(/TradingView MCP/);
     await expect(page.locator("#mcp-tools-grid .mcp-card")).toHaveCount(38);
