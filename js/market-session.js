@@ -150,18 +150,33 @@
     }
   }
 
+  function formatHour12(h24) {
+    const h = h24 === 24 ? 0 : h24;
+    if (h === 0) return "12 AM";
+    if (h === 12) return "12 PM";
+    if (h < 12) return `${h} AM`;
+    return `${h - 12} PM`;
+  }
+
+  const TIMELINE_MAJOR_HOURS = [0, 3, 6, 9, 12, 15, 18, 21, 24];
+
   /** Timeline: map US sessions on 24h axis per timezone */
   function drawTimeline(svgEl) {
     if (!svgEl) return;
     const w = 900;
-    const h = 120;
+    const h = 182;
     svgEl.setAttribute("viewBox", `0 0 ${w} ${h}`);
     svgEl.innerHTML = "";
 
+    const trackX = 100;
+    const trackW = w - 110;
+    const rowStep = 48;
+    const barH = 14;
+
     const rows = [
-      { label: "New York", tz: TZ.ny },
-      { label: "Melbourne", tz: TZ.mel },
-      { label: "Singapore", tz: TZ.sg },
+      { label: "New York", tz: TZ.ny, ruler: "above" },
+      { label: "Melbourne", tz: TZ.mel, ruler: "below" },
+      { label: "Singapore", tz: TZ.sg, ruler: "below" },
     ];
 
     const usBlocks = [
@@ -203,34 +218,83 @@
     const now = new Date();
     const ns = "http://www.w3.org/2000/svg";
 
+    function draw12hRuler(yBar, placement) {
+      const above = placement === "above";
+      const tickLenMajor = 4;
+      const tickLenMinor = 2;
+      const labelY = above ? yBar - 10 : yBar + barH + 14;
+      const tickYOuter = above ? yBar - 1 : yBar + barH + 1;
+      const tickYInnerMajor = above ? yBar - 1 - tickLenMajor : yBar + barH + 1 + tickLenMajor;
+      const tickYInnerMinor = above ? yBar - 1 - tickLenMinor : yBar + barH + 1 + tickLenMinor;
+
+      for (let hr = 0; hr <= 24; hr++) {
+        const frac = hr / 24;
+        const x = trackX + frac * trackW;
+        const isMajor = TIMELINE_MAJOR_HOURS.includes(hr);
+
+        const tick = document.createElementNS(ns, "line");
+        tick.setAttribute("x1", x);
+        tick.setAttribute("x2", x);
+        tick.setAttribute("y1", tickYOuter);
+        tick.setAttribute("y2", isMajor ? tickYInnerMajor : tickYInnerMinor);
+        tick.setAttribute("stroke", isMajor ? "#5c6775" : "#343b46");
+        tick.setAttribute("stroke-width", isMajor ? "1" : "0.75");
+        svgEl.appendChild(tick);
+
+        if (!isMajor) continue;
+
+        const t = document.createElementNS(ns, "text");
+        const isStart = hr === 0;
+        const isEnd = hr === 24;
+        t.setAttribute("x", x);
+        t.setAttribute("y", labelY);
+        t.setAttribute("fill", "#6b7785");
+        t.setAttribute("font-size", "9");
+        t.setAttribute("font-family", "Inter, system-ui, sans-serif");
+        if (isStart) {
+          t.setAttribute("text-anchor", "start");
+        } else if (isEnd) {
+          t.setAttribute("text-anchor", "end");
+        } else {
+          t.setAttribute("text-anchor", "middle");
+        }
+        t.textContent = formatHour12(hr);
+        svgEl.appendChild(t);
+      }
+    }
+
     rows.forEach((row, ri) => {
-      const y = 28 + ri * 32;
+      const yBar = 36 + ri * rowStep;
       const label = document.createElementNS(ns, "text");
       label.setAttribute("x", "8");
-      label.setAttribute("y", y + 4);
+      label.setAttribute("y", yBar + barH / 2 + 4);
       label.setAttribute("fill", "#8b95a5");
       label.setAttribute("font-size", "11");
       label.textContent = row.label;
       svgEl.appendChild(label);
 
+      if (row.ruler === "above") {
+        draw12hRuler(yBar, "above");
+      }
+
       const track = document.createElementNS(ns, "rect");
-      track.setAttribute("x", "100");
-      track.setAttribute("y", y - 8);
-      track.setAttribute("width", w - 110);
-      track.setAttribute("height", "14");
+      track.setAttribute("x", trackX);
+      track.setAttribute("y", yBar);
+      track.setAttribute("width", trackW);
+      track.setAttribute("height", barH);
       track.setAttribute("fill", "#1a1f27");
       track.setAttribute("rx", "4");
       svgEl.appendChild(track);
 
       if (row.label === "New York") {
         usBlocks.forEach((b) => {
-          const x1 = 100 + ((b.startET / 24) * (w - 110));
-          const x2 = 100 + ((b.endET / 24) * (w - 110));
+          const x1 = trackX + (b.startET / 24) * trackW;
+          const x2 = trackX + (b.endET / 24) * trackW;
           const rect = document.createElementNS(ns, "rect");
           rect.setAttribute("x", x1);
-          rect.setAttribute("y", y - 8);
+          rect.setAttribute("y", yBar);
           rect.setAttribute("width", Math.max(2, x2 - x1));
-          rect.setAttribute("height", "14");
+          rect.setAttribute("height", barH);
           rect.setAttribute("fill", b.color);
           rect.setAttribute("opacity", "0.75");
           rect.setAttribute("rx", "3");
@@ -242,14 +306,14 @@
           const e = etHourToUtcDate(b.endET, now);
           const h1 = localHourFraction(s, row.tz);
           const h2 = localHourFraction(e, row.tz);
-          const x1 = 100 + ((h1 / 24) * (w - 110));
-          let x2 = 100 + ((h2 / 24) * (w - 110));
-          if (x2 < x1) x2 = 100 + (w - 110);
+          const x1 = trackX + (h1 / 24) * trackW;
+          let x2 = trackX + (h2 / 24) * trackW;
+          if (x2 < x1) x2 = trackX + trackW;
           const rect = document.createElementNS(ns, "rect");
           rect.setAttribute("x", x1);
-          rect.setAttribute("y", y - 8);
+          rect.setAttribute("y", yBar);
           rect.setAttribute("width", Math.max(2, x2 - x1));
-          rect.setAttribute("height", "14");
+          rect.setAttribute("height", barH);
           rect.setAttribute("fill", b.color);
           rect.setAttribute("opacity", "0.55");
           rect.setAttribute("rx", "3");
@@ -258,23 +322,29 @@
       }
 
       const nowH = localHourFraction(now, row.tz);
-      const nx = 100 + ((nowH / 24) * (w - 110));
+      const nx = trackX + (nowH / 24) * trackW;
+      const markerExtent = row.ruler === "above" ? yBar - 18 : yBar + barH + 20;
       const marker = document.createElementNS(ns, "line");
       marker.setAttribute("x1", nx);
       marker.setAttribute("x2", nx);
-      marker.setAttribute("y1", y - 14);
-      marker.setAttribute("y2", y + 10);
+      marker.setAttribute("y1", row.ruler === "above" ? yBar - 16 : yBar - 2);
+      marker.setAttribute("y2", row.ruler === "below" ? markerExtent : yBar + barH + 8);
       marker.setAttribute("stroke", "#e8ecf1");
       marker.setAttribute("stroke-width", "2");
       svgEl.appendChild(marker);
+
+      if (row.ruler === "below") {
+        draw12hRuler(yBar, "below");
+      }
     });
 
     const legend = document.createElementNS(ns, "text");
-    legend.setAttribute("x", "100");
-    legend.setAttribute("y", "112");
+    legend.setAttribute("x", trackX);
+    legend.setAttribute("y", h - 6);
     legend.setAttribute("fill", "#8b95a5");
     legend.setAttribute("font-size", "10");
-    legend.textContent = "US Pre-Market (04:00–09:30 ET) · Regular (09:30–16:00) · After-Hours (16:00–20:00) — Now marker per zone";
+    legend.textContent =
+      "US Pre-Market (04:00–09:30 ET) · Regular (09:30–16:00) · After-Hours (16:00–20:00) — Now marker per zone";
     svgEl.appendChild(legend);
   }
 
