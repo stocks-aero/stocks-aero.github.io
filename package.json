@@ -5,6 +5,7 @@
     "build:moomoo-mcp": "node scripts/build-moomoo-mcp-tools-data.mjs",
     "build:mcp-tools": "node scripts/build-mcp-tools-data.mjs",
     "build:mcp-details": "node scripts/build-moomoo-mcp-tools-data.mjs MCP_details/moomoo-tools-schema.json && node scripts/build-mcp-tools-data.mjs MCP_details/tradingview-tools-schema.json && node scripts/build-mcp-details-data.mjs",
+    "build:spacexxx": "node scripts/generate-spacexxx-pages.mjs",
     "generate:grok-guides": "node scripts/generate-grok-bot-guides.mjs",
     "test:e2e": "playwright test",
     "serve": "npx --yes serve -l 4173 ."

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Eight SpaceX-linked instruments: Thai SET DRs vs USD/USDT derivatives — snapshot comparison and TradingView charts" />
+  <title>SpaceX Watchlist (SPACEXXX) — Stocks Aero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="../js/auth-guard.js" data-login="../index.html"></script>
+</head>
+<body class="spacexxx-page spacexxx-index-page">
+  <header class="dash-header" id="zone-header"></header>
+
+  <main class="dash-main spacexxx-main">
+    <section class="spacexxx-hero" aria-labelledby="spacexxx-heading">
+      <h1 id="spacexxx-heading">SpaceX watchlist <span class="spacexxx-code">SPACEXXX</span></h1>
+      <p class="spacexxx-hero-lead" id="spacexxx-overview-lead"></p>
+      <p class="spacexxx-data-honesty" id="spacexxx-honesty-banner"></p>
+    </section>
+
+    <section class="spacexxx-groups panel" aria-labelledby="spacexxx-groups-heading">
+      <h2 id="spacexxx-groups-heading">Two price neighborhoods</h2>
+      <div class="spacexxx-groups-grid" id="spacexxx-groups-grid"></div>
+    </section>
+
+    <section class="spacexxx-table-section" aria-labelledby="spacexxx-table-heading">
+      <h2 id="spacexxx-table-heading">All eight tickers</h2>
+      <div class="spacexxx-table-wrap">
+        <table class="spacexxx-table" id="spacexxx-comparison-table">
+          <thead>
+            <tr>
+              <th scope="col">Ticker</th>
+              <th scope="col">Group</th>
+              <th scope="col">Snapshot price</th>
+              <th scope="col">Snapshot change</th>
+              <th scope="col">Issuer / venue (reference)</th>
+              <th scope="col">Page</th>
+            </tr>
+          </thead>
+          <tbody id="spacexxx-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="spacexxx-preview-chart panel" aria-labelledby="spacexxx-preview-heading">
+      <h2 id="spacexxx-preview-heading">Quick chart</h2>
+      <p class="spacexxx-preview-hint">Switch symbol to preview any of the eight probable TradingView listings.</p>
+      <div class="chart-control-bar spacexxx-chart-controls">
+        <label class="control-label" for="spacexxx-preview-ticker">Ticker</label>
+        <select id="spacexxx-preview-ticker" class="spacexxx-symbol-select"></select>
+        <label class="control-label" for="spacexxx-preview-symbol">TradingView symbol</label>
+        <select id="spacexxx-preview-symbol" class="spacexxx-symbol-select"></select>
+      </div>
+      <div class="tesla-chart-wrap spacexxx-preview-wrap" id="spacexxx-preview-chart-host">
+        <div id="spacexxx-preview-tv-chart" style="height:100%;width:100%"></div>
+      </div>
+      <p class="offline-notice" id="spacexxx-preview-offline" hidden>TradingView offline — preview chart unavailable.</p>
+    </section>
+
+    <section class="panel spacexxx-mcp-note" id="spacexxx-mcp-note" aria-labelledby="spacexxx-mcp-note-heading">
+      <h2 id="spacexxx-mcp-note-heading">TradingView MCP live metrics</h2>
+      <p id="spacexxx-mcp-note-body"></p>
+    </section>
+  </main>
+
+  <script src="../js/auth-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>window.StocksAeroAuth?.requireAuth("../index.html");</script>
+  <script src="../js/market-session.js"></script>
+  <script src="../js/nav.js" data-active="spacexxx"></script>
+  <script src="../js/spacexxx-data.js"></script>
+  <script src="https://s3.tradingview.com/tv.js" async></script>
+  <script src="../js/spacexxx-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,757 @@
+{
+  "meta": {
+    "datasetId": "spacexxx-tradingview",
+    "intendedDestinationPage": "https://stocks-aero.github.io/SPACEXXX/",
+    "source": "user-tradingview MCP",
+    "status": "failed",
+    "statusReason": "TOOL_QUOTA_EXCEEDED: TradingView MCP daily usage limit was already reached before any live symbol search, quote, OHLCV, technicals, or news call could complete. A 10-minute MCP cooldown was also enabled. Four retry waves all failed with the same quota error. No live TradingView MCP metrics were obtained, and none were fabricated.",
+    "quotaErrorExact": "TOOL_QUOTA_EXCEEDED - Tool call quota exceeded (You’ve reached your daily usage limit, and a 10-minute MCP cooldown has been enabled. Increase your usage limits to 50 calls per minute and 500 calls per day with the AI Add-on: https://www.tradingview.com/chart/?order_ai_addon=ai_addon&source=mcp)",
+    "pulledAtUtc": "2026-12-02T12:30:31Z",
+    "pulledAtAustraliaMelbourne": "2026-12-02T23:30:31+11:00",
+    "pulledAtZoneLabel": "AEDT (Australia/Melbourne, UTC+11)",
+    "liveDataObtained": false,
+    "toolsInspectedViaGetDynamicTools": [
+      "mcp-tv-search-symbols",
+      "mcp-tv-get-symbol-data",
+      "mcp-tv-get-symbol-data-batch",
+      "mcp-tv-get-ohlcv",
+      "mcp-tv-get-technicals-rating",
+      "mcp-tv-get-news",
+      "mcp-tv-get-news-story",
+      "mcp-tv-get-screener-columns",
+      "mcp-tv-run-screener"
+    ],
+    "toolsIntendedToCall": [
+      {
+        "tool": "mcp-tv-search-symbols",
+        "purpose": "Resolve each of the 8 screenshot tickers (and a general SpaceX query) to routable EXCHANGE:TICKER, type, exchange, and description"
+      },
+      {
+        "tool": "mcp-tv-get-screener-columns",
+        "purpose": "Discover valid price / performance / technical column names for quotes"
+      },
+      {
+        "tool": "mcp-tv-get-symbol-data-batch",
+        "purpose": "Pull live quotes and descriptive columns for all 8 resolved symbols in one call"
+      },
+      {
+        "tool": "mcp-tv-get-ohlcv",
+        "purpose": "Last 30 daily bars plus period high/low for mini charts, once per resolved symbol"
+      },
+      {
+        "tool": "mcp-tv-get-technicals-rating",
+        "purpose": "Daily technical summary (RSI, MACD, MAs, oscillators, Recommend aggregates), once per resolved symbol"
+      },
+      {
+        "tool": "mcp-tv-get-news",
+        "purpose": "Latest headlines for SpaceX / each resolved symbol"
+      }
+    ],
+    "toolsSuccessfullyCalled": [],
+    "toolsAttempted": [
+      {
+        "tool": "mcp-tv-search-symbols",
+        "arguments": {
+          "query": "SPACEX01"
+        },
+        "result": "blocked",
+        "error": "TOOL_QUOTA_EXCEEDED (first wave also reported: MCP cooldown is currently active. You can make another call in 8 mins; later waves reported daily usage limit + 10-minute cooldown)"
+      },
+      {
+        "tool": "mcp-tv-search-symbols",
+        "arguments": {
+          "query": "SPACEX03"
+        },
+        "result": "blocked",
+        "error": "TOOL_QUOTA_EXCEEDED"
+      },
+      {
+        "tool": "mcp-tv-search-symbols",
+        "arguments": {
+          "query": "SPACEX06"
+        },
+        "result": "blocked",
+        "error": "TOOL_QUOTA_EXCEEDED"
+      },
+      {
+        "tool": "mcp-tv-search-symbols",
+        "arguments": {
+          "query": "SPACEX23"
+        },
+        "result": "blocked",
+        "error": "TOOL_QUOTA_EXCEEDED"
+      },
+      {
+        "tool": "mcp-tv-search-symbols",
+        "arguments": {
+          "query": "SPACEX80"
+        },
+        "result": "blocked",
+        "error": "TOOL_QUOTA_EXCEEDED"
+      },
+      {
+        "tool": "mcp-tv-search-symbols",
+        "arguments": {
+          "query": "SPCXUSD.P"
+        },
+        "result": "blocked",
+        "error": "TOOL_QUOTA_EXCEEDED"
+      },
+      {
+        "tool": "mcp-tv-search-symbols",
+        "arguments": {
+          "query": "SPCXUSDT"
+        },
+        "result": "blocked",
+        "error": "TOOL_QUOTA_EXCEEDED"
+      },
+      {
+        "tool": "mcp-tv-search-symbols",
+        "arguments": {
+          "query": "SSPCX1!"
+        },
+        "result": "blocked",
+        "error": "TOOL_QUOTA_EXCEEDED"
+      },
+      {
+        "tool": "mcp-tv-search-symbols",
+        "arguments": {
+          "query": "SpaceX"
+        },
+        "result": "blocked",
+        "error": "TOOL_QUOTA_EXCEEDED"
+      }
+    ],
+    "attemptLog": [
+      {
+        "wave": 1,
+        "approxUtc": "2026-12-02T11:58:38Z",
+        "calls": 9,
+        "result": "All blocked. First message: MCP cooldown is currently active. You can make another call in 8 mins."
+      },
+      {
+        "wave": 2,
+        "approxUtc": "2026-12-02T12:07:30Z",
+        "calls": 8,
+        "waitedSeconds": 510,
+        "result": "All blocked. Daily usage limit reached and a 10-minute MCP cooldown enabled."
+      },
+      {
+        "wave": 3,
+        "approxUtc": "2026-12-02T12:18:50Z",
+        "calls": 1,
+        "waitedSeconds": 630,
+        "query": "SPACEX01",
+        "result": "Blocked. Daily usage limit + 10-minute cooldown still active."
+      },
+      {
+        "wave": 4,
+        "approxUtc": "2026-12-02T12:29:50Z",
+        "calls": 1,
+        "waitedSeconds": 660,
+        "query": "SPACEX01",
+        "result": "Blocked. Daily usage limit + 10-minute cooldown still active. Treated as a hard daily cap, not a transient rate limit."
+      }
+    ],
+    "quotaContext": {
+      "officialDailyCapsByPlan": {
+        "Essential_or_legacy": 10,
+        "Plus": 20,
+        "Premium": 50,
+        "Ultimate": 500,
+        "paidPlanPlusAiAddon": "500/day and 50/minute"
+      },
+      "source": "https://www.tradingview.com/blog/en/tradingview-mcp-pine-script-and-daily-limits-62532/",
+      "note": "This account's exact plan is unknown from MCP. The error text advertised the AI Add-on (50/min, 500/day). Earlier work in the same calendar day on this TradingView connection likely consumed the daily allowance. Waiting additional 10-minute cooldowns did not restore access."
+    },
+    "dataPolicy": {
+      "liveFields": "Only values actually returned by user-tradingview MCP are allowed in live / resolved / technicals / ohlcv / news. All of those fields are null because MCP never returned data.",
+      "screenshotSnapshot": "Copied from the user's TradingView watchlist screenshot as provided in the task brief. Labeled screenshotSnapshot only; not a live quote and not from MCP.",
+      "publicReference": "Optional background on what each ticker likely is, compiled from public web sources and clearly marked notFromTradingViewMcp=true. Probable EXCHANGE:SYMBOL values were NOT confirmed by MCP search and must not be treated as resolved."
+    },
+    "gaps": [
+      "No EXCHANGE:SYMBOL resolution from mcp-tv-search-symbols",
+      "No live price, OHLC, change, volume, currency, or 52-week high/low from mcp-tv-get-symbol-data or mcp-tv-get-symbol-data-batch",
+      "No OHLCV bars from mcp-tv-get-ohlcv",
+      "No technicals rating (RSI, MACD, MAs, oscillators, Recommend aggregates) from mcp-tv-get-technicals-rating",
+      "No TradingView news headlines from mcp-tv-get-news",
+      "Instrument type, exchange, and full official description were not confirmed by MCP",
+      "Retry after the account's daily MCP quota resets, preferably using get_symbol_data_batch (1 call for all 8 symbols) plus one search query and batched OHLCV/technicals/news to stay within a small daily cap"
+    ]
+  },
+  "underlyingCompanyPublicReference": {
+    "notFromTradingViewMcp": true,
+    "name": "Space Exploration Technologies Corp. (SpaceX)",
+    "probablePrimaryListedTicker": "NASDAQ:SPCX",
+    "note": "Public sources in late 2026 describe SpaceX Class A common stock as listed on Nasdaq under SPCX (around June 2026). This was not confirmed by TradingView MCP. The 8 watchlist tickers are not the primary Nasdaq listing itself; they are Thai DRs, crypto perps/pairs, or CME single-stock futures that reference SpaceX price.",
+    "sources": [
+      "https://simplywall.st/stocks/us/telecom/nasdaq-spcx/space-exploration-technologies/information"
+    ]
+  },
+  "symbols": [
+    {
+      "id": "SPACEX01",
+      "screenshotTicker": "SPACEX01",
+      "displayOrder": 1,
+      "resolutionStatus": "unresolved",
+      "resolutionError": "mcp-tv-search-symbols was blocked by TOOL_QUOTA_EXCEEDED before any result was returned.",
+      "screenshotSnapshot": {
+        "ticker": "SPACEX01",
+        "nameAsShown": "Space Exploration Technologies...",
+        "last": 3.06,
+        "changeAbs": -0.04,
+        "changePercent": -1.29,
+        "timeframeBadge": "D",
+        "currencyNotShownInBrief": true,
+        "source": "User TradingView watchlist screenshot, values as supplied in the task brief. Not a live MCP quote.",
+        "screenshotCapturedByUserAt": "unknown"
+      },
+      "publicReference": {
+        "notFromTradingViewMcp": true,
+        "probableTradingViewSymbol": "SET:SPACEX01",
+        "probableExchange": "SET (The Stock Exchange of Thailand)",
+        "probableInstrumentType": "depositary_receipt",
+        "probableInstrumentLabel": "Thai SET Depositary Receipt (DR) on SpaceX",
+        "probableCurrency": "THB",
+        "issuer": "Bualuang Securities (บล.บัวหลวง)",
+        "conversionRatio": "1,500 DR : 1 underlying SpaceX share",
+        "whatItIs": "A baht-denominated depositary receipt listed on the Stock Exchange of Thailand that references SpaceX shares at a 1,500-to-1 conversion ratio. It is not SpaceX common stock itself; price is a fractional baht claim on the underlying, so it will not match the ~USD 135–136 SpaceX share/futures level.",
+        "whyPriceDiffersFromUsdListings": "THB DR units at 1500:1. 3.06 THB × 1500 ≈ 4,590 THB per implied share, which is in a different currency and unit than CME futures / crypto perps quoted near 135–136 USD.",
+        "sources": [
+          "https://www.set.or.th/en/market/product/dr/quote/SPACEX01/price",
+          "https://www.bulltiq.com/dr/stocks/SPACEX",
+          "https://simplywall.st/stocks/us/telecom/nasdaq-spcx/space-exploration-technologies/information"
+        ]
+      },
+      "live": {
+        "resolvedSymbol": null,
+        "shortTicker": null,
+        "fullName": null,
+        "description": null,
+        "exchange": null,
+        "assetClassOrType": null,
+        "currency": null,
+        "logoid": null,
+        "latestPrice": null,
+        "open": null,
+        "high": null,
+        "low": null,
+        "close": null,
+        "changeAbs": null,
+        "changePercent": null,
+        "volume": null,
+        "high52Week": null,
+        "low52Week": null,
+        "periodHigh": null,
+        "periodLow": null,
+        "ohlcvDailyBarsLast30": null,
+        "ohlcvSummary": null,
+        "technicalsRating": null,
+        "news": null,
+        "rawMcpResponses": null,
+        "reason": "No live fields were returned by user-tradingview MCP because every call was blocked with TOOL_QUOTA_EXCEEDED (daily usage limit)."
+      },
+      "resolvedSymbol": null
+    },
+    {
+      "id": "SPACEX03",
+      "screenshotTicker": "SPACEX03",
+      "displayOrder": 2,
+      "resolutionStatus": "unresolved",
+      "resolutionError": "mcp-tv-search-symbols was blocked by TOOL_QUOTA_EXCEEDED before any result was returned.",
+      "screenshotSnapshot": {
+        "ticker": "SPACEX03",
+        "nameAsShown": "Space Exploration Technologies...",
+        "last": 1.54,
+        "changeAbs": -0.01,
+        "changePercent": -0.65,
+        "timeframeBadge": "D",
+        "currencyNotShownInBrief": true,
+        "source": "User TradingView watchlist screenshot, values as supplied in the task brief. Not a live MCP quote.",
+        "screenshotCapturedByUserAt": "unknown"
+      },
+      "publicReference": {
+        "notFromTradingViewMcp": true,
+        "probableTradingViewSymbol": "SET:SPACEX03",
+        "probableExchange": "SET (The Stock Exchange of Thailand)",
+        "probableInstrumentType": "depositary_receipt",
+        "probableInstrumentLabel": "Thai SET Depositary Receipt (DR) on SpaceX",
+        "probableCurrency": "THB",
+        "issuer": "Pi Securities (บล.พาย)",
+        "conversionRatio": "3,000 DR : 1 underlying SpaceX share",
+        "whatItIs": "A baht-denominated SET DR on SpaceX issued by Pi Securities at a 3,000-to-1 conversion ratio — the smallest unit (and therefore lowest baht price) among the five SET DRs in this watchlist. Same underlying company as SPACEX01/06/23/80, different issuer and ratio.",
+        "whyPriceDiffersFromUsdListings": "THB DR units at 3000:1, so the printed price is about half of the 1500:1 DRs (SPACEX01/SPACEX06) when both track the same underlying.",
+        "sources": [
+          "https://www.set.or.th/en/market/product/dr/quote/spacex03/price",
+          "https://www.bulltiq.com/dr/stocks/SPACEX",
+          "https://simplywall.st/stocks/us/telecom/nasdaq-spcx/space-exploration-technologies/information"
+        ]
+      },
+      "live": {
+        "resolvedSymbol": null,
+        "shortTicker": null,
+        "fullName": null,
+        "description": null,
+        "exchange": null,
+        "assetClassOrType": null,
+        "currency": null,
+        "logoid": null,
+        "latestPrice": null,
+        "open": null,
+        "high": null,
+        "low": null,
+        "close": null,
+        "changeAbs": null,
+        "changePercent": null,
+        "volume": null,
+        "high52Week": null,
+        "low52Week": null,
+        "periodHigh": null,
+        "periodLow": null,
+        "ohlcvDailyBarsLast30": null,
+        "ohlcvSummary": null,
+        "technicalsRating": null,
+        "news": null,
+        "rawMcpResponses": null,
+        "reason": "No live fields were returned by user-tradingview MCP because every call was blocked with TOOL_QUOTA_EXCEEDED (daily usage limit)."
+      },
+      "resolvedSymbol": null
+    },
+    {
+      "id": "SPACEX06",
+      "screenshotTicker": "SPACEX06",
+      "displayOrder": 3,
+      "resolutionStatus": "unresolved",
+      "resolutionError": "mcp-tv-search-symbols was blocked by TOOL_QUOTA_EXCEEDED before any result was returned.",
+      "screenshotSnapshot": {
+        "ticker": "SPACEX06",
+        "nameAsShown": "Space Exploration Technologies...",
+        "last": 3.06,
+        "changeAbs": -0.04,
+        "changePercent": -1.29,
+        "timeframeBadge": "D",
+        "currencyNotShownInBrief": true,
+        "source": "User TradingView watchlist screenshot, values as supplied in the task brief. Not a live MCP quote.",
+        "screenshotCapturedByUserAt": "unknown"
+      },
+      "publicReference": {
+        "notFromTradingViewMcp": true,
+        "probableTradingViewSymbol": "SET:SPACEX06",
+        "probableExchange": "SET (The Stock Exchange of Thailand)",
+        "probableInstrumentType": "depositary_receipt",
+        "probableInstrumentLabel": "Thai SET Depositary Receipt (DR) on SpaceX",
+        "probableCurrency": "THB",
+        "issuer": "Kiatnakin Phatra Securities (บล.เกียรตินาคินภัทร)",
+        "conversionRatio": "1,500 DR : 1 underlying SpaceX share",
+        "whatItIs": "A baht-denominated SET DR on SpaceX issued by Kiatnakin Phatra at the same 1,500-to-1 ratio as SPACEX01. Screenshot last/change matched SPACEX01 (3.06, -0.04, -1.29%), which is consistent with two DRs of the same ratio tracking the same underlying, but liquidity, issuer, and intraday prints can still diverge.",
+        "whyPriceDiffersFromUsdListings": "Same 1500:1 THB DR structure as SPACEX01; not a USD share, perp, or futures contract.",
+        "sources": [
+          "https://www.bulltiq.com/dr/stocks/SPACEX",
+          "https://simplywall.st/stocks/us/telecom/nasdaq-spcx/space-exploration-technologies/information"
+        ]
+      },
+      "live": {
+        "resolvedSymbol": null,
+        "shortTicker": null,
+        "fullName": null,
+        "description": null,
+        "exchange": null,
+        "assetClassOrType": null,
+        "currency": null,
+        "logoid": null,
+        "latestPrice": null,
+        "open": null,
+        "high": null,
+        "low": null,
+        "close": null,
+        "changeAbs": null,
+        "changePercent": null,
+        "volume": null,
+        "high52Week": null,
+        "low52Week": null,
+        "periodHigh": null,
+        "periodLow": null,
+        "ohlcvDailyBarsLast30": null,
+        "ohlcvSummary": null,
+        "technicalsRating": null,
+        "news": null,
+        "rawMcpResponses": null,
+        "reason": "No live fields were returned by user-tradingview MCP because every call was blocked with TOOL_QUOTA_EXCEEDED (daily usage limit)."
+      },
+      "resolvedSymbol": null
+    },
+    {
+      "id": "SPACEX23",
+      "screenshotTicker": "SPACEX23",
+      "displayOrder": 4,
+      "resolutionStatus": "unresolved",
+      "resolutionError": "mcp-tv-search-symbols was blocked by TOOL_QUOTA_EXCEEDED before any result was returned.",
+      "screenshotSnapshot": {
+        "ticker": "SPACEX23",
+        "nameAsShown": "Space Exploration Technologies...",
+        "last": 3.84,
+        "changeAbs": -0.04,
+        "changePercent": -1.03,
+        "timeframeBadge": "D",
+        "currencyNotShownInBrief": true,
+        "source": "User TradingView watchlist screenshot, values as supplied in the task brief. Not a live MCP quote.",
+        "screenshotCapturedByUserAt": "unknown"
+      },
+      "publicReference": {
+        "notFromTradingViewMcp": true,
+        "probableTradingViewSymbol": "SET:SPACEX23",
+        "probableExchange": "SET (The Stock Exchange of Thailand)",
+        "probableInstrumentType": "depositary_receipt",
+        "probableInstrumentLabel": "Thai SET Depositary Receipt (DR) on SpaceX",
+        "probableCurrency": "THB",
+        "issuer": "InnovestX Securities (บล.อินโนเวสท์ เอกซ์)",
+        "conversionRatio": "1,200 DR : 1 underlying SpaceX share",
+        "whatItIs": "A baht-denominated SET DR on SpaceX issued by InnovestX at 1,200-to-1. That coarser ratio is why its baht price sits above the 1500:1 DRs (SPACEX01/06) and below the 1000:1 DR (SPACEX80).",
+        "whyPriceDiffersFromUsdListings": "THB DR units at 1200:1, not USD common stock or derivatives.",
+        "sources": [
+          "https://www.bulltiq.com/dr/stocks/SPACEX",
+          "https://simplywall.st/stocks/us/telecom/nasdaq-spcx/space-exploration-technologies/information"
+        ]
+      },
+      "live": {
+        "resolvedSymbol": null,
+        "shortTicker": null,
+        "fullName": null,
+        "description": null,
+        "exchange": null,
+        "assetClassOrType": null,
+        "currency": null,
+        "logoid": null,
+        "latestPrice": null,
+        "open": null,
+        "high": null,
+        "low": null,
+        "close": null,
+        "changeAbs": null,
+        "changePercent": null,
+        "volume": null,
+        "high52Week": null,
+        "low52Week": null,
+        "periodHigh": null,
+        "periodLow": null,
+        "ohlcvDailyBarsLast30": null,
+        "ohlcvSummary": null,
+        "technicalsRating": null,
+        "news": null,
+        "rawMcpResponses": null,
+        "reason": "No live fields were returned by user-tradingview MCP because every call was blocked with TOOL_QUOTA_EXCEEDED (daily usage limit)."
+      },
+      "resolvedSymbol": null
+    },
+    {
+      "id": "SPACEX80",
+      "screenshotTicker": "SPACEX80",
+      "displayOrder": 5,
+      "resolutionStatus": "unresolved",
+      "resolutionError": "mcp-tv-search-symbols was blocked by TOOL_QUOTA_EXCEEDED before any result was returned.",
+      "screenshotSnapshot": {
+        "ticker": "SPACEX80",
+        "nameAsShown": "Space Exploration Technologies...",
+        "last": 4.62,
+        "changeAbs": -0.02,
+        "changePercent": -0.43,
+        "timeframeBadge": "D",
+        "currencyNotShownInBrief": true,
+        "source": "User TradingView watchlist screenshot, values as supplied in the task brief. Not a live MCP quote.",
+        "screenshotCapturedByUserAt": "unknown"
+      },
+      "publicReference": {
+        "notFromTradingViewMcp": true,
+        "probableTradingViewSymbol": "SET:SPACEX80",
+        "probableExchange": "SET (The Stock Exchange of Thailand)",
+        "probableInstrumentType": "depositary_receipt",
+        "probableInstrumentLabel": "Thai SET Depositary Receipt (DR) on SpaceX",
+        "probableCurrency": "THB",
+        "issuer": "Krungthai Bank (ธ.กรุงไทย)",
+        "conversionRatio": "1,000 DR : 1 underlying SpaceX share",
+        "whatItIs": "A baht-denominated SET DR on SpaceX issued by Krungthai Bank at 1,000-to-1 — the largest unit (highest baht price) among the five SET DRs in this watchlist. Public sources often show this ticker as the most actively traded of the Thai SpaceX DRs, but that liquidity ranking was not confirmed by MCP.",
+        "whyPriceDiffersFromUsdListings": "THB DR units at 1000:1, not USD common stock or derivatives.",
+        "sources": [
+          "https://www.set.or.th/en/market/product/dr/quote/SPACEX80/price",
+          "https://www.bulltiq.com/dr/stocks/SPACEX",
+          "https://simplywall.st/stocks/us/telecom/nasdaq-spcx/space-exploration-technologies/information"
+        ]
+      },
+      "live": {
+        "resolvedSymbol": null,
+        "shortTicker": null,
+        "fullName": null,
+        "description": null,
+        "exchange": null,
+        "assetClassOrType": null,
+        "currency": null,
+        "logoid": null,
+        "latestPrice": null,
+        "open": null,
+        "high": null,
+        "low": null,
+        "close": null,
+        "changeAbs": null,
+        "changePercent": null,
+        "volume": null,
+        "high52Week": null,
+        "low52Week": null,
+        "periodHigh": null,
+        "periodLow": null,
+        "ohlcvDailyBarsLast30": null,
+        "ohlcvSummary": null,
+        "technicalsRating": null,
+        "news": null,
+        "rawMcpResponses": null,
+        "reason": "No live fields were returned by user-tradingview MCP because every call was blocked with TOOL_QUOTA_EXCEEDED (daily usage limit)."
+      },
+      "resolvedSymbol": null
+    },
+    {
+      "id": "SPCXUSD.P",
+      "screenshotTicker": "SPCXUSD.P",
+      "displayOrder": 6,
+      "resolutionStatus": "unresolved",
+      "resolutionError": "mcp-tv-search-symbols was blocked by TOOL_QUOTA_EXCEEDED before any result was returned.",
+      "screenshotSnapshot": {
+        "ticker": "SPCXUSD.P",
+        "nameAsShown": "SpaceX",
+        "last": 136.09,
+        "changeAbs": -0.21,
+        "changePercent": -0.15,
+        "timeframeBadge": null,
+        "currencyNotShownInBrief": true,
+        "source": "User TradingView watchlist screenshot, values as supplied in the task brief. Not a live MCP quote.",
+        "screenshotCapturedByUserAt": "unknown"
+      },
+      "publicReference": {
+        "notFromTradingViewMcp": true,
+        "probableTradingViewSymbol": "CRYPTOCOM:SPCXUSD.P",
+        "probableExchangeCandidates": [
+          "CRYPTOCOM (TradingView technicals URL uses CRYPTOCOM:SPCXUSD.P)",
+          "Ondo Perps lists a related contract as SPCX-USD.P, which may be a different venue"
+        ],
+        "probableInstrumentType": "crypto_perpetual",
+        "probableInstrumentLabel": "USD-margined SpaceX perpetual contract (crypto derivatives)",
+        "probableCurrency": "USD",
+        "whatItIs": "A perpetual (no-expiry) crypto derivatives contract that tracks SpaceX (SPCX) in USD. The '.P' suffix on TradingView commonly marks a perpetual. This is not the Nasdaq share, not a Thai DR, and not the CME futures contract. Price in the screenshot (~136) is in the same neighborhood as SPCXUSDT and SSPCX1!, consistent with a USD-denominated SpaceX-linked derivative, but the exact listing venue was not confirmed by MCP.",
+        "caveat": "TradingView's own technicals page is titled Technical Analysis of SpaceX (CRYPTOCOM:SPCXUSD.P). Other venues (e.g. Ondo Perps SPCX-USD.P) also use a similar ticker. MCP search is required to pick the exact EXCHANGE:SYMBOL that matches the user's watchlist row.",
+        "sources": [
+          "https://www.tradingview.com/symbols/SPCXUSD.P/",
+          "https://www.tradingview.com/symbols/SPCXUSD.P/technicals/",
+          "https://perpdexlist.com/markets/rwa/SPCX"
+        ]
+      },
+      "live": {
+        "resolvedSymbol": null,
+        "shortTicker": null,
+        "fullName": null,
+        "description": null,
+        "exchange": null,
+        "assetClassOrType": null,
+        "currency": null,
+        "logoid": null,
+        "latestPrice": null,
+        "open": null,
+        "high": null,
+        "low": null,
+        "close": null,
+        "changeAbs": null,
+        "changePercent": null,
+        "volume": null,
+        "high52Week": null,
+        "low52Week": null,
+        "periodHigh": null,
+        "periodLow": null,
+        "ohlcvDailyBarsLast30": null,
+        "ohlcvSummary": null,
+        "technicalsRating": null,
+        "news": null,
+        "rawMcpResponses": null,
+        "reason": "No live fields were returned by user-tradingview MCP because every call was blocked with TOOL_QUOTA_EXCEEDED (daily usage limit)."
+      },
+      "resolvedSymbol": null
+    },
+    {
+      "id": "SPCXUSDT",
+      "screenshotTicker": "SPCXUSDT",
+      "displayOrder": 7,
+      "resolutionStatus": "unresolved",
+      "resolutionError": "mcp-tv-search-symbols was blocked by TOOL_QUOTA_EXCEEDED before any result was returned.",
+      "screenshotSnapshot": {
+        "ticker": "SPCXUSDT",
+        "nameAsShown": "SpaceX / Tether USD",
+        "last": 136.31,
+        "changeAbs": -0.32,
+        "changePercent": -0.23,
+        "timeframeBadge": null,
+        "currencyNotShownInBrief": true,
+        "source": "User TradingView watchlist screenshot, values as supplied in the task brief. Not a live MCP quote.",
+        "screenshotCapturedByUserAt": "unknown"
+      },
+      "publicReference": {
+        "notFromTradingViewMcp": true,
+        "probableTradingViewSymbolCandidates": [
+          "BINANCE:SPCXUSDT.P",
+          "BINANCE:SPCXUSDT"
+        ],
+        "probableExchange": "Binance (most commonly referenced; other crypto venues also list SPCXUSDT-style perps)",
+        "probableInstrumentType": "crypto_perpetual_or_pair",
+        "probableInstrumentLabel": "SpaceX / Tether (USDT) crypto pair or USDT-margined perpetual",
+        "probableCurrency": "USDT",
+        "whatItIs": "A USDT-quoted SpaceX (SPCX) market. The screenshot name is 'SpaceX / Tether USD' and the ticker is SPCXUSDT without a trailing '.P'. On TradingView, USDT-margined perpetuals are often listed as EXCHANGE:SPCXUSDT.P (Binance documents a high-volume SPCXUSDT perp), while a spot-style pair could appear as EXCHANGE:SPCXUSDT. MCP search is required to decide which listing the watchlist row actually is. This is a crypto derivative/pair, not a SET DR and not CME futures.",
+        "caveat": "Do not assume this is the same contract as SPCXUSD.P (USD-margined, possibly Crypto.com) even though screenshot prices were close (136.31 vs 136.09).",
+        "sources": [
+          "https://www.tradingview.com/symbols/SPCXUSDT.P/",
+          "https://perpdexlist.com/markets/rwa/SPCX"
+        ]
+      },
+      "live": {
+        "resolvedSymbol": null,
+        "shortTicker": null,
+        "fullName": null,
+        "description": null,
+        "exchange": null,
+        "assetClassOrType": null,
+        "currency": null,
+        "logoid": null,
+        "latestPrice": null,
+        "open": null,
+        "high": null,
+        "low": null,
+        "close": null,
+        "changeAbs": null,
+        "changePercent": null,
+        "volume": null,
+        "high52Week": null,
+        "low52Week": null,
+        "periodHigh": null,
+        "periodLow": null,
+        "ohlcvDailyBarsLast30": null,
+        "ohlcvSummary": null,
+        "technicalsRating": null,
+        "news": null,
+        "rawMcpResponses": null,
+        "reason": "No live fields were returned by user-tradingview MCP because every call was blocked with TOOL_QUOTA_EXCEEDED (daily usage limit)."
+      },
+      "resolvedSymbol": null
+    },
+    {
+      "id": "SSPCX1!",
+      "screenshotTicker": "SSPCX1!",
+      "displayOrder": 8,
+      "resolutionStatus": "unresolved",
+      "resolutionError": "mcp-tv-search-symbols was blocked by TOOL_QUOTA_EXCEEDED before any result was returned.",
+      "screenshotSnapshot": {
+        "ticker": "SSPCX1!",
+        "nameAsShown": "SpaceX Futures",
+        "last": 135.42,
+        "changeAbs": -2.35,
+        "changePercent": -1.71,
+        "timeframeBadge": "D",
+        "currencyNotShownInBrief": true,
+        "source": "User TradingView watchlist screenshot, values as supplied in the task brief. Not a live MCP quote.",
+        "screenshotCapturedByUserAt": "unknown"
+      },
+      "publicReference": {
+        "notFromTradingViewMcp": true,
+        "probableTradingViewSymbol": "CME:SSPCX1!",
+        "probableExchange": "CME (CME Group / CME Globex)",
+        "probableInstrumentType": "single_stock_futures_continuous",
+        "probableInstrumentLabel": "CME SpaceX single-stock futures — continuous front-month (1!)",
+        "probableCurrency": "USD",
+        "contractCode": "SSPCX",
+        "contractSize": "100 shares of the underlying security per contract",
+        "settlement": "Financial",
+        "relatedMicroContract": "XSPCX (Micro SpaceX futures, 10 shares)",
+        "continuousContractNote": "TradingView's 1! suffix is the continuous/front-month futures root, not a single dated expiry. Public TradingView contract pages around this date listed front month SSPCXZ2026 (Dec 2026, expiry 2026-12-18) and next SSPCXH2027 (Mar 2027).",
+        "whatItIs": "A regulated, financially settled CME single-stock futures contract on Space Exploration Technologies Corp. It trades nearly 24 hours on CME Globex and is sized at 100 shares. This is not equity itself, not a Thai DR, and not a crypto perpetual — though its USD price sits near the crypto SPCX perps because both track the SpaceX share.",
+        "sources": [
+          "https://www.tradingview.com/symbols/CME-SSPCX1!/",
+          "https://www.tradingview.com/symbols/CME-SSPCX1!/contracts/",
+          "https://www.cmegroup.com/markets/equities/single-stock/spacex.html",
+          "https://www.cmegroup.com/content/dam/cmegroup/notices/ser/2026/07/ser-9974r.pdf"
+        ]
+      },
+      "live": {
+        "resolvedSymbol": null,
+        "shortTicker": null,
+        "fullName": null,
+        "description": null,
+        "exchange": null,
+        "assetClassOrType": null,
+        "currency": null,
+        "logoid": null,
+        "latestPrice": null,
+        "open": null,
+        "high": null,
+        "low": null,
+        "close": null,
+        "changeAbs": null,
+        "changePercent": null,
+        "volume": null,
+        "high52Week": null,
+        "low52Week": null,
+        "periodHigh": null,
+        "periodLow": null,
+        "ohlcvDailyBarsLast30": null,
+        "ohlcvSummary": null,
+        "technicalsRating": null,
+        "news": null,
+        "rawMcpResponses": null,
+        "reason": "No live fields were returned by user-tradingview MCP because every call was blocked with TOOL_QUOTA_EXCEEDED (daily usage limit)."
+      },
+      "resolvedSymbol": null
+    }
+  ],
+  "instrumentComparisonPublicReference": {
+    "notFromTradingViewMcp": true,
+    "summary": "The eight watchlist rows are four different kinds of SpaceX exposure, not eight listings of the same instrument. Confirm all EXCHANGE:SYMBOL values with mcp-tv-search-symbols after the daily MCP quota resets.",
+    "groups": [
+      {
+        "group": "Thai SET depositary receipts",
+        "tickers": [
+          "SPACEX01",
+          "SPACEX03",
+          "SPACEX06",
+          "SPACEX23",
+          "SPACEX80"
+        ],
+        "likelyExchange": "SET",
+        "likelyCurrency": "THB",
+        "screenshotPriceRange": "1.54–4.62",
+        "explanation": "Same underlying SpaceX shares, different Thai issuers and conversion ratios (3000:1, 1500:1, 1200:1, 1000:1). Prices are in baht per DR unit, so they are not comparable 1:1 with the ~135–136 USD derivatives."
+      },
+      {
+        "group": "USD crypto perpetual",
+        "tickers": [
+          "SPCXUSD.P"
+        ],
+        "likelyExchange": "CRYPTOCOM (unconfirmed)",
+        "likelyCurrency": "USD",
+        "screenshotPrice": 136.09,
+        "explanation": "Perpetual crypto derivative tracking SpaceX in USD. No expiry. Not CME futures and not a SET DR."
+      },
+      {
+        "group": "USDT crypto pair or perpetual",
+        "tickers": [
+          "SPCXUSDT"
+        ],
+        "likelyExchange": "Binance (unconfirmed; may be SPCXUSDT or SPCXUSDT.P)",
+        "likelyCurrency": "USDT",
+        "screenshotPrice": 136.31,
+        "explanation": "USDT-quoted SpaceX market. Screenshot label is 'SpaceX / Tether USD'. Close in price to SPCXUSD.P but a different quote currency/venue/contract."
+      },
+      {
+        "group": "CME single-stock futures (continuous)",
+        "tickers": [
+          "SSPCX1!"
+        ],
+        "likelyExchange": "CME",
+        "likelyCurrency": "USD",
+        "screenshotPrice": 135.42,
+        "explanation": "Regulated financially settled futures, 100 shares per contract, continuous front-month root. Closest 'official' derivatives expression of the USD SpaceX share among the eight."
+      }
+    ]
+  }
+}
