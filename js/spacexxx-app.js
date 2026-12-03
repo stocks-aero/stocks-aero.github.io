@@ -148,22 +148,28 @@
     if (offline) offline.hidden = true;
 
     try {
+      const tvColors = window.StocksAeroTheme?.tradingViewWidgetColors?.() || {
+        theme: "dark",
+        toolbar_bg: "#12161c",
+        backgroundColor: "#1a1f27",
+        gridColor: "#2a3340",
+      };
       previewWidget = new TradingView.widget({
         autosize: true,
         symbol: previewSymbol,
         interval: "D",
         timezone: "Etc/UTC",
-        theme: "dark",
+        theme: tvColors.theme,
         style: "1",
         locale: "en",
-        toolbar_bg: "#12161c",
+        toolbar_bg: tvColors.toolbar_bg,
         enable_publishing: false,
         hide_top_toolbar: true,
         hide_side_toolbar: true,
         allow_symbol_change: true,
         container_id: "spacexxx-preview-tv-chart",
-        backgroundColor: "#1a1f27",
-        gridColor: "#2a3340",
+        backgroundColor: tvColors.backgroundColor,
+        gridColor: tvColors.gridColor,
       });
     } catch {
       if (offline) offline.hidden = false;
@@ -188,4 +194,5 @@
   renderMcpNote();
   fillPreviewSelects();
   waitForTvAndMount();
+  window.addEventListener("stocksaero-theme-change", () => mountPreviewChart());
 })();

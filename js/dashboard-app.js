@@ -316,15 +316,19 @@
     if (typeof TradingView !== "undefined") {
       fallback.style.display = "none";
       try {
+        const tvColors = window.StocksAeroTheme?.tradingViewWidgetColors?.() || {
+          theme: "dark",
+          toolbar_bg: "#12161c",
+        };
         new TradingView.widget({
           autosize: true,
           symbol: symbol,
           interval: "D",
           timezone: "America/New_York",
-          theme: "dark",
+          theme: tvColors.theme,
           style: "1",
           locale: "en",
-          toolbar_bg: "#12161c",
+          toolbar_bg: tvColors.toolbar_bg,
           enable_publishing: false,
           hide_side_toolbar: false,
           container_id: "tv-chart-container",
@@ -458,6 +462,11 @@
     renderKpis();
     renderCalendar();
     refreshQuotes();
+    window.addEventListener("stocksaero-theme-change", () => {
+      if (state.drawerSymbol && $("ticker-drawer")?.classList.contains("open")) {
+        openDrawer(state.drawerSymbol);
+      }
+    });
   }
 
   if (document.readyState === "loading") {
