@@ -1,4 +1,4 @@
-/* Stocks Aero — dark financial terminal aesthetic */
+/* Stocks Aero — dark financial terminal aesthetic (light via data-theme on html) */
 :root {
   --bg-deep: #0b0e11;
   --bg-panel: #12161c;
@@ -19,6 +19,48 @@
   --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
   --radius: 8px;
   --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  --header-backdrop: rgba(11, 14, 17, 0.92);
+  --subtoolbar-backdrop: rgba(14, 18, 23, 0.94);
+  --timeline-tick-major: #5c6775;
+  --timeline-tick-minor: #343b46;
+  --timeline-hour-label: #6b7785;
+  --timeline-row-label: #8b95a5;
+  --timeline-track: #1a1f27;
+  --timeline-now-marker: #e8ecf1;
+  --timeline-legend: #8b95a5;
+  --form-error-bg: rgba(239, 68, 68, 0.12);
+  --form-error-border: rgba(239, 68, 68, 0.35);
+  --form-error-text: #fca5a5;
+  --login-glow: rgba(59, 130, 246, 0.15);
+}
+
+[data-theme="light"] {
+  --bg-deep: #f3f5f8;
+  --bg-panel: #ffffff;
+  --bg-elevated: #eef1f5;
+  --border: #c5ced8;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --accent: #2563eb;
+  --accent-dim: #1d4ed8;
+  --positive: #15803d;
+  --negative: #dc2626;
+  --warning: #b45309;
+  --closed: #64748b;
+  --shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+  --header-backdrop: rgba(255, 255, 255, 0.94);
+  --subtoolbar-backdrop: rgba(255, 255, 255, 0.96);
+  --timeline-tick-major: #94a3b8;
+  --timeline-tick-minor: #cbd5e1;
+  --timeline-hour-label: #64748b;
+  --timeline-row-label: #475569;
+  --timeline-track: #e2e8f0;
+  --timeline-now-marker: #0f172a;
+  --timeline-legend: #475569;
+  --form-error-bg: rgba(220, 38, 38, 0.08);
+  --form-error-border: rgba(220, 38, 38, 0.35);
+  --form-error-text: #b91c1c;
+  --login-glow: rgba(37, 99, 235, 0.12);
 }
 
 *,
@@ -70,8 +112,31 @@ select {
   min-height: 100vh;
   padding: 1.5rem;
   background:
-    radial-gradient(ellipse 80% 60% at 50% -20%, rgba(59, 130, 246, 0.15), transparent),
+    radial-gradient(ellipse 80% 60% at 50% -20%, var(--login-glow), transparent),
     var(--bg-deep);
+}
+
+.login-brand {
+  position: relative;
+}
+
+.login-theme-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.btn-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+}
+
+.btn-theme-toggle .theme-icon {
+  flex-shrink: 0;
 }
 
 .login-card {
@@ -184,10 +249,10 @@ select {
   display: none;
   margin-top: 1rem;
   padding: 0.65rem 0.75rem;
-  background: rgba(239, 68, 68, 0.12);
-  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: var(--form-error-bg);
+  border: 1px solid var(--form-error-border);
   border-radius: var(--radius);
-  color: #fca5a5;
+  color: var(--form-error-text);
   font-size: 0.88rem;
 }
 
@@ -200,7 +265,7 @@ select {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(11, 14, 17, 0.92);
+  background: var(--header-backdrop);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   padding: 0.5rem 1rem;
@@ -306,7 +371,7 @@ select {
   position: sticky;
   top: var(--site-header-stack, 3.25rem);
   z-index: 99;
-  background: rgba(14, 18, 23, 0.94);
+  background: var(--subtoolbar-backdrop);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }

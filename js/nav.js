@@ -102,6 +102,7 @@
             </div>
           </div>
           <div class="header-util">
+            <button type="button" class="btn-ghost btn-theme-toggle" id="btn-theme-toggle"></button>
             <button type="button" class="btn-ghost btn-icon-text" id="btn-sign-out">${SIGN_OUT_ICON}<span>Sign out</span></button>
           </div>
         </div>
@@ -156,6 +157,7 @@
 
     renderHeader(root, activeId, withDashboardToolbar);
     bindSignOut(root);
+    global.StocksAeroTheme?.bindToggle(document.getElementById("btn-theme-toggle"));
 
     if (global.StocksAeroMarket?.startClockLoop) {
       global.StocksAeroMarket.startClockLoop();

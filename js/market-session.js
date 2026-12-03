@@ -160,6 +160,11 @@
 
   const TIMELINE_MAJOR_HOURS = [0, 3, 6, 9, 12, 15, 18, 21, 24];
 
+  function timelineColor(token, fallback) {
+    const v = getComputedStyle(document.documentElement).getPropertyValue(token).trim();
+    return v || fallback;
+  }
+
   /** Timeline: map US sessions on 24h axis per timezone */
   function drawTimeline(svgEl) {
     if (!svgEl) return;
@@ -237,7 +242,12 @@
         tick.setAttribute("x2", x);
         tick.setAttribute("y1", tickYOuter);
         tick.setAttribute("y2", isMajor ? tickYInnerMajor : tickYInnerMinor);
-        tick.setAttribute("stroke", isMajor ? "#5c6775" : "#343b46");
+        tick.setAttribute(
+          "stroke",
+          isMajor
+            ? timelineColor("--timeline-tick-major", "#5c6775")
+            : timelineColor("--timeline-tick-minor", "#343b46")
+        );
         tick.setAttribute("stroke-width", isMajor ? "1" : "0.75");
         svgEl.appendChild(tick);
 
@@ -248,7 +258,7 @@
         const isEnd = hr === 24;
         t.setAttribute("x", x);
         t.setAttribute("y", labelY);
-        t.setAttribute("fill", "#6b7785");
+        t.setAttribute("fill", timelineColor("--timeline-hour-label", "#6b7785"));
         t.setAttribute("font-size", "9");
         t.setAttribute("font-family", "Inter, system-ui, sans-serif");
         if (isStart) {
@@ -268,7 +278,7 @@
       const label = document.createElementNS(ns, "text");
       label.setAttribute("x", "8");
       label.setAttribute("y", yBar + barH / 2 + 4);
-      label.setAttribute("fill", "#8b95a5");
+      label.setAttribute("fill", timelineColor("--timeline-row-label", "#8b95a5"));
       label.setAttribute("font-size", "11");
       label.textContent = row.label;
       svgEl.appendChild(label);
@@ -282,7 +292,7 @@
       track.setAttribute("y", yBar);
       track.setAttribute("width", trackW);
       track.setAttribute("height", barH);
-      track.setAttribute("fill", "#1a1f27");
+      track.setAttribute("fill", timelineColor("--timeline-track", "#1a1f27"));
       track.setAttribute("rx", "4");
       svgEl.appendChild(track);
 
@@ -331,7 +341,7 @@
       marker.setAttribute("x2", nx);
       marker.setAttribute("y1", markerY1);
       marker.setAttribute("y2", markerY2);
-      marker.setAttribute("stroke", "#e8ecf1");
+      marker.setAttribute("stroke", timelineColor("--timeline-now-marker", "#e8ecf1"));
       marker.setAttribute("stroke-width", "2");
       svgEl.appendChild(marker);
 
@@ -343,7 +353,7 @@
     const legend = document.createElementNS(ns, "text");
     legend.setAttribute("x", trackX);
     legend.setAttribute("y", h - 6);
-    legend.setAttribute("fill", "#8b95a5");
+    legend.setAttribute("fill", timelineColor("--timeline-legend", "#8b95a5"));
     legend.setAttribute("font-size", "10");
     legend.textContent =
       "US Pre-Market (04:00–09:30 ET) · Regular (09:30–16:00) · After-Hours (16:00–20:00) — Now marker per zone";
@@ -362,6 +372,11 @@
       if (svg) drawTimeline(svg);
     }, 1000);
   }
+
+  global.addEventListener("stocksaero-theme-change", () => {
+    const svg = document.getElementById("timeline-svg");
+    if (svg) drawTimeline(svg);
+  });
 
   global.StocksAeroMarket = {
     TZ,
