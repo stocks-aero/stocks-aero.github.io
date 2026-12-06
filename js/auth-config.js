@@ -15,5 +15,5 @@
  */
 window.STOCKS_AERO_AUTH = {
   usernameSha256: "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918",
-  passwordSha256: "d18ade37721632e56ec9c43191dd0674ab593f5bed371ec850e03c864b4357d1",
+  passwordSha256: "8db6794ba68e0e9f701bf45474444ac3b0434f3d7967e02ed70dccc2700d3014",
 };
