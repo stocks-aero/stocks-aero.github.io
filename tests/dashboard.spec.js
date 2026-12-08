@@ -87,6 +87,7 @@ test.describe("Stocks Aero dashboard", () => {
     const data = JSON.parse(stored);
     expect(data.status).toBe("authenticated");
     expect(data.remember).toBe(true);
+    expect(data.username).toBe(FIXTURE_USER);
 
     await page.reload();
     await expect(page).toHaveURL(/dashboard(\.html)?$/);

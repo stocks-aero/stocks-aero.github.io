@@ -41,7 +41,7 @@
     try {
       const ok = await window.StocksAeroAuth.verifyCredentials(user, pass);
       if (ok) {
-        window.StocksAeroAuth.setSession(rememberEl.checked);
+        window.StocksAeroAuth.setSession(rememberEl.checked, user);
         window.location.replace("dashboard.html");
       } else {
         showError("Invalid username or password.");
