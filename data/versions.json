@@ -1,0 +1,20 @@
+{
+  "rule": "One version per Melbourne (Australia/Melbourne) day on which any of these pages changed. The first published day is Version 1. No change that day means no new version.",
+  "pages": {
+    "MoomooPaper": {
+      "versions": [
+        { "version": 1, "date": "2026-12-08", "summary": "First draft: sim account status, wheel plan, TSLA/NVDA put proposals, journal status." }
+      ]
+    },
+    "TradingViewPaper": {
+      "versions": [
+        { "version": 1, "date": "2026-12-08", "summary": "First draft: six put-strike alerts, screener results, Candlestick Patterns Pine script, next steps." }
+      ]
+    },
+    "BeginnerStockLearner": {
+      "versions": [
+        { "version": 1, "date": "2026-12-08", "summary": "First draft: candlestick primer, daily candle journal, personal notes, progress." }
+      ]
+    }
+  }
+}

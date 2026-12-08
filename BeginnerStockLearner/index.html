@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Beginner Stock Learner: a simple candlestick primer, a daily candle journal of TSLA and NVDA readings from the Chart Coach, and personal notes with progress." />
+  <title>Beginner Stock Learner — Stocks Aero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <script src="../js/theme.js"></script>
+
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/paper-pages.css" />
+
+  <script src="../js/auth-guard.js" data-login="../index.html"></script>
+</head>
+<body class="algo-page mcp-page" data-page-key="BeginnerStockLearner">
+  <header class="dash-header" id="zone-header"></header>
+
+  <main class="dash-main algo-main">
+    <nav class="pp-subnav" aria-label="Paper trading and learning pages">
+      <a href="../MoomooPaper/">Moomoo Paper Trading</a>
+      <a href="../TradingViewPaper/">TradingView Paper Trading</a>
+      <a href="../BeginnerStockLearner/" aria-current="page">Beginner Stock Learner</a>
+    </nav>
+
+    <section class="algo-hero" aria-labelledby="pp-heading">
+      <h1 id="pp-heading">Beginner Stock Learner — reading candles</h1>
+      <p class="algo-hero-lead">
+        A friendly guide to the most common candlesticks, plus a daily log of plain-English candle readings
+        for <strong>TSLA</strong> and <strong>NVDA</strong> from the Chart Coach, and a place for your own notes.
+      </p>
+      <p class="pp-version-row">
+        <span class="pp-version-badge" id="pp-version-badge">Version 1</span>
+        <span id="pp-version-date">Updated Tue, 8 Dec 2026 (Melbourne)</span>
+      </p>
+    </section>
+
+    <!-- 1. Primer -->
+    <section class="algo-section panel" aria-labelledby="primer-heading">
+      <h2 id="primer-heading">1 · Candlestick basics</h2>
+      <p>
+        Each candle shows one period of trading, for example one day. The <strong>body</strong> is the thick part between where the price
+        <em>opened</em> and where it <em>closed</em>. The thin lines above and below are the <strong>wicks</strong> (also called shadows):
+        they show the highest and lowest prices reached.
+      </p>
+
+      <div class="pp-candle-grid">
+        <!-- Bullish vs bearish -->
+        <article class="pp-candle-card">
+          <svg class="pp-candle-svg" viewBox="0 0 240 170" role="img" aria-label="A green bullish candle and a red bearish candle with body and wicks labelled">
+            <!-- bullish -->
+            <line x1="60" y1="20" x2="60" y2="150" class="c-up" stroke-width="3" />
+            <rect x="42" y="50" width="36" height="70" class="c-up" />
+            <!-- bearish -->
+            <line x1="170" y1="20" x2="170" y2="150" class="c-down" stroke-width="3" />
+            <rect x="152" y="50" width="36" height="70" class="c-down" />
+            <text x="60" y="14" text-anchor="middle" class="c-label">High</text>
+            <text x="60" y="166" text-anchor="middle" class="c-label">Low</text>
+            <text x="86" y="56" class="c-label">Close</text>
+            <text x="86" y="122" class="c-label">Open</text>
+            <text x="112" y="56" class="c-label">Open</text>
+            <text x="112" y="122" class="c-label">Close</text>
+            <text x="60" y="92" text-anchor="middle" fill="#fff" font-size="11">Bullish</text>
+            <text x="170" y="92" text-anchor="middle" fill="#fff" font-size="11">Bearish</text>
+          </svg>
+          <h3>Bullish vs bearish candles</h3>
+          <p><strong>Green (bullish):</strong> it closed <em>above</em> where it opened, so buyers won the day.</p>
+          <p><strong>Red (bearish):</strong> it closed <em>below</em> where it opened, so sellers won the day.</p>
+          <p>On a green candle the open is at the bottom of the body; on a red candle the open is at the top.</p>
+        </article>
+
+        <!-- Doji -->
+        <article class="pp-candle-card">
+          <svg class="pp-candle-svg" viewBox="0 0 240 170" role="img" aria-label="A doji candle shaped like a thin cross">
+            <line x1="120" y1="25" x2="120" y2="145" class="c-doji" stroke-width="3" />
+            <line x1="95" y1="85" x2="145" y2="85" class="c-doji" stroke-width="4" />
+            <text x="150" y="30" class="c-label">Upper wick</text>
+            <text x="150" y="88" class="c-label">Open ≈ Close</text>
+            <text x="150" y="146" class="c-label">Lower wick</text>
+          </svg>
+          <h3>Doji — indecision</h3>
+          <p><strong>Looks like:</strong> a thin cross. Almost no body, because the open and close are nearly the same price.</p>
+          <p><strong>Might mean:</strong> buyers and sellers were evenly matched. It says "undecided", not up or down.</p>
+          <p>It matters most after a strong move. Wait for the next candle to see which way things go.</p>
+        </article>
+
+        <!-- Hammer -->
+        <article class="pp-candle-card">
+          <svg class="pp-candle-svg" viewBox="0 0 240 170" role="img" aria-label="A hammer candle with a small body at the top and a long lower wick">
+            <!-- small candles falling into the hammer -->
+            <line x1="40" y1="22" x2="40" y2="62" class="c-down" stroke-width="2" />
+            <rect x="32" y="28" width="16" height="28" class="c-down" />
+            <line x1="70" y1="48" x2="70" y2="92" class="c-down" stroke-width="2" />
+            <rect x="62" y="54" width="16" height="30" class="c-down" />
+            <line x1="100" y1="78" x2="100" y2="124" class="c-down" stroke-width="2" />
+            <rect x="92" y="84" width="16" height="30" class="c-down" />
+            <!-- the hammer -->
+            <line x1="140" y1="92" x2="140" y2="150" class="c-up" stroke-width="3" />
+            <rect x="126" y="94" width="28" height="20" class="c-up" />
+            <!-- next-day confirmation -->
+            <line x1="185" y1="45" x2="185" y2="112" class="c-up" stroke-width="2" />
+            <rect x="172" y="52" width="26" height="52" class="c-up" />
+            <text x="70" y="166" text-anchor="middle" class="c-label">Price falling</text>
+            <text x="140" y="166" text-anchor="middle" class="c-label">Hammer</text>
+            <text x="186" y="40" text-anchor="middle" class="c-label">Confirm?</text>
+          </svg>
+          <h3>Hammer — possible turn up</h3>
+          <p><strong>Looks like:</strong> a small body near the top and a long tail (lower wick) underneath.</p>
+          <p><strong>Might mean:</strong> after a fall, sellers pushed the price down during the day, but buyers pushed it back up.</p>
+          <p>It's an early hint. An up candle the next day confirms it; another down candle cancels it.</p>
+        </article>
+
+        <!-- Engulfing -->
+        <article class="pp-candle-card">
+          <svg class="pp-candle-svg" viewBox="0 0 240 170" role="img" aria-label="Bullish engulfing: a small red candle followed by a bigger green candle; bearish engulfing: a small green candle followed by a bigger red candle">
+            <!-- bullish engulfing pair -->
+            <line x1="35" y1="62" x2="35" y2="118" class="c-down" stroke-width="2" />
+            <rect x="26" y="72" width="18" height="36" class="c-down" />
+            <line x1="70" y1="30" x2="70" y2="145" class="c-up" stroke-width="2" />
+            <rect x="55" y="45" width="30" height="88" class="c-up" />
+            <text x="52" y="164" text-anchor="middle" class="c-label">Bullish engulfing</text>
+            <!-- bearish engulfing pair -->
+            <line x1="150" y1="62" x2="150" y2="118" class="c-up" stroke-width="2" />
+            <rect x="141" y="72" width="18" height="36" class="c-up" />
+            <line x1="185" y1="30" x2="185" y2="145" class="c-down" stroke-width="2" />
+            <rect x="170" y="45" width="30" height="88" class="c-down" />
+            <text x="167" y="164" text-anchor="middle" class="c-label">Bearish engulfing</text>
+          </svg>
+          <h3>Bullish and bearish engulfing</h3>
+          <p><strong>Bullish engulfing:</strong> a small red candle, then a bigger green candle whose body completely covers it. Buyers took over after a fall.</p>
+          <p><strong>Bearish engulfing:</strong> a small green candle, then a bigger red candle that covers it. Sellers took over after a rise.</p>
+        </article>
+
+        <!-- Morning star -->
+        <article class="pp-candle-card">
+          <svg class="pp-candle-svg" viewBox="0 0 240 170" role="img" aria-label="Morning star: a big red candle, a small star candle, then a big green candle">
+            <line x1="50" y1="20" x2="50" y2="115" class="c-down" stroke-width="2" />
+            <rect x="35" y="28" width="30" height="78" class="c-down" />
+            <line x1="110" y1="108" x2="110" y2="145" class="c-doji" stroke-width="2" />
+            <rect x="98" y="118" width="24" height="12" fill="var(--text-muted)" />
+            <line x1="170" y1="30" x2="170" y2="135" class="c-up" stroke-width="2" />
+            <rect x="155" y="40" width="30" height="82" class="c-up" />
+            <text x="110" y="160" text-anchor="middle" class="c-label">Small "star"</text>
+          </svg>
+          <h3>Morning star — bullish, 3 candles</h3>
+          <p><strong>Looks like:</strong> a big red candle going down, a small candle (the "star"), then a big green candle going up.</p>
+          <p><strong>Might mean:</strong> after a fall, selling dried up and buyers took over. Morning means a new day starting, so prices rising.</p>
+        </article>
+
+        <!-- Evening star -->
+        <article class="pp-candle-card">
+          <svg class="pp-candle-svg" viewBox="0 0 240 170" role="img" aria-label="Evening star: a big green candle, a small star candle, then a big red candle">
+            <line x1="50" y1="40" x2="50" y2="140" class="c-up" stroke-width="2" />
+            <rect x="35" y="50" width="30" height="80" class="c-up" />
+            <line x1="110" y1="18" x2="110" y2="55" class="c-doji" stroke-width="2" />
+            <rect x="98" y="28" width="24" height="12" fill="var(--text-muted)" />
+            <line x1="170" y1="30" x2="170" y2="140" class="c-down" stroke-width="2" />
+            <rect x="155" y="42" width="30" height="86" class="c-down" />
+            <text x="110" y="72" text-anchor="middle" class="c-label">Small "star"</text>
+          </svg>
+          <h3>Evening star — bearish, 3 candles</h3>
+          <p><strong>Looks like:</strong> a big green candle going up, a small "star" candle, then a big red candle going down.</p>
+          <p><strong>Might mean:</strong> after a rise, buying ran out and sellers took over. Evening means the day ending, so prices falling.</p>
+        </article>
+      </div>
+
+      <p class="algo-callout" style="margin-top: 1rem;">
+        <strong>Remember:</strong> no candle is a guarantee. Patterns are hints, and where they appear matters
+        (after a strong move, or at a support or resistance level). Always wait for the next candle to confirm.
+      </p>
+      <p class="algo-muted">
+        <strong>For learning only, not financial advice.</strong> Drawings are simple sketches, not real price data.
+      </p>
+    </section>
+
+    <!-- 2. Daily candle journal -->
+    <section class="algo-section panel" aria-labelledby="cj-heading">
+      <h2 id="cj-heading">2 · Daily candle journal (Chart Coach readings)</h2>
+      <p class="algo-muted">
+        Plain-English readings of the TSLA and NVDA <strong>daily</strong> candles from the Chart Coach bot, using the saved
+        "Candlestick Patterns (Wheel Coach)" script. Entries come from <code>data/candle-journal.json</code>; a daily job can add new ones.
+      </p>
+      <div id="pp-candle-journal" aria-live="polite">
+        <!-- Fallback if JavaScript or the JSON file is unavailable -->
+        <div class="pp-journal-day">
+          <p class="pp-journal-date">US trading day: Mon, 7 Dec 2026</p>
+          <div class="pp-journal-reads">
+            <div class="pp-read">
+              <div class="pp-read-head">
+                <span class="pp-read-symbol">TSLA</span>
+                <span class="pp-pill pp-pill-bear">bearish candle</span>
+                <span class="pp-pill">Hammer</span>
+              </div>
+              <p>Monday was a big down day, but the candle made a hammer. The price dropped hard during the day, then buyers pushed it back up near the top, which leaves a long tail underneath. That's an early hint the selling might be running out, but wait for an up candle the next day to confirm it.</p>
+              <p class="pp-read-earlier">Earlier: Doji on Tue, 24 Nov 2026; Hammer on Tue, 17 Nov 2026</p>
+            </div>
+            <div class="pp-read">
+              <div class="pp-read-head">
+                <span class="pp-read-symbol">NVDA</span>
+                <span class="pp-pill pp-pill-bear">bearish candle</span>
+                <span class="pp-pill">no named pattern</span>
+              </div>
+              <p>Monday was a clear down (bearish) day, and there's no special pattern on it, so the sellers are still in charge. Its last patterns were a bullish engulfing on 30 Nov that didn't last and a doji on 1 Dec, which shows indecision. Neither turned the chart around.</p>
+              <p class="pp-read-earlier">Earlier: Bullish engulfing (failed: price kept falling afterwards) on Mon, 30 Nov 2026; Doji on Tue, 1 Dec 2026</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Personal notes -->
+    <section class="algo-section panel" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">3 · My notes and progress</h2>
+      <p class="algo-muted">
+        Notes are saved <strong>in this browser only</strong> (the site has no server). They won't appear on other devices.
+        Use <em>Download notes</em> to keep a copy.
+      </p>
+
+      <form class="pp-notes-form" id="pp-notes-form">
+        <div>
+          <label for="pp-note-date">Date</label>
+          <input type="date" id="pp-note-date" required />
+        </div>
+        <div>
+          <label for="pp-note-text">What did I see in today's candles?</label>
+          <textarea id="pp-note-text" placeholder="e.g. TSLA made a hammer on Monday. I'll watch for an up candle tonight." required></textarea>
+        </div>
+        <div>
+          <label>Patterns I spotted today</label>
+          <div class="pp-pattern-picks">
+            <label><input type="checkbox" name="pp-pattern" value="Bullish candle" /> Bullish candle</label>
+            <label><input type="checkbox" name="pp-pattern" value="Bearish candle" /> Bearish candle</label>
+            <label><input type="checkbox" name="pp-pattern" value="Doji" /> Doji</label>
+            <label><input type="checkbox" name="pp-pattern" value="Hammer" /> Hammer</label>
+            <label><input type="checkbox" name="pp-pattern" value="Bullish engulfing" /> Bullish engulfing</label>
+            <label><input type="checkbox" name="pp-pattern" value="Bearish engulfing" /> Bearish engulfing</label>
+            <label><input type="checkbox" name="pp-pattern" value="Morning star" /> Morning star</label>
+            <label><input type="checkbox" name="pp-pattern" value="Evening star" /> Evening star</label>
+          </div>
+        </div>
+        <div class="pp-notes-actions">
+          <button type="submit" class="pp-btn pp-btn-primary">Save note</button>
+          <button type="button" class="pp-btn" id="pp-notes-export">Download notes</button>
+          <span class="pp-notes-status" id="pp-notes-status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <h3>Progress</h3>
+      <div class="pp-progress-grid">
+        <div class="pp-progress-card">
+          <div class="pp-progress-value" id="pp-progress-days">0</div>
+          <div class="pp-progress-label">Days I logged a note</div>
+        </div>
+        <div class="pp-progress-card">
+          <div class="pp-progress-value" id="pp-progress-notes">0</div>
+          <div class="pp-progress-label">Notes written</div>
+        </div>
+        <div class="pp-progress-card">
+          <div class="pp-progress-value" id="pp-progress-patterns">0</div>
+          <div class="pp-progress-label">Different patterns spotted</div>
+        </div>
+        <div class="pp-progress-card">
+          <div class="pp-progress-value" id="pp-progress-coach-days">—</div>
+          <div class="pp-progress-label">Days with a Chart Coach reading</div>
+        </div>
+      </div>
+      <p class="algo-muted">Patterns spotted so far: <span id="pp-progress-pattern-list">None ticked yet.</span></p>
+
+      <h3>Saved notes</h3>
+      <ul class="pp-notes-list" id="pp-notes-list">
+        <li class="algo-muted">No notes yet. Write your first one above.</li>
+      </ul>
+    </section>
+
+    <!-- Version history -->
+    <section class="algo-section panel" aria-labelledby="versions-heading">
+      <h2 id="versions-heading">Version history</h2>
+      <p class="algo-muted">One version per Melbourne day on which this page changed.</p>
+      <div class="algo-table-wrap">
+        <table class="algo-table">
+          <thead>
+            <tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">What changed</th></tr>
+          </thead>
+          <tbody id="pp-version-history">
+            <tr><td>Version 1</td><td>Tue, 8 Dec 2026</td><td>First draft: candlestick primer, daily candle journal, personal notes, progress.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="mcp-foot">
+      For learning only, not financial advice ·
+      <a href="../MoomooPaper/">Moomoo Paper Trading</a> ·
+      <a href="../TradingViewPaper/">TradingView Paper Trading</a> ·
+      <a href="../dashboard.html">Dashboard</a>
+    </footer>
+  </main>
+
+  <script src="../js/auth-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>window.StocksAeroAuth?.requireAuth("../index.html");</script>
+  <script src="../js/market-session.js"></script>
+  <script src="../js/nav.js" data-active="beginner"></script>
+  <script src="../js/paper-pages.js"></script>
+</body>
+</html>
