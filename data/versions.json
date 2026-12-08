@@ -20,6 +20,11 @@
       "versions": [
         { "version": 1, "date": "2026-12-08", "summary": "First draft: paper coach pitch, six capability cards, manual vs coach comparison." }
       ]
+    },
+    "PT-TVAeroRule1": {
+      "versions": [
+        { "version": 1, "date": "2026-12-08", "summary": "First draft: 2% risk gate calculator, checklist, journal CSV copy for TradingView paper." }
+      ]
     }
   }
 }

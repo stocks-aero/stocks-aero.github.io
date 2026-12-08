@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="TradingView paper trading 2% risk rule gate — size cash-secured puts and covered calls before you place a simulated order." />
+  <title>2% Risk Rule Gate — PT-TV-Aero — Stocks Aero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <script src="../js/theme.js"></script>
+
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/paper-pages.css" />
+
+  <script src="../js/auth-guard.js" data-login="../index.html"></script>
+</head>
+<body class="algo-page mcp-page" data-page-key="PT-TVAeroRule1">
+  <header class="dash-header" id="zone-header"></header>
+
+  <main class="dash-main algo-main">
+    <nav class="pp-subnav" aria-label="Paper trading and learning pages">
+      <a href="../MoomooPaper/">Moomoo Paper Trading</a>
+      <a href="../TradingViewPaper/">TradingView Paper Trading</a>
+      <a href="../BeginnerStockLearner/">Beginner Stock Learner</a>
+      <a href="../PT-TV-Aero/">PT-TV-Aero</a>
+      <a href="../PT-TV-Aero_rule1/" aria-current="page">2% Risk Gate</a>
+    </nav>
+
+    <section class="algo-hero" aria-labelledby="pp-heading">
+      <h1 id="pp-heading">2% risk rule gate</h1>
+      <p class="algo-hero-lead">
+        Pre-trade check for <strong>TradingView paper</strong> wheel orders. Client-side only: it does
+        <strong>not</strong> connect to TradingView and <strong>cannot block</strong> orders inside the platform.
+        Use it to size risk before you click send on a <strong>simulated</strong> account — never real money.
+      </p>
+      <p class="algo-hero-links">
+        <a href="../PT-TV-Aero/">← PT-TV-Aero coach overview</a>
+      </p>
+      <p class="pp-version-row">
+        <span class="pp-version-badge" id="pp-version-badge">Version 1</span>
+        <span id="pp-version-date">Updated Tue, 8 Dec 2026 (Melbourne)</span>
+      </p>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="form-heading">
+      <h2 id="form-heading">Trade inputs</h2>
+      <form id="r1-form" class="r1-form" novalidate>
+        <div class="r1-form-grid">
+          <label class="r1-field">
+            <span>Account size (USD)</span>
+            <input type="number" id="r1-account" min="1" step="1000" inputmode="decimal" />
+          </label>
+          <label class="r1-field">
+            <span>Paper account ID (optional)</span>
+            <input type="text" id="r1-account-id" placeholder="e.g. TV paper" autocomplete="off" />
+          </label>
+          <label class="r1-field">
+            <span>Ticker</span>
+            <input type="text" id="r1-ticker" placeholder="TSLA" maxlength="12" autocomplete="off" />
+          </label>
+          <label class="r1-field">
+            <span>Strategy</span>
+            <select id="r1-strategy">
+              <option value="csp">Cash-secured put</option>
+              <option value="cc">Covered call</option>
+            </select>
+          </label>
+          <label class="r1-field">
+            <span>Strike (USD)</span>
+            <input type="number" id="r1-strike" min="0.01" step="0.01" inputmode="decimal" />
+          </label>
+          <label class="r1-field" id="r1-entry-wrap" hidden>
+            <span>Cost basis / entry (USD)</span>
+            <input type="number" id="r1-entry" min="0.01" step="0.01" inputmode="decimal" />
+          </label>
+          <label class="r1-field">
+            <span>Credit per share (premium)</span>
+            <input type="number" id="r1-credit" min="0" step="0.01" inputmode="decimal" />
+          </label>
+          <label class="r1-field">
+            <span>Contracts</span>
+            <input type="number" id="r1-contracts" min="1" step="1" inputmode="numeric" value="1" />
+          </label>
+          <label class="r1-field r1-field-check">
+            <input type="checkbox" id="r1-auto-stop" checked />
+            <span>Auto stop = 15% below strike (or entry for covered calls)</span>
+          </label>
+          <label class="r1-field">
+            <span>Stop level (USD)</span>
+            <input type="number" id="r1-stop" min="0" step="0.01" inputmode="decimal" />
+          </label>
+          <label class="r1-field">
+            <span>Current price (optional)</span>
+            <input type="number" id="r1-current" min="0" step="0.01" inputmode="decimal" />
+          </label>
+          <label class="r1-field">
+            <span>Expiry (for journal)</span>
+            <input type="date" id="r1-expiry" />
+          </label>
+          <label class="r1-field">
+            <span>Emotion (for journal)</span>
+            <input type="text" id="r1-emotion" placeholder="calm, anxious, …" autocomplete="off" />
+          </label>
+          <label class="r1-field">
+            <span>Delta (optional)</span>
+            <input type="text" id="r1-delta" autocomplete="off" />
+          </label>
+          <label class="r1-field">
+            <span>Theta (optional)</span>
+            <input type="text" id="r1-theta" autocomplete="off" />
+          </label>
+          <label class="r1-field">
+            <span>IV (optional)</span>
+            <input type="text" id="r1-iv" autocomplete="off" />
+          </label>
+          <label class="r1-field r1-field-wide">
+            <span>Notes (for journal)</span>
+            <textarea id="r1-notes" rows="2"></textarea>
+          </label>
+        </div>
+      </form>
+      <div id="r1-errors" class="r1-errors" role="alert" hidden></div>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="results-heading">
+      <h2 id="results-heading">Risk check</h2>
+      <div id="r1-verdict" class="r1-verdict" hidden aria-live="polite">—</div>
+      <p id="r1-verdict-detail" class="r1-verdict-detail"></p>
+      <div class="pp-progress-grid r1-metrics">
+        <div class="pp-progress-card">
+          <div class="pp-progress-value" id="r1-out-risk-contract">—</div>
+          <div class="pp-progress-label">Max risk / contract</div>
+        </div>
+        <div class="pp-progress-card">
+          <div class="pp-progress-value" id="r1-out-total-risk">—</div>
+          <div class="pp-progress-label">Total risk</div>
+        </div>
+        <div class="pp-progress-card">
+          <div class="pp-progress-value" id="r1-out-risk-pct">—</div>
+          <div class="pp-progress-label">Risk % of account</div>
+        </div>
+        <div class="pp-progress-card">
+          <div class="pp-progress-value" id="r1-out-budget">—</div>
+          <div class="pp-progress-label">2% budget</div>
+        </div>
+        <div class="pp-progress-card">
+          <div class="pp-progress-value" id="r1-out-max-contracts">—</div>
+          <div class="pp-progress-label">Max contracts @ 2%</div>
+        </div>
+        <div class="pp-progress-card">
+          <div class="pp-progress-value" id="r1-out-collateral">—</div>
+          <div class="pp-progress-label">Collateral</div>
+        </div>
+      </div>
+      <h3>Wheel levels</h3>
+      <ul class="algo-ul-warn r1-levels">
+        <li><strong>10% alert</strong> (put strike × 0.90): <span class="tabular-nums" id="r1-out-alert10">—</span></li>
+        <li><strong>15% stop</strong> (put strike × 0.85): <span class="tabular-nums" id="r1-out-stop15">—</span> · stop used in risk: <span class="tabular-nums" id="r1-out-stop-used">—</span></li>
+        <li><strong>50% profit-take</strong> (buy-back at credit × 0.5): <span class="tabular-nums" id="r1-out-profit50">—</span></li>
+      </ul>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="checklist-heading">
+      <h2 id="checklist-heading">Pre-order checklist</h2>
+      <p class="algo-muted">Tick every item after you verify it. The approval badge appears only when all are checked and the 2% check is <strong>PASS</strong>.</p>
+      <ul class="r1-checklist">
+        <li><label><input type="checkbox" id="r1-chk-paper" /> Sim / paper account confirmed (not live money)</label></li>
+        <li><label><input type="checkbox" id="r1-chk-two" /> 2% risk check reviewed and PASS</label></li>
+        <li><label><input type="checkbox" id="r1-chk-holiday" /> No US market holiday or early close in the expiry week</label></li>
+        <li><label><input type="checkbox" id="r1-chk-journal" /> Entry logged in journal (use copy below)</label></li>
+      </ul>
+      <div class="r1-checklist-actions">
+        <button type="button" class="pp-btn" id="r1-copy-journal">Copy journal line</button>
+        <span id="r1-copy-status" class="pp-notes-status" aria-live="polite"></span>
+      </div>
+      <pre id="r1-journal-preview" class="r1-journal-preview" hidden></pre>
+      <p id="r1-approved-badge" class="r1-approved-badge" hidden>Approved to place paper order</p>
+      <p class="algo-muted r1-disclaimer">
+        This gate is a checklist and calculator only. TradingView will not read this page; you are responsible for confirming paper mode and order details in the platform.
+      </p>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="versions-heading">
+      <h2 id="versions-heading">Version history</h2>
+      <p class="algo-muted">One version per Melbourne day on which this page changed.</p>
+      <div class="algo-table-wrap">
+        <table class="algo-table">
+          <thead>
+            <tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">What changed</th></tr>
+          </thead>
+          <tbody id="pp-version-history"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="mcp-foot">
+      Paper training only · Pre-trade gate, not execution ·
+      <a href="../PT-TV-Aero/">PT-TV-Aero</a> ·
+      <a href="../TradingViewPaper/">TradingView Paper Trading</a> ·
+      <a href="../dashboard.html">Dashboard</a>
+    </footer>
+  </main>
+
+  <script src="../js/auth-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>window.StocksAeroAuth?.requireAuth("../index.html");</script>
+  <script src="../js/market-session.js"></script>
+  <script src="../js/nav.js" data-active="tradingview"></script>
+  <script src="../js/paper-pages.js"></script>
+  <script src="../js/pt-tv-aero-rule1.js"></script>
+</body>
+</html>

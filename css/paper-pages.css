@@ -347,3 +347,138 @@
   padding: 0;
   margin-left: 0.5rem;
 }
+
+/* PT-TV-Aero 2% risk gate */
+.r1-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem 1rem;
+  margin-top: 0.5rem;
+}
+.r1-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.r1-field-wide {
+  grid-column: 1 / -1;
+}
+.r1-field input[type="text"],
+.r1-field input[type="number"],
+.r1-field input[type="date"],
+.r1-field select,
+.r1-field textarea {
+  width: 100%;
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.45rem 0.6rem;
+  font-size: 0.9rem;
+}
+.r1-field-check {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+}
+.r1-field-check input {
+  margin-top: 0.2rem;
+}
+.r1-errors {
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--negative);
+  border-radius: var(--radius);
+  background: var(--form-error-bg);
+  color: var(--form-error-text);
+  font-size: 0.85rem;
+}
+.r1-errors p {
+  margin: 0.25rem 0;
+}
+.r1-verdict[hidden],
+.r1-approved-badge[hidden],
+.r1-errors[hidden] {
+  display: none !important;
+}
+.r1-verdict {
+  display: block;
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  margin: 0.5rem 0;
+  padding: 0.75rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--border);
+}
+.r1-verdict-pass {
+  color: var(--positive);
+  border-color: var(--positive);
+  background: rgba(34, 197, 94, 0.08);
+}
+.r1-verdict-block {
+  color: var(--negative);
+  border-color: var(--negative);
+  background: rgba(239, 68, 68, 0.08);
+}
+.r1-verdict-detail {
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin: 0 0 1rem;
+}
+.r1-metrics {
+  margin-top: 0.5rem;
+}
+.r1-levels {
+  margin-top: 0.5rem;
+}
+.r1-checklist {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+.r1-checklist li {
+  padding: 0.4rem 0;
+  font-size: 0.9rem;
+}
+.r1-checklist label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+.r1-checklist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+}
+.r1-journal-preview {
+  font-size: 0.75rem;
+  overflow-x: auto;
+  padding: 0.6rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.r1-approved-badge {
+  display: inline-block;
+  margin: 0.5rem 0;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--positive);
+  border: 2px solid var(--positive);
+  background: rgba(34, 197, 94, 0.12);
+}
+.r1-disclaimer {
+  margin-top: 1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}

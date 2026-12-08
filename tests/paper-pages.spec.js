@@ -72,6 +72,7 @@ test.describe("Paper trading & Beginner Stock Learner pages", () => {
       await expect(subnav.getByRole("link", { name: "TradingView Paper Trading" })).toBeVisible();
       await expect(subnav.getByRole("link", { name: "Beginner Stock Learner" })).toBeVisible();
       await expect(subnav.getByRole("link", { name: "PT-TV-Aero" })).toBeVisible();
+      await expect(subnav.getByRole("link", { name: "2% Risk Gate" })).toBeVisible();
 
       expect(errors).toEqual([]);
     });
