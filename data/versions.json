@@ -13,7 +13,8 @@
     },
     "BeginnerStockLearner": {
       "versions": [
-        { "version": 1, "date": "2026-12-08", "summary": "First draft: candlestick primer, daily candle journal, personal notes, progress." }
+        { "version": 1, "date": "2026-12-08", "summary": "First draft: candlestick primer, daily candle journal, personal notes, progress." },
+        { "version": 2, "date": "2026-12-09", "summary": "Added Tue 8 Dec US-session candle readings for TSLA and NVDA." }
       ]
     },
     "PT-TVAero": {
