@@ -532,3 +532,54 @@
   font-size: 10px;
   font-family: var(--font-sans);
 }
+
+/* PT-TV-Aero trade journal (rule 3) */
+.r3-row-warn {
+  background: rgba(239, 68, 68, 0.06);
+}
+.r3-filters {
+  margin-bottom: 0.75rem;
+}
+.r3-paste-area {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem;
+  margin: 0.5rem 0;
+}
+.r3-emotion-bars {
+  margin: 0.5rem 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.r3-bar-row {
+  display: grid;
+  grid-template-columns: 6rem 1fr 5rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+.r3-bar-track {
+  height: 8px;
+  background: var(--bg-panel);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.r3-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+.r3-bar-fill.pos {
+  background: var(--positive);
+}
+.r3-bar-fill.neg {
+  background: var(--negative);
+}
+.r3-bar-label {
+  color: var(--text-muted);
+}

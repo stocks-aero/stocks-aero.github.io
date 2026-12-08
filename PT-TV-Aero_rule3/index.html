@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="TradingView paper trade journal — wheel trades, emotions, P&amp;L, CSV export aligned with the 2% risk gate." />
+  <title>Trade Journal — PT-TV-Aero — Stocks Aero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <script src="../js/theme.js"></script>
+
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/paper-pages.css" />
+
+  <script src="../js/auth-guard.js" data-login="../index.html"></script>
+</head>
+<body class="algo-page mcp-page" data-page-key="PT-TVAeroRule3">
+  <header class="dash-header" id="zone-header"></header>
+
+  <main class="dash-main algo-main">
+    <nav class="pp-subnav" aria-label="Paper trading and learning pages">
+      <a href="../MoomooPaper/">Moomoo Paper Trading</a>
+      <a href="../TradingViewPaper/">TradingView Paper Trading</a>
+      <a href="../BeginnerStockLearner/">Beginner Stock Learner</a>
+      <a href="../PT-TV-Aero/">PT-TV-Aero</a>
+      <a href="../PT-TV-Aero_rule1/">2% Risk Gate</a>
+      <a href="../PT-TV-Aero_rule2/">Theta Tracker</a>
+      <a href="../PT-TV-Aero_rule3/" aria-current="page">Trade Journal</a>
+    </nav>
+
+    <section class="algo-hero" aria-labelledby="pp-heading">
+      <h1 id="pp-heading">Trade journal</h1>
+      <p class="algo-hero-lead">
+        Log every <strong>paper</strong> wheel leg with strike, premium, outcome, and how you felt.
+        Data stays in <strong>this browser</strong>. Rows above the 2% budget (from your
+        <a href="../PT-TV-Aero_rule1/">risk gate</a> account size: <span id="r3-account-budget">—</span>) are flagged.
+      </p>
+      <p class="algo-hero-links">
+        <a href="../PT-TV-Aero_rule1/">2% risk gate</a> ·
+        <a href="../PT-TV-Aero_rule2/">Theta tracker</a> ·
+        <a href="../PT-TV-Aero/">PT-TV-Aero</a>
+      </p>
+      <p class="pp-version-row">
+        <span class="pp-version-badge" id="pp-version-badge">Version 1</span>
+        <span id="pp-version-date">Updated Tue, 8 Dec 2026 (Melbourne)</span>
+      </p>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="stats-heading">
+      <h2 id="stats-heading">Stats</h2>
+      <div class="pp-progress-grid">
+        <div class="pp-progress-card"><div class="pp-progress-value" id="r3-stat-trades">0</div><div class="pp-progress-label">Total trades</div></div>
+        <div class="pp-progress-card"><div class="pp-progress-value" id="r3-stat-winrate">—</div><div class="pp-progress-label">Win rate (P&amp;L)</div></div>
+        <div class="pp-progress-card"><div class="pp-progress-value" id="r3-stat-premium">—</div><div class="pp-progress-label">Premium collected (sells)</div></div>
+        <div class="pp-progress-card"><div class="pp-progress-value" id="r3-stat-pnl">—</div><div class="pp-progress-label">Total P&amp;L</div></div>
+        <div class="pp-progress-card"><div class="pp-progress-value" id="r3-stat-breaks">0</div><div class="pp-progress-label">Trades over 2% max risk</div></div>
+      </div>
+      <h3>Average P&amp;L by entry emotion</h3>
+      <div id="r3-emotion-bars" class="r3-emotion-bars algo-muted"></div>
+      <div class="algo-table-wrap">
+        <table class="algo-table">
+          <thead><tr><th>Emotion</th><th>Trades w/ P&amp;L</th><th>Avg P&amp;L</th></tr></thead>
+          <tbody id="r3-emotion-stats"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="list-heading">
+      <h2 id="list-heading">Journal entries</h2>
+      <div class="r3-filters r1-form-grid">
+        <label class="r1-field"><span>Ticker</span><select id="r3-filter-ticker"><option value="">All tickers</option></select></label>
+        <label class="r1-field"><span>Outcome</span>
+          <select id="r3-filter-outcome">
+            <option value="">All outcomes</option>
+            <option>open</option>
+            <option>closed_50</option>
+            <option>expired worthless</option>
+            <option>assigned</option>
+            <option>called away</option>
+            <option>stopped out</option>
+            <option>other</option>
+          </select>
+        </label>
+        <label class="r1-field"><span>Emotion</span><select id="r3-filter-emotion"><option value="">All emotions</option></select></label>
+      </div>
+      <div class="algo-table-wrap">
+        <table class="algo-table r2-table">
+          <thead>
+            <tr>
+              <th>Date</th><th>Ticker</th><th>Action</th><th>Strike</th><th>Expiry</th><th>Ctr</th><th>Prem</th><th>Max risk</th><th>Outcome</th><th>P&amp;L</th><th>Emotion</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="r3-journal-body"></tbody>
+        </table>
+      </div>
+      <div class="r2-io-row">
+        <button type="button" class="pp-btn" id="r3-export-csv">Copy CSV export</button>
+        <label class="pp-btn r2-import-label">Import JSON<input type="file" id="r3-import-json" accept="application/json" hidden /></label>
+        <span id="r3-io-status" class="pp-notes-status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="form-heading">
+      <h2 id="form-heading">Log a trade</h2>
+      <form id="r3-form" class="r1-form" novalidate>
+        <div class="r1-form-grid">
+          <label class="r1-field"><span>Date</span><input type="date" id="r3-date" required /></label>
+          <label class="r1-field"><span>Account</span><input type="text" id="r3-account-id" value="TradingView Paper" /></label>
+          <label class="r1-field"><span>Ticker</span><input type="text" id="r3-ticker" required maxlength="12" /></label>
+          <label class="r1-field"><span>Action</span><select id="r3-action"></select></label>
+          <label class="r1-field"><span>Strike</span><input type="number" id="r3-strike" step="0.01" required /></label>
+          <label class="r1-field"><span>Expiry</span><input type="date" id="r3-expiry" /></label>
+          <label class="r1-field"><span>Contracts</span><input type="number" id="r3-contracts" min="1" value="1" /></label>
+          <label class="r1-field"><span>Premium / share</span><input type="number" id="r3-premium" step="0.01" required /></label>
+          <label class="r1-field"><span>Collateral</span><input type="number" id="r3-collateral" step="1" /></label>
+          <label class="r1-field"><span>Max risk ($)</span><input type="number" id="r3-max-risk" step="1" /></label>
+          <label class="r1-field"><span>Delta</span><input type="text" id="r3-delta" /></label>
+          <label class="r1-field"><span>Theta</span><input type="text" id="r3-theta" /></label>
+          <label class="r1-field"><span>IV</span><input type="text" id="r3-iv" /></label>
+          <label class="r1-field"><span>Outcome</span><select id="r3-outcome" required></select></label>
+          <label class="r1-field"><span>P&amp;L ($)</span><input type="number" id="r3-pnl" step="0.01" /></label>
+          <label class="r1-field"><span>Emotion at entry</span><select id="r3-emotion-entry" required></select></label>
+          <label class="r1-field"><span>Intensity 1–5</span><input type="number" id="r3-intensity-entry" min="1" max="5" /></label>
+          <label class="r1-field"><span>Emotion at exit (optional)</span><select id="r3-emotion-exit"></select></label>
+          <label class="r1-field"><span>Exit intensity</span><input type="number" id="r3-intensity-exit" min="1" max="5" /></label>
+          <label class="r1-field r1-field-wide"><span>Notes / lesson learned</span><textarea id="r3-notes" rows="3"></textarea></label>
+        </div>
+        <p id="r3-form-errors" class="r1-errors" role="alert" hidden></p>
+        <button type="submit" class="pp-btn pp-btn-primary">Save trade</button>
+      </form>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="paste-heading">
+      <h2 id="paste-heading">Import from 2% gate</h2>
+      <p class="algo-muted">Paste a CSV line from <a href="../PT-TV-Aero_rule1/">rule 1</a> “Copy journal line” (header optional).</p>
+      <textarea id="r3-paste-area" class="r3-paste-area" rows="3" placeholder="date,account_id,ticker,action,..."></textarea>
+      <button type="button" class="pp-btn" id="r3-paste-import">Import pasted line</button>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="versions-heading">
+      <h2 id="versions-heading">Version history</h2>
+      <div class="algo-table-wrap">
+        <table class="algo-table">
+          <thead><tr><th>Version</th><th>Date</th><th>What changed</th></tr></thead>
+          <tbody id="pp-version-history"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="mcp-foot">
+      Paper journal only ·
+      <a href="../PT-TV-Aero_rule1/">2% Risk Gate</a> ·
+      <a href="../dashboard.html">Dashboard</a>
+    </footer>
+  </main>
+
+  <script src="../js/auth-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>window.StocksAeroAuth?.requireAuth("../index.html");</script>
+  <script src="../js/market-session.js"></script>
+  <script src="../js/nav.js" data-active="tradingview"></script>
+  <script src="../js/paper-pages.js"></script>
+  <script src="../js/pt-tv-aero-rule3.js"></script>
+</body>
+</html>

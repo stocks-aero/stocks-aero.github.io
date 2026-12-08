@@ -30,6 +30,11 @@
       "versions": [
         { "version": 1, "date": "2026-12-08", "summary": "First draft: theta decay tracker, BS Greeks, flags, localStorage positions, decay chart." }
       ]
+    },
+    "PT-TVAeroRule3": {
+      "versions": [
+        { "version": 1, "date": "2026-12-08", "summary": "First draft: trade journal, emotion stats, CSV import/export, 2% rule warnings." }
+      ]
     }
   }
 }
