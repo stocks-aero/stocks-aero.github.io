@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures.js";
 import { signIn } from "./helpers/auth.js";
 
 const PAPER_PAGES = [
@@ -21,6 +21,13 @@ const PAPER_PAGES = [
     title: /Beginner Stock Learner/,
     heading: /reading candles/i,
     pageKey: "BeginnerStockLearner",
+    navActive: null,
+  },
+  {
+    path: "/Visitors/",
+    title: /Visitors/,
+    heading: /privacy-friendly/i,
+    pageKey: null,
     navActive: null,
   },
 ];
@@ -62,12 +69,15 @@ test.describe("Paper trading & Beginner Stock Learner pages", () => {
       await expect(subnav.getByRole("link", { name: "Moomoo Paper Trading" })).toBeVisible();
       await expect(subnav.getByRole("link", { name: "TradingView Paper Trading" })).toBeVisible();
       await expect(subnav.getByRole("link", { name: "Beginner Stock Learner" })).toBeVisible();
+      await expect(subnav.getByRole("link", { name: "Visitors", exact: true })).toBeVisible();
 
       expect(errors).toEqual([]);
     });
   }
 
-  for (const { path } of PAPER_PAGES) {
+  const VERSION_PAGES = PAPER_PAGES.filter((p) => p.pageKey);
+
+  for (const { path } of VERSION_PAGES) {
     test(`version badge loads from data/versions.json on ${path}`, async ({ page }) => {
       await signIn(page);
       await page.goto(path);
@@ -108,7 +118,7 @@ test.describe("Paper trading & Beginner Stock Learner pages", () => {
     });
   }
 
-  test("pill subnav links between the three pages", async ({ page }) => {
+  test("pill subnav links between paper pages and Visitors", async ({ page }) => {
     await signIn(page);
     await page.goto("/MoomooPaper/");
     await page
@@ -122,5 +132,11 @@ test.describe("Paper trading & Beginner Stock Learner pages", () => {
       .getByRole("link", { name: "Beginner Stock Learner" })
       .click();
     await expect(page).toHaveURL(/BeginnerStockLearner/);
+
+    await page
+      .getByRole("navigation", { name: "Paper trading and learning pages" })
+      .getByRole("link", { name: "Visitors", exact: true })
+      .click();
+    await expect(page).toHaveURL(/Visitors/);
   });
 });

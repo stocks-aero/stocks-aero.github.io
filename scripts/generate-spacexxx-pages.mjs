@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
+import { GOATCOUNTER_BODY_LINE } from "./goatcounter-snippet.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
@@ -201,7 +202,7 @@ const symbolPageShell = (id, slug) => `<!DOCTYPE html>
   <script src="../../js/spacexxx-data.js"></script>
   <script src="https://s3.tradingview.com/tv.js" async></script>
   <script src="../../js/spacexxx-symbol-app.js"></script>
-</body>
+${GOATCOUNTER_BODY_LINE}</body>
 </html>
 `;
 
@@ -287,7 +288,7 @@ const indexHtml = `<!DOCTYPE html>
   <script src="../js/spacexxx-data.js"></script>
   <script src="https://s3.tradingview.com/tv.js" async></script>
   <script src="../js/spacexxx-app.js"></script>
-</body>
+${GOATCOUNTER_BODY_LINE}</body>
 </html>
 `;
 

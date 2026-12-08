@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from "fs";
 import { dirname, join } from "path";
 import { fileURLToPath } from "url";
+import { GOATCOUNTER_BODY_LINE } from "./goatcounter-snippet.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
@@ -347,7 +348,7 @@ function renderPage(bot, related) {
   <script>window.StocksAeroAuth?.requireAuth("../../../index.html");</script>
   <script src="../../../js/market-session.js"></script>
   <script src="../../../js/nav.js" data-active="grokbots"></script>
-</body>
+${GOATCOUNTER_BODY_LINE}</body>
 </html>
 `;
 }

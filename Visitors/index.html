@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Privacy-friendly visitor analytics for Stocks Aero: what GoatCounter measures on this site and which pages are tracked." />
+  <title>Visitors — Stocks Aero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <script src="../js/theme.js"></script>
+
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/paper-pages.css" />
+
+  <script src="../js/auth-guard.js" data-login="../index.html"></script>
+</head>
+<body class="algo-page mcp-page">
+  <header class="dash-header" id="zone-header"></header>
+
+  <main class="dash-main algo-main">
+    <nav class="pp-subnav" aria-label="Paper trading and learning pages">
+      <a href="../MoomooPaper/">Moomoo Paper Trading</a>
+      <a href="../TradingViewPaper/">TradingView Paper Trading</a>
+      <a href="../BeginnerStockLearner/">Beginner Stock Learner</a>
+      <a href="../Visitors/" aria-current="page">Visitors</a>
+    </nav>
+
+    <section class="algo-hero" aria-labelledby="vis-heading">
+      <h1 id="vis-heading">Visitor analytics (privacy-friendly)</h1>
+      <p class="algo-hero-lead">
+        This site uses <strong>GoatCounter</strong> to count page views by time, page, referring site, browser,
+        screen size, and country. It uses <strong>no cookies</strong> and cannot identify individual people by name.
+      </p>
+      <p class="vis-dashboard-action">
+        <a
+          class="pp-btn pp-btn-primary"
+          href="https://stocksaero.goatcounter.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Open full visitor dashboard</a>
+      </p>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="vis-paths-heading">
+      <h2 id="vis-paths-heading">Tracked page paths</h2>
+      <p class="algo-muted">Each HTML page on this site includes the GoatCounter script and counts one view when loaded.</p>
+      <div class="algo-table-wrap">
+        <table class="algo-table visitors-paths-table">
+          <thead>
+            <tr><th scope="col">Path</th></tr>
+          </thead>
+          <tbody id="visitors-paths-body">
+            <tr><td class="algo-muted">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="mcp-foot">
+      Aggregate counts only — no personal identifiers on this page ·
+      <a href="../MoomooPaper/">Moomoo Paper Trading</a> ·
+      <a href="../TradingViewPaper/">TradingView Paper Trading</a> ·
+      <a href="../BeginnerStockLearner/">Beginner Stock Learner</a> ·
+      <a href="../dashboard.html">Dashboard</a>
+    </footer>
+  </main>
+
+  <script src="../js/auth-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>window.StocksAeroAuth?.requireAuth("../index.html");</script>
+  <script src="../js/market-session.js"></script>
+  <script src="../js/nav.js" data-active="dashboard"></script>
+  <script src="../js/visitors-page.js"></script>
+  <script data-goatcounter="https://stocksaero.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

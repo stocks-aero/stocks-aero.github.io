@@ -290,6 +290,12 @@
   font-size: 0.84rem;
   cursor: pointer;
 }
+a.pp-btn {
+  text-decoration: none;
+}
+.vis-dashboard-action {
+  margin: 0.85rem 0 0;
+}
 .pp-btn-primary {
   background: var(--accent);
   border-color: var(--accent);
