@@ -482,3 +482,53 @@
   border-top: 1px solid var(--border);
   padding-top: 0.75rem;
 }
+
+/* PT-TV-Aero theta tracker (rule 2) */
+.r2-table {
+  font-size: 0.8rem;
+}
+.r2-actions {
+  white-space: nowrap;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.r2-io-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.r2-import-label {
+  cursor: pointer;
+  margin: 0;
+}
+.r2-chart-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  padding: 0.5rem;
+}
+.r2-chart-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.r2-chart-bg {
+  fill: var(--bg-panel);
+}
+.r2-chart-line {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.r2-chart-half {
+  stroke: var(--warning);
+  stroke-dasharray: 4 4;
+  stroke-width: 1;
+}
+.r2-chart-label {
+  fill: var(--text-muted);
+  font-size: 10px;
+  font-family: var(--font-sans);
+}

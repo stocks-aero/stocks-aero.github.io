@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="TradingView paper theta decay tracker — open short puts and calls, Black-Scholes theta and decay flags. Client-side only." />
+  <title>Theta Decay Tracker — PT-TV-Aero — Stocks Aero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <script src="../js/theme.js"></script>
+
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/paper-pages.css" />
+
+  <script src="../js/auth-guard.js" data-login="../index.html"></script>
+</head>
+<body class="algo-page mcp-page" data-page-key="PT-TVAeroRule2">
+  <header class="dash-header" id="zone-header"></header>
+
+  <main class="dash-main algo-main">
+    <nav class="pp-subnav" aria-label="Paper trading and learning pages">
+      <a href="../MoomooPaper/">Moomoo Paper Trading</a>
+      <a href="../TradingViewPaper/">TradingView Paper Trading</a>
+      <a href="../BeginnerStockLearner/">Beginner Stock Learner</a>
+      <a href="../PT-TV-Aero/">PT-TV-Aero</a>
+      <a href="../PT-TV-Aero_rule1/">2% Risk Gate</a>
+      <a href="../PT-TV-Aero_rule2/" aria-current="page">Theta Tracker</a>
+    </nav>
+
+    <section class="algo-hero" aria-labelledby="pp-heading">
+      <h1 id="pp-heading">Theta decay tracker</h1>
+      <p class="algo-hero-lead">
+        Track <strong>open short option</strong> legs for TradingView <strong>paper</strong> wheel practice.
+        Positions live in <strong>this browser only</strong> — a static page cannot read TradingView accounts.
+        Update <strong>underlying price</strong> and <strong>IV</strong> when you refresh quotes for meaningful Greeks.
+      </p>
+      <p class="algo-hero-links">
+        <a href="../PT-TV-Aero_rule1/">2% risk rule gate</a> ·
+        <a href="../PT-TV-Aero/">PT-TV-Aero overview</a>
+      </p>
+      <p class="pp-version-row">
+        <span class="pp-version-badge" id="pp-version-badge">Version 1</span>
+        <span id="pp-version-date">Updated Tue, 8 Dec 2026 (Melbourne)</span>
+      </p>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="settings-heading">
+      <h2 id="settings-heading">Calculation settings</h2>
+      <p class="algo-muted">
+        Daily refresh uses Melbourne calendar date <strong id="r2-calc-date">—</strong>.
+        Black-Scholes with no dividends; rates are annualized.
+      </p>
+      <label class="r1-field" style="max-width:12rem">
+        <span>Risk-free rate (%)</span>
+        <input type="number" id="r2-rate" min="0" max="20" step="0.01" value="4.5" />
+      </label>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Portfolio decay (open legs)</h2>
+      <div class="pp-progress-grid">
+        <div class="pp-progress-card">
+          <div class="pp-progress-value" id="r2-total-theta">—</div>
+          <div class="pp-progress-label">Total θ / day (short)</div>
+        </div>
+        <div class="pp-progress-card">
+          <div class="pp-progress-value" id="r2-sum-decayed">—</div>
+          <div class="pp-progress-label">Premium decayed ($)</div>
+        </div>
+        <div class="pp-progress-card">
+          <div class="pp-progress-value" id="r2-sum-decay-pct">—</div>
+          <div class="pp-progress-label">Decay % of credit</div>
+        </div>
+        <div class="pp-progress-card">
+          <div class="pp-progress-value" id="r2-sum-remaining">—</div>
+          <div class="pp-progress-label">Est. value remaining</div>
+        </div>
+        <div class="pp-progress-card">
+          <div class="pp-progress-value" id="r2-sum-projected">—</div>
+          <div class="pp-progress-label">Rough θ projection to expiry</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="table-heading">
+      <h2 id="table-heading">Open positions</h2>
+      <div class="algo-table-wrap">
+        <table class="algo-table r2-table">
+          <thead>
+            <tr>
+              <th scope="col">Ticker</th>
+              <th scope="col">Type</th>
+              <th scope="col">Strike</th>
+              <th scope="col">Expiry</th>
+              <th scope="col">DTE</th>
+              <th scope="col">Ctr</th>
+              <th scope="col">Credit/sh</th>
+              <th scope="col">BS value/sh</th>
+              <th scope="col">θ $/day</th>
+              <th scope="col">Decayed</th>
+              <th scope="col">Remaining</th>
+              <th scope="col">Underlying</th>
+              <th scope="col">Flags</th>
+              <th scope="col"></th>
+            </tr>
+          </thead>
+          <tbody id="r2-positions-body"></tbody>
+        </table>
+      </div>
+      <div class="r2-io-row">
+        <button type="button" class="pp-btn" id="r2-export-json">Export JSON</button>
+        <button type="button" class="pp-btn" id="r2-copy-csv">Copy CSV</button>
+        <label class="pp-btn r2-import-label">
+          Import JSON
+          <input type="file" id="r2-import-json" accept="application/json" hidden />
+        </label>
+        <span id="r2-io-status" class="pp-notes-status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="form-heading">
+      <h2 id="form-heading">Add or edit position</h2>
+      <form id="r2-form" class="r1-form">
+        <div class="r1-form-grid">
+          <label class="r1-field">
+            <span>Ticker</span>
+            <input type="text" id="r2-ticker" maxlength="12" required />
+          </label>
+          <label class="r1-field">
+            <span>Type</span>
+            <select id="r2-type">
+              <option value="short_put">Short put (CSP)</option>
+              <option value="short_call">Short call (covered)</option>
+            </select>
+          </label>
+          <label class="r1-field">
+            <span>Strike</span>
+            <input type="number" id="r2-strike" min="0.01" step="0.01" required />
+          </label>
+          <label class="r1-field">
+            <span>Expiry</span>
+            <input type="date" id="r2-expiry" required />
+          </label>
+          <label class="r1-field">
+            <span>Contracts</span>
+            <input type="number" id="r2-contracts" min="1" step="1" value="1" />
+          </label>
+          <label class="r1-field">
+            <span>Premium received / share</span>
+            <input type="number" id="r2-premium" min="0" step="0.01" required />
+          </label>
+          <label class="r1-field">
+            <span>Entry date</span>
+            <input type="date" id="r2-entry" />
+          </label>
+          <label class="r1-field">
+            <span>Underlying price</span>
+            <input type="number" id="r2-underlying" min="0.01" step="0.01" required />
+          </label>
+          <label class="r1-field">
+            <span>IV (%)</span>
+            <input type="number" id="r2-iv" min="0.1" step="0.1" value="25" required />
+          </label>
+        </div>
+        <p id="r2-form-errors" class="r1-errors" role="alert" hidden></p>
+        <button type="submit" class="pp-btn pp-btn-primary">Save position</button>
+      </form>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="chart-heading">
+      <h2 id="chart-heading">Projected option value (theta curve)</h2>
+      <label class="r1-field" style="max-width:16rem;margin-bottom:0.5rem">
+        <span>Position</span>
+        <select id="r2-chart-select"></select>
+      </label>
+      <div class="r2-chart-wrap">
+        <svg id="r2-chart-svg" class="r2-chart-svg" role="img" aria-label="Projected option mark from today to expiry"></svg>
+      </div>
+      <p id="r2-chart-caption" class="algo-muted"></p>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="versions-heading">
+      <h2 id="versions-heading">Version history</h2>
+      <p class="algo-muted">One version per Melbourne day on which this page changed.</p>
+      <div class="algo-table-wrap">
+        <table class="algo-table">
+          <thead>
+            <tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">What changed</th></tr>
+          </thead>
+          <tbody id="pp-version-history"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="mcp-foot">
+      Paper tracking only · No orders ·
+      <a href="../PT-TV-Aero_rule1/">2% Risk Gate</a> ·
+      <a href="../PT-TV-Aero/">PT-TV-Aero</a> ·
+      <a href="../dashboard.html">Dashboard</a>
+    </footer>
+  </main>
+
+  <script src="../js/auth-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>window.StocksAeroAuth?.requireAuth("../index.html");</script>
+  <script src="../js/market-session.js"></script>
+  <script src="../js/nav.js" data-active="tradingview"></script>
+  <script src="../js/paper-pages.js"></script>
+  <script src="../js/pt-tv-aero-rule2.js"></script>
+</body>
+</html>

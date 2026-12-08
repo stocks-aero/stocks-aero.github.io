@@ -25,6 +25,11 @@
       "versions": [
         { "version": 1, "date": "2026-12-08", "summary": "First draft: 2% risk gate calculator, checklist, journal CSV copy for TradingView paper." }
       ]
+    },
+    "PT-TVAeroRule2": {
+      "versions": [
+        { "version": 1, "date": "2026-12-08", "summary": "First draft: theta decay tracker, BS Greeks, flags, localStorage positions, decay chart." }
+      ]
     }
   }
 }
