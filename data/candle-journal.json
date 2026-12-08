@@ -42,6 +42,37 @@
       ],
       "reading": "Monday was a clear down (bearish) day, and there's no special pattern on it, so the sellers are still in charge. Its last patterns were a bullish engulfing on 30 Nov that didn't last and a doji on 1 Dec, which shows indecision. Neither turned the chart around.",
       "source": "Chart Coach bot reply to Aung, 8 Dec 2026 12:46 PM AEDT (saved script Candlestick Patterns (Wheel Coach))"
+    },
+    {
+      "id": "2026-12-08-TSLA",
+      "session_date": "2026-12-08",
+      "logged_at_melbourne": "2026-12-09T09:05:00+11:00",
+      "symbol": "TSLA",
+      "timeframe": "1D",
+      "candle": "bullish",
+      "patterns": [],
+      "earlier_patterns": [
+        { "date": "2026-12-07", "pattern": "Hammer" },
+        { "date": "2026-11-24", "pattern": "Doji" },
+        { "date": "2026-11-17", "pattern": "Hammer" }
+      ],
+      "reading": "Tuesday 8 Dec was a small down day versus Monday's close: TSLA closed at US$364.70, down 0.93% from US$368.12. The candle itself was green, because it closed above its open of US$360.03. The body is medium-sized, with a long lower wick down to US$351.93 and a short upper wick up to US$366.54, so sellers pushed the price down during the day and buyers pulled it back. It is not a hammer, because the lower wick is longer than the body but not twice as long and the body is not small, and it is not a doji, engulfing, morning star or evening star. Monday's hammer is not clearly confirmed, because Tuesday closed below Monday's close even though the candle was green.",
+      "source": "Moomoo daily kline (unadjusted OHLC) for US session Tue 8 Dec 2026, read Wed 9 Dec 2026 ~9:00 AM AEDT"
+    },
+    {
+      "id": "2026-12-08-NVDA",
+      "session_date": "2026-12-08",
+      "logged_at_melbourne": "2026-12-09T09:05:00+11:00",
+      "symbol": "NVDA",
+      "timeframe": "1D",
+      "candle": "bearish",
+      "patterns": [],
+      "earlier_patterns": [
+        { "date": "2026-11-30", "pattern": "Bullish engulfing (failed: price kept falling afterwards)" },
+        { "date": "2026-12-01", "pattern": "Doji" }
+      ],
+      "reading": "Tuesday 8 Dec was a small down day: NVDA closed at US$129.86, down 0.77% from Monday's US$130.87, and the candle was red because it closed below its open of US$130.77. The body is small, and the upper wick up to US$132.93 is longer than the lower wick down to US$128.75. It does not match a doji, hammer, engulfing, morning star or evening star, so there is no named reversal pattern.",
+      "source": "Moomoo daily kline (unadjusted OHLC) for US session Tue 8 Dec 2026, read Wed 9 Dec 2026 ~9:00 AM AEDT"
     }
   ]
 }
