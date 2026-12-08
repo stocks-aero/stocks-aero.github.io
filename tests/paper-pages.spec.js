@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./fixtures.js";
 import { signIn } from "./helpers/auth.js";
 
 const PAPER_PAGES = [
@@ -29,6 +29,13 @@ const PAPER_PAGES = [
     heading: /TradingView paper training/i,
     pageKey: "PT-TVAero",
     navActive: "TradingView",
+  },
+  {
+    path: "/Visitors/",
+    title: /Visitors/,
+    heading: /privacy-friendly/i,
+    pageKey: null,
+    navActive: null,
   },
 ];
 
@@ -75,12 +82,15 @@ test.describe("Paper trading & Beginner Stock Learner pages", () => {
       await expect(subnav.getByRole("link", { name: "2% Risk Gate" })).toBeVisible();
       await expect(subnav.getByRole("link", { name: "Theta Tracker" })).toBeVisible();
       await expect(subnav.getByRole("link", { name: "Trade Journal" })).toBeVisible();
+      await expect(subnav.getByRole("link", { name: "Visitors", exact: true })).toBeVisible();
 
       expect(errors).toEqual([]);
     });
   }
 
-  for (const { path } of PAPER_PAGES) {
+  const VERSION_PAGES = PAPER_PAGES.filter((p) => p.pageKey);
+
+  for (const { path } of VERSION_PAGES) {
     test(`version badge loads from data/versions.json on ${path}`, async ({ page }) => {
       await signIn(page);
       await page.goto(path);
@@ -121,7 +131,7 @@ test.describe("Paper trading & Beginner Stock Learner pages", () => {
     });
   }
 
-  test("pill subnav links between the paper pages", async ({ page }) => {
+  test("pill subnav links between paper pages, PT-TV-Aero, and Visitors", async ({ page }) => {
     await signIn(page);
     await page.goto("/MoomooPaper/");
     await page
@@ -141,6 +151,12 @@ test.describe("Paper trading & Beginner Stock Learner pages", () => {
       .getByRole("link", { name: "PT-TV-Aero" })
       .click();
     await expect(page).toHaveURL(/PT-TV-Aero/);
+
+    await page
+      .getByRole("navigation", { name: "Paper trading and learning pages" })
+      .getByRole("link", { name: "Visitors", exact: true })
+      .click();
+    await expect(page).toHaveURL(/Visitors/);
   });
 
   test("dashboard paper hub links to PT-TV-Aero", async ({ page }) => {
