@@ -15,6 +15,11 @@
       "versions": [
         { "version": 1, "date": "2026-12-08", "summary": "First draft: candlestick primer, daily candle journal, personal notes, progress." }
       ]
+    },
+    "PT-TVAero": {
+      "versions": [
+        { "version": 1, "date": "2026-12-08", "summary": "First draft: paper coach pitch, six capability cards, manual vs coach comparison." }
+      ]
     }
   }
 }

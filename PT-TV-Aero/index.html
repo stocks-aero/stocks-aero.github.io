@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="PT-TV-Aero paper trading coach: wheel strategy on TradingView and simulated accounts — two-percent risk, theta tracking, trade journal, and calendar-aware checks. Paper only, never real money." />
+  <title>PT-TV-Aero — TradingView Paper Training — Stocks Aero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <script src="../js/theme.js"></script>
+
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/paper-pages.css" />
+
+  <script src="../js/auth-guard.js" data-login="../index.html"></script>
+</head>
+<body class="algo-page mcp-page" data-page-key="PT-TVAero">
+  <header class="dash-header" id="zone-header"></header>
+
+  <main class="dash-main algo-main">
+    <nav class="pp-subnav" aria-label="Paper trading and learning pages">
+      <a href="../MoomooPaper/">Moomoo Paper Trading</a>
+      <a href="../TradingViewPaper/">TradingView Paper Trading</a>
+      <a href="../BeginnerStockLearner/">Beginner Stock Learner</a>
+      <a href="../PT-TV-Aero/" aria-current="page">PT-TV-Aero</a>
+    </nav>
+
+    <section class="algo-hero" aria-labelledby="pp-heading">
+      <h1 id="pp-heading">PT-TV-Aero — TradingView paper training</h1>
+      <p class="algo-hero-lead">
+        A <strong>paper-trading coach</strong> for the wheel strategy: sell <strong>cash-secured puts</strong>, manage assignments,
+        then sell <strong>covered calls</strong> when you own shares. It is built for <strong>paper and simulated accounts only</strong> —
+        never real money. The coach enforces discipline, logs what happened, and keeps session and calendar context in view
+        while you practise on TradingView charts and linked sim brokers.
+      </p>
+      <p class="algo-hero-links">
+        Related: <a href="../TradingViewPaper/">TradingView Paper Trading</a> ·
+        <a href="../MoomooPaper/">Moomoo Paper Trading</a> ·
+        <a href="../BeginnerStockLearner/">Beginner Stock Learner</a>
+      </p>
+      <p class="pp-version-row">
+        <span class="pp-version-badge" id="pp-version-badge">Version 1</span>
+        <span id="pp-version-date">Updated Tue, 8 Dec 2026 (Melbourne)</span>
+      </p>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="features-heading">
+      <h2 id="features-heading">What the coach does for you</h2>
+      <p>
+        Each item below is something a manual trader might remember on a good day. The coach runs them every time,
+        so your paper journal stays consistent and comparable.
+      </p>
+      <div class="pp-candle-grid pp-feature-grid">
+        <article class="pp-candle-card">
+          <h3>1 · Two-percent risk before every order</h3>
+          <p>
+            No order goes in until max risk per position is within <strong>2% of the account</strong>.
+            On a <strong>$1M paper account</strong>, that is a <strong>$20,000</strong> cap per position — sized before you click send,
+            not argued about after the trade.
+          </p>
+        </article>
+        <article class="pp-candle-card">
+          <h3>2 · Theta decay on every open position</h3>
+          <p>
+            Time decay is tracked automatically on each open option leg, so you see how premium is eroding day by day
+            without rebuilding spreadsheets or forgetting short puts in a busy week.
+          </p>
+        </article>
+        <article class="pp-candle-card">
+          <h3>3 · A journal for each trade</h3>
+          <p>
+            Every trade is logged with <strong>entry</strong>, <strong>strike</strong>, <strong>premium</strong>, <strong>outcome</strong>,
+            and your <strong>emotional state</strong> at the time — the fields you need later to compare wheel cycles honestly.
+          </p>
+        </article>
+        <article class="pp-candle-card">
+          <h3>4 · Ten- and fifteen-percent checkpoints</h3>
+          <p>
+            You do not have to remember the lines: an <strong>alert at 10% below the put strike</strong> and a
+            <strong>stop at 15% below</strong> are flagged for you, matching the wheel risk rules used on the other paper pages.
+          </p>
+        </article>
+        <article class="pp-candle-card">
+          <h3>5 · Margin ratios and the trading calendar</h3>
+          <p>
+            Before sizing or rolling, the coach pulls <strong>margin ratios</strong> and the <strong>trading calendar</strong>
+            so you know how much room the sim account has and which sessions are actually open.
+          </p>
+        </article>
+        <article class="pp-candle-card">
+          <h3>6 · No trading into holidays or liquidity holes</h3>
+          <p>
+            Session quirks are surfaced so you are not surprised by early closes or full closures — for example
+            <strong>US and ASX early close 24 Dec</strong>, both closed <strong>25 Dec</strong>, <strong>ASX closed 28 Dec</strong>,
+            and <strong>ASX early close 31 Dec 2026</strong>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="compare-heading">
+      <h2 id="compare-heading">Manual trader vs coach</h2>
+      <p>
+        On any single session you might enforce the 2% rule, watch theta, or note how you felt — and do it well.
+        The advantage compounds because <strong>the data you are collecting is clean and comparable</strong>:
+        the same checkpoints, the same journal fields, the same calendar checks on every paper trade.
+        That makes review honest and makes the wheel practice reproducible instead of a pile of one-off good days.
+      </p>
+      <ul class="algo-ul-warn">
+        <li>Paper and simulated accounts only. The coach must not route live-money orders.</li>
+        <li>This page describes the training product; it is not a performance claim or a live trading service.</li>
+      </ul>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="versions-heading">
+      <h2 id="versions-heading">Version history</h2>
+      <p class="algo-muted">One version per Melbourne day on which this page changed.</p>
+      <div class="algo-table-wrap">
+        <table class="algo-table">
+          <thead>
+            <tr><th scope="col">Version</th><th scope="col">Date</th><th scope="col">What changed</th></tr>
+          </thead>
+          <tbody id="pp-version-history">
+            <tr><td>Version 1</td><td>Tue, 8 Dec 2026</td><td>First draft: paper coach pitch, six capability cards, manual vs coach comparison.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="mcp-foot">
+      Paper training only · No live orders · No credentials on this page ·
+      <a href="../TradingViewMCP/">TradingView MCP</a> ·
+      <a href="../MoomooPaper/">Moomoo Paper Trading</a> ·
+      <a href="../TradingViewPaper/">TradingView Paper Trading</a> ·
+      <a href="../BeginnerStockLearner/">Beginner Stock Learner</a> ·
+      <a href="../dashboard.html">Dashboard</a>
+    </footer>
+  </main>
+
+  <script src="../js/auth-config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>window.StocksAeroAuth?.requireAuth("../index.html");</script>
+  <script src="../js/market-session.js"></script>
+  <script src="../js/nav.js" data-active="tradingview"></script>
+  <script src="../js/paper-pages.js"></script>
+</body>
+</html>

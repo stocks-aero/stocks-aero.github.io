@@ -23,6 +23,13 @@ const PAPER_PAGES = [
     pageKey: "BeginnerStockLearner",
     navActive: null,
   },
+  {
+    path: "/PT-TV-Aero/",
+    title: /PT-TV-Aero/,
+    heading: /TradingView paper training/i,
+    pageKey: "PT-TVAero",
+    navActive: "TradingView",
+  },
 ];
 
 test.describe("Paper trading & Beginner Stock Learner pages", () => {
@@ -62,6 +69,7 @@ test.describe("Paper trading & Beginner Stock Learner pages", () => {
       await expect(subnav.getByRole("link", { name: "Moomoo Paper Trading" })).toBeVisible();
       await expect(subnav.getByRole("link", { name: "TradingView Paper Trading" })).toBeVisible();
       await expect(subnav.getByRole("link", { name: "Beginner Stock Learner" })).toBeVisible();
+      await expect(subnav.getByRole("link", { name: "PT-TV-Aero" })).toBeVisible();
 
       expect(errors).toEqual([]);
     });
@@ -108,7 +116,7 @@ test.describe("Paper trading & Beginner Stock Learner pages", () => {
     });
   }
 
-  test("pill subnav links between the three pages", async ({ page }) => {
+  test("pill subnav links between the paper pages", async ({ page }) => {
     await signIn(page);
     await page.goto("/MoomooPaper/");
     await page
@@ -122,5 +130,22 @@ test.describe("Paper trading & Beginner Stock Learner pages", () => {
       .getByRole("link", { name: "Beginner Stock Learner" })
       .click();
     await expect(page).toHaveURL(/BeginnerStockLearner/);
+
+    await page
+      .getByRole("navigation", { name: "Paper trading and learning pages" })
+      .getByRole("link", { name: "PT-TV-Aero" })
+      .click();
+    await expect(page).toHaveURL(/PT-TV-Aero/);
+  });
+
+  test("dashboard paper hub links to PT-TV-Aero", async ({ page }) => {
+    await signIn(page);
+    await page.goto("/dashboard.html");
+    await page
+      .getByRole("navigation", { name: "Paper trading and learning pages" })
+      .getByRole("link", { name: "PT-TV-Aero" })
+      .click();
+    await expect(page).toHaveURL(/PT-TV-Aero/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(/paper training/i);
   });
 });

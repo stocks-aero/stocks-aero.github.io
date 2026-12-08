@@ -1,5 +1,5 @@
 /**
- * Shared behaviour for /MoomooPaper/, /TradingViewPaper/ and /BeginnerStockLearner/.
+ * Shared behaviour for /MoomooPaper/, /TradingViewPaper/, /BeginnerStockLearner/, and /PT-TV-Aero/.
  * - Version badge + version history from ../data/versions.json
  * - Daily candle journal from ../data/candle-journal.json (Beginner page)
  * - Personal notes saved in this browser's localStorage (Beginner page)

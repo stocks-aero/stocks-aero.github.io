@@ -1,7 +1,7 @@
 /* Paper trading + Beginner Stock Learner pages (Stocks Aero).
    Uses the site's CSS variables so dark and light themes both work. */
 
-/* Page switcher between the three learning pages */
+/* Page switcher between paper trading and learning pages */
 .pp-subnav {
   display: flex;
   flex-wrap: wrap;
