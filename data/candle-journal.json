@@ -1,0 +1,47 @@
+{
+  "description": "Daily candle journal for the Beginner Stock Learner page. Plain-English candle readings for TSLA and NVDA daily charts from the Chart Coach bot (3.2 Money · Chart Coach (TradingView)). A daily job appends new entries; never overwrite or invent readings.",
+  "entry_schema": {
+    "id": "unique string, e.g. 2026-12-07-TSLA",
+    "session_date": "US trading day the candle belongs to (YYYY-MM-DD)",
+    "logged_at_melbourne": "when the reading was written, Melbourne time, ISO 8601 with offset",
+    "symbol": "TSLA or NVDA",
+    "timeframe": "1D",
+    "candle": "bullish | bearish | neutral",
+    "patterns": ["named patterns found, e.g. Hammer, Doji"],
+    "earlier_patterns": [{ "date": "YYYY-MM-DD", "pattern": "name" }],
+    "reading": "plain-English reading, one or two sentences",
+    "source": "where the reading came from"
+  },
+  "entries": [
+    {
+      "id": "2026-12-07-TSLA",
+      "session_date": "2026-12-07",
+      "logged_at_melbourne": "2026-12-08T12:46:05+11:00",
+      "symbol": "TSLA",
+      "timeframe": "1D",
+      "candle": "bearish",
+      "patterns": ["Hammer"],
+      "earlier_patterns": [
+        { "date": "2026-11-24", "pattern": "Doji" },
+        { "date": "2026-11-17", "pattern": "Hammer" }
+      ],
+      "reading": "Monday was a big down day, but the candle made a hammer. The price dropped hard during the day, then buyers pushed it back up near the top, which leaves a long tail underneath. That's an early hint the selling might be running out, but wait for an up candle the next day to confirm it.",
+      "source": "Chart Coach bot reply to Aung, 8 Dec 2026 12:46 PM AEDT (saved script Candlestick Patterns (Wheel Coach))"
+    },
+    {
+      "id": "2026-12-07-NVDA",
+      "session_date": "2026-12-07",
+      "logged_at_melbourne": "2026-12-08T12:46:05+11:00",
+      "symbol": "NVDA",
+      "timeframe": "1D",
+      "candle": "bearish",
+      "patterns": [],
+      "earlier_patterns": [
+        { "date": "2026-11-30", "pattern": "Bullish engulfing (failed: price kept falling afterwards)" },
+        { "date": "2026-12-01", "pattern": "Doji" }
+      ],
+      "reading": "Monday was a clear down (bearish) day, and there's no special pattern on it, so the sellers are still in charge. Its last patterns were a bullish engulfing on 30 Nov that didn't last and a doji on 1 Dec, which shows indecision. Neither turned the chart around.",
+      "source": "Chart Coach bot reply to Aung, 8 Dec 2026 12:46 PM AEDT (saved script Candlestick Patterns (Wheel Coach))"
+    }
+  ]
+}

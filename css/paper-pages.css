@@ -1,0 +1,349 @@
+/* Paper trading + Beginner Stock Learner pages (Stocks Aero).
+   Uses the site's CSS variables so dark and light themes both work. */
+
+/* Page switcher between the three learning pages */
+.pp-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+}
+.pp-subnav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+.pp-subnav a:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.pp-subnav a[aria-current="page"] {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--bg-elevated);
+}
+
+/* Version badge in the hero */
+.pp-version-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.6rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.pp-version-badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+/* Status pills inside tables */
+.pp-pill {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.pp-pill-fired {
+  color: var(--negative);
+  border-color: var(--negative);
+}
+.pp-pill-waiting {
+  color: var(--text-muted);
+}
+.pp-pill-proposed {
+  color: var(--warning);
+  border-color: var(--warning);
+}
+.pp-pill-bull {
+  color: var(--positive);
+  border-color: var(--positive);
+}
+.pp-pill-bear {
+  color: var(--negative);
+  border-color: var(--negative);
+}
+.pp-pill-neutral {
+  color: var(--text-muted);
+}
+.pp-num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Step list for the wheel */
+.pp-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.6rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pp-step;
+}
+.pp-steps li {
+  counter-increment: pp-step;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  padding: 0.6rem 0.75rem 0.6rem 2.2rem;
+  position: relative;
+  font-size: 0.85rem;
+}
+.pp-steps li::before {
+  content: counter(pp-step);
+  position: absolute;
+  left: 0.65rem;
+  top: 0.6rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Candlestick primer cards */
+.pp-candle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.6rem;
+}
+.pp-candle-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.pp-candle-card h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.pp-candle-card p {
+  margin: 0;
+  font-size: 0.85rem;
+}
+.pp-candle-svg {
+  display: block;
+  width: 100%;
+  height: 170px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.pp-candle-svg .c-up {
+  fill: var(--positive);
+  stroke: var(--positive);
+}
+.pp-candle-svg .c-down {
+  fill: var(--negative);
+  stroke: var(--negative);
+}
+.pp-candle-svg .c-doji {
+  stroke: var(--text-muted);
+}
+.pp-candle-svg .c-label {
+  fill: var(--text-muted);
+  font-size: 10px;
+  font-family: var(--font-sans);
+}
+.pp-candle-svg .c-guide {
+  stroke: var(--border);
+  stroke-dasharray: 3 3;
+}
+
+/* Candle journal */
+.pp-journal-day {
+  border-top: 1px solid var(--border);
+  padding: 0.8rem 0;
+}
+.pp-journal-day:first-child {
+  border-top: none;
+}
+.pp-journal-date {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin: 0 0 0.5rem;
+}
+.pp-journal-reads {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.75rem;
+}
+.pp-read {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  padding: 0.65rem 0.8rem;
+  font-size: 0.86rem;
+}
+.pp-read-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.35rem;
+}
+.pp-read-symbol {
+  font-weight: 700;
+}
+.pp-read p {
+  margin: 0;
+}
+.pp-read-earlier {
+  margin-top: 0.4rem !important;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Personal notes */
+.pp-notes-form {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.6rem 0 1rem;
+}
+.pp-notes-form label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+.pp-notes-form input[type="date"],
+.pp-notes-form textarea,
+.pp-pattern-picks {
+  width: 100%;
+}
+.pp-notes-form input[type="date"],
+.pp-notes-form textarea {
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.45rem 0.6rem;
+}
+.pp-notes-form textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+}
+.pp-pattern-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.pp-pattern-picks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-panel);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+.pp-pattern-picks input {
+  margin: 0;
+}
+.pp-notes-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.pp-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+.pp-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.pp-notes-status {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.pp-progress-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.6rem;
+  margin: 0.6rem 0;
+}
+.pp-progress-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  padding: 0.6rem 0.75rem;
+}
+.pp-progress-card .pp-progress-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.pp-progress-card .pp-progress-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.pp-notes-list {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+}
+.pp-notes-list li {
+  border-top: 1px solid var(--border);
+  padding: 0.55rem 0;
+  font-size: 0.86rem;
+}
+.pp-notes-list li:first-child {
+  border-top: none;
+}
+.pp-note-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+.pp-note-delete {
+  background: none;
+  border: none;
+  color: var(--negative);
+  cursor: pointer;
+  font-size: 0.78rem;
+  padding: 0;
+  margin-left: 0.5rem;
+}
