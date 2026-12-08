@@ -33,9 +33,10 @@
         Paper money only. No order is placed until Aung confirms the account and the trade in chat.
       </p>
       <p class="algo-hero-links">
-        Snapshot: <span class="tabular-nums">Tue 8 Dec 2026, ~12:45 PM AEDT</span> (Melbourne) · US market closed;
-        last US session Mon 7 Dec · next US open Wed 9 Dec, 1:30 AM AEDT
+        Snapshot: <span class="tabular-nums" id="pp-data-as-of">…</span>
+        <span id="pp-data-as-of-context"></span>
       </p>
+      <p class="pp-last-refreshed algo-muted" id="pp-last-refreshed" aria-live="polite"></p>
       <p class="pp-version-row">
         <span class="pp-version-badge" id="pp-version-badge">Version 1</span>
         <span id="pp-version-date">Updated Tue, 8 Dec 2026 (Melbourne)</span>
@@ -57,32 +58,7 @@
               <th scope="col">Checked</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td><strong>US paper</strong> <code>563517</code><br />US Margin Account [Paper Trading], market 100</td>
-              <td class="pp-num">1,000,000</td>
-              <td class="pp-num">2,000,000</td>
-              <td>None</td>
-              <td>None today; no order history</td>
-              <td>Tue 8 Dec 2026, ~12:43 PM AEDT</td>
-            </tr>
-            <tr>
-              <td><strong>AU paper</strong> <code>563519</code><br />AU Stock Paper Trading, market 15</td>
-              <td class="pp-num">1,000,000</td>
-              <td class="pp-num">1,000,000</td>
-              <td>None</td>
-              <td>No order history (7 Dec)</td>
-              <td>Sat 5 Dec 2026, ~10:55 PM AEDT</td>
-            </tr>
-            <tr>
-              <td><strong>HK paper</strong> <code>563518</code></td>
-              <td class="pp-num">Not checked</td>
-              <td class="pp-num">Not checked</td>
-              <td>Not checked</td>
-              <td>Not checked</td>
-              <td>—</td>
-            </tr>
-          </tbody>
+          <tbody id="pp-moomoo-accounts"></tbody>
         </table>
       </div>
       <ul class="algo-ul-warn">
@@ -90,7 +66,7 @@
         <li>Realized and unrealized P&amp;L come back empty (null), not zero, because nothing has traded.</li>
         <li>The Moomoo API does not support ASX options, so CBA and BHP are watch-and-learn names only. The wheel runs on US stocks.</li>
       </ul>
-      <p class="algo-muted">Source: Moomoo MCP paper tools (<code>sim_trade_cash_info</code>, <code>sim_trade_position_list</code>, <code>sim_trade_order_list</code>, <code>sim_trade_history_order_list</code>), read-only.</p>
+      <p class="algo-muted" id="pp-moomoo-accounts-source"></p>
     </section>
 
     <!-- 2. Wheel strategy plan -->
@@ -125,16 +101,8 @@
     <!-- 3. TSLA and NVDA put proposals -->
     <section class="algo-section panel" aria-labelledby="puts-heading">
       <h2 id="puts-heading">3 · TSLA and NVDA cash-secured put proposals</h2>
-      <p class="algo-callout algo-callout--confirm">
-        <strong>Status: proposed, waiting for Aung's approval.</strong> On Tue 8 Dec at 12:38 PM AEDT, Aung chose cash-secured puts on
-        <strong>both TSLA and NVDA</strong> instead of the earlier AAPL $325 idea. The Paper Coach then proposed the two trades below.
-        Nothing has been placed.
-      </p>
-      <p>
-        Both stocks fell hard on Mon 7 Dec: TSLA closed at <strong>US$368.12 (−10.36%)</strong> and NVDA at
-        <strong>US$130.87 (−5.72%)</strong>. Stock prices are Monday 7 Dec US closes; option quotes are from the close,
-        updated Tue 8 Dec about 7:49–8:12 AM AEDT.
-      </p>
+      <div id="pp-put-status-mount"></div>
+      <p id="pp-put-market-context"></p>
       <div class="algo-table-wrap">
         <table class="algo-table">
           <thead>
@@ -151,35 +119,10 @@
               <th scope="col">Stop (15% below strike)</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td><strong>Sell 1 TSLA $330 put</strong><br /><code>US.TSLA270115P330000</code> <span class="pp-pill pp-pill-proposed">Proposed</span></td>
-              <td>Fri 15 Jan 2027 (38 days)</td>
-              <td class="pp-num">$9.05</td>
-              <td class="pp-num">$905</td>
-              <td class="pp-num">−0.23</td>
-              <td class="pp-num">51%</td>
-              <td class="pp-num">$33,000</td>
-              <td class="pp-num">$320.95</td>
-              <td class="pp-num">~$4.53</td>
-              <td class="pp-num">$280.50</td>
-            </tr>
-            <tr>
-              <td><strong>Sell 1 NVDA $115 put</strong><br /><code>US.NVDA270115P115000</code> <span class="pp-pill pp-pill-proposed">Proposed</span></td>
-              <td>Fri 15 Jan 2027 (38 days)</td>
-              <td class="pp-num">$4.90</td>
-              <td class="pp-num">$490</td>
-              <td class="pp-num">−0.25</td>
-              <td class="pp-num">69%</td>
-              <td class="pp-num">$11,500</td>
-              <td class="pp-num">$110.10</td>
-              <td class="pp-num">~$2.45</td>
-              <td class="pp-num">$97.75</td>
-            </tr>
-          </tbody>
+          <tbody id="pp-put-proposals"></tbody>
         </table>
       </div>
-      <p><strong>Both together:</strong> premium $1,395 · cash needed $44,500 (4.45% of the $1M cash) · combined risk at the 15% stops ≈ $5,280 (about 26% of the $20,000 2% cap).</p>
+      <p id="pp-put-combined"></p>
       <h3>Safer alternatives (more conservative)</h3>
       <div class="algo-table-wrap">
         <table class="algo-table">
@@ -193,40 +136,18 @@
               <th scope="col">Breakeven</th>
             </tr>
           </thead>
-          <tbody>
-            <tr><td>TSLA $320 put, 15 Jan 2027</td><td class="pp-num">7.20</td><td class="pp-num">−0.19</td><td class="pp-num">$720</td><td class="pp-num">$32,000</td><td class="pp-num">$312.80</td></tr>
-            <tr><td>NVDA $110 put, 15 Jan 2027</td><td class="pp-num">3.68</td><td class="pp-num">−0.20</td><td class="pp-num">$368</td><td class="pp-num">$11,000</td><td class="pp-num">$106.33</td></tr>
-          </tbody>
+          <tbody id="pp-put-alternatives"></tbody>
         </table>
       </div>
       <h3>Things to know</h3>
-      <ul class="algo-ul-warn">
-        <li><strong>TSLA and NVDA move together:</strong> both are high-beta tech stocks and both fell on Monday, so count the risk as one combined amount.</li>
-        <li><strong>Wide TSLA spread:</strong> the TSLA $330 put bid/ask was 8.75 / 9.35, so a fill at $9.05 is not guaranteed. Re-check the mid after the open (Wed 9 Dec, 1:30 AM AEDT).</li>
-        <li><strong>Earnings:</strong> TSLA's and NVDA's next reports are likely after 15 Jan 2027, based on last year's timing, but the dates are not confirmed.</li>
-        <li><strong>Order settings (ready, not sent):</strong> account <code>563517</code>, market 100, sell, limit, 1 contract, intraday only.</li>
-      </ul>
-      <p class="algo-muted">Sources: Paper Coach bot (3.3 Money · Paper Coach (Moomoo)) proposal, 8 Dec 2026 ~12:43 PM AEDT; Chart Coach bot (3.2 Money · Chart Coach (TradingView)) picks, 8 Dec 12:44 PM AEDT; Moomoo option snapshots for the 15 Jan 2027 puts (Mon 7 Dec close).</p>
+      <ul class="algo-ul-warn" id="pp-put-caveats"></ul>
+      <p class="algo-muted" id="pp-put-sources"></p>
     </section>
 
     <!-- 4. Journal -->
     <section class="algo-section panel" aria-labelledby="journal-heading">
       <h2 id="journal-heading">4 · Trading journal status</h2>
-      <p>
-        The wheel journal is set up at <code>/workspace/wheel-journal/journal.csv</code> on the shared box, but it has
-        <strong>no trade rows yet</strong>, only its column headings. There are 0 logged trades, so there is no win rate,
-        average win/loss or profit factor to report yet.
-      </p>
-      <div class="algo-table-wrap">
-        <table class="algo-table">
-          <thead>
-            <tr><th scope="col">Journal columns</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><code>date, account_id, ticker, action, strike, expiry, contracts, premium, collateral, max_risk, delta, theta, iv, outcome, pnl, emotion, notes</code></td></tr>
-          </tbody>
-        </table>
-      </div>
+      <div id="pp-wheel-journal-mount"></div>
       <p class="algo-muted">The first row will be added when a paper put fills. Paper fills are usually kinder than real ones, so paper results tend to look better than live trading.</p>
     </section>
 

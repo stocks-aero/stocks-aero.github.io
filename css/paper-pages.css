@@ -347,3 +347,18 @@
   padding: 0;
   margin-left: 0.5rem;
 }
+
+.pp-last-refreshed {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+}
+
+.pp-data-unavailable {
+  margin: 0.5rem 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--negative) 12%, transparent);
+  color: var(--text);
+  font-size: 0.86rem;
+}

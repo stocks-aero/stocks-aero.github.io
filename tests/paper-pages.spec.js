@@ -108,6 +108,39 @@ test.describe("Paper trading & Beginner Stock Learner pages", () => {
     });
   }
 
+  test("Moomoo page loads sim accounts and proposals from JSON", async ({ page }) => {
+    await signIn(page);
+    await page.goto("/MoomooPaper/");
+    await expect(page.locator("#pp-data-as-of")).toContainText(/8 Dec 2026/, { timeout: 10000 });
+    await expect(page.locator("#pp-last-refreshed")).toContainText(/Last refreshed:/i);
+    await expect(page.locator("#pp-moomoo-accounts")).toContainText("563517");
+    await expect(page.locator("#pp-moomoo-accounts")).toContainText("1,000,000");
+    await expect(page.locator("#pp-put-proposals")).toContainText("TSLA $330");
+    await expect(page.locator("#pp-put-proposals")).toContainText("US.TSLA270115P330000");
+    await expect(page.locator("#pp-wheel-journal-mount")).toContainText(/0 logged trades/);
+  });
+
+  test("TradingView page loads alerts, screener, and next steps from JSON", async ({ page }) => {
+    await signIn(page);
+    await page.goto("/TradingViewPaper/");
+    await expect(page.locator("#pp-last-refreshed")).toContainText(/Last refreshed:/i);
+    await expect(page.locator("#pp-tv-alerts tr")).toHaveCount(6);
+    await expect(page.locator("#pp-tv-alerts")).toContainText("NVDA put strike 132");
+    await expect(page.locator("#pp-screener-top")).toContainText("SNDK");
+    await expect(page.locator("#pp-screener-run-date")).toContainText("5 Dec 2026");
+    await expect(page.locator("#pp-next-steps li")).toHaveCount(5);
+    await expect(page.locator("#pp-pine-status")).toContainText("Hammer, shooting star");
+  });
+
+  test("shows data unavailable when moomoo-paper.json fails to load", async ({ page }) => {
+    await signIn(page);
+    await page.route("**/data/moomoo-paper.json", (route) => route.abort());
+    await page.goto("/MoomooPaper/");
+    await expect(page.locator("#pp-data-as-of")).toHaveText("Data unavailable");
+    await expect(page.locator("#pp-moomoo-accounts")).toContainText(/Data unavailable/i);
+    await expect(page.locator("#pp-put-proposals")).toContainText(/Data unavailable/i);
+  });
+
   test("pill subnav links between the three pages", async ({ page }) => {
     await signIn(page);
     await page.goto("/MoomooPaper/");

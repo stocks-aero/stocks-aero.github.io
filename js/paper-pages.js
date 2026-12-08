@@ -1,6 +1,7 @@
 /**
  * Shared behaviour for /MoomooPaper/, /TradingViewPaper/ and /BeginnerStockLearner/.
  * - Version badge + version history from ../data/versions.json
+ * - Moomoo / TradingView paper dashboards from ../data/moomoo-paper.json and ../data/tradingview-paper.json
  * - Daily candle journal from ../data/candle-journal.json (Beginner page)
  * - Personal notes saved in this browser's localStorage (Beginner page)
  * Read-only data: pages never write to the JSON files.
@@ -28,6 +29,433 @@
     if (cls) n.className = cls;
     if (text != null) n.textContent = text;
     return n;
+  }
+
+  const DATA_UNAVAILABLE_MSG =
+    "Data unavailable — could not load this section. The daily refresh may not have run yet, or the JSON file is missing.";
+
+  function showUnavailable(mount, fileLabel) {
+    if (!mount) return;
+    const msg = DATA_UNAVAILABLE_MSG + (fileLabel ? " (" + fileLabel + ")" : "");
+    const tag = mount.tagName.toLowerCase();
+    mount.innerHTML = "";
+    if (tag === "tbody") {
+      const tr = document.createElement("tr");
+      const td = el("td", "pp-data-unavailable", msg);
+      td.colSpan = 12;
+      td.setAttribute("role", "status");
+      tr.appendChild(td);
+      mount.appendChild(tr);
+    } else if (tag === "ol" || tag === "ul") {
+      const li = el("li", "pp-data-unavailable", msg);
+      li.setAttribute("role", "status");
+      mount.appendChild(li);
+    } else {
+      const p = el("p", "pp-data-unavailable", msg);
+      p.setAttribute("role", "status");
+      mount.appendChild(p);
+    }
+  }
+
+  function setPageMeta(meta, failed) {
+    const asOf = document.getElementById("pp-data-as-of");
+    const asOfCtx = document.getElementById("pp-data-as-of-context");
+    const refreshed = document.getElementById("pp-last-refreshed");
+    if (failed) {
+      if (asOf) asOf.textContent = "Data unavailable";
+      if (asOfCtx) asOfCtx.textContent = "";
+      if (refreshed) refreshed.textContent = "Last refreshed: data unavailable";
+      return;
+    }
+    if (!meta) return;
+    if (asOf) asOf.textContent = meta.as_of_display || "—";
+    if (asOfCtx) asOfCtx.textContent = meta.as_of_context ? " " + meta.as_of_context : "";
+    if (refreshed) {
+      const when = meta.last_refreshed_display || meta.last_refreshed_iso || "—";
+      refreshed.textContent = "Last refreshed: " + when;
+    }
+  }
+
+  function tdNum(text) {
+    return el("td", "pp-num", text);
+  }
+
+  function proposalStatusPill(status) {
+    const span = document.createElement("span");
+    if (status === "proposed") {
+      span.className = "pp-pill pp-pill-proposed";
+      span.textContent = "Proposed";
+    } else if (status === "filled" || status === "active") {
+      span.className = "pp-pill pp-pill-waiting";
+      span.textContent = status;
+    } else {
+      span.className = "pp-pill";
+      span.textContent = status || "Unknown";
+    }
+    return span;
+  }
+
+  function alertStatusPill(status) {
+    const span = document.createElement("span");
+    if (status === "active_fired") {
+      span.className = "pp-pill pp-pill-fired";
+      span.textContent = "Active · fired";
+    } else {
+      span.className = "pp-pill pp-pill-waiting";
+      span.textContent = "Active · not fired";
+    }
+    return span;
+  }
+
+  function renderMoomooAccountRow(acct) {
+    const tr = document.createElement("tr");
+    const td0 = document.createElement("td");
+    const label = el("strong", null, acct.label);
+    td0.appendChild(label);
+    if (acct.account_id) {
+      td0.appendChild(document.createElement("br"));
+      const code = document.createElement("code");
+      code.textContent = acct.account_id;
+      td0.appendChild(code);
+    }
+    if (acct.description) {
+      td0.appendChild(document.createElement("br"));
+      td0.appendChild(document.createTextNode(acct.description));
+    }
+    tr.appendChild(td0);
+    tr.appendChild(tdNum(acct.cash_total_assets));
+    tr.appendChild(tdNum(acct.max_buying_power));
+    tr.appendChild(el("td", null, acct.positions));
+    tr.appendChild(el("td", null, acct.orders));
+    tr.appendChild(el("td", null, acct.checked_display));
+    return tr;
+  }
+
+  function renderMoomooPaper(data) {
+    const accountsBody = document.getElementById("pp-moomoo-accounts");
+    const accountsSource = document.getElementById("pp-moomoo-accounts-source");
+    const sim = data.sim_accounts || {};
+    if (accountsBody) {
+      accountsBody.innerHTML = "";
+      (sim.accounts || []).forEach((a) => accountsBody.appendChild(renderMoomooAccountRow(a)));
+    }
+    if (accountsSource && sim.source) {
+      accountsSource.textContent = "Source: " + sim.source;
+    }
+
+    const puts = data.put_proposals || {};
+    const statusMount = document.getElementById("pp-put-status-mount");
+    if (statusMount) {
+      statusMount.innerHTML = "";
+      const callout = el("p", "algo-callout algo-callout--confirm");
+      const strong = el("strong", null, puts.status_headline || "");
+      callout.appendChild(strong);
+      if (puts.status_detail) {
+        callout.appendChild(document.createTextNode(" " + puts.status_detail));
+      }
+      statusMount.appendChild(callout);
+    }
+    const marketCtx = document.getElementById("pp-put-market-context");
+    if (marketCtx) marketCtx.textContent = puts.market_context || "";
+
+    const propBody = document.getElementById("pp-put-proposals");
+    if (propBody) {
+      propBody.innerHTML = "";
+      (puts.proposals || []).forEach((p) => {
+        const tr = document.createElement("tr");
+        const td0 = document.createElement("td");
+        td0.appendChild(el("strong", null, p.title));
+        td0.appendChild(document.createElement("br"));
+        const code = document.createElement("code");
+        code.textContent = p.instrument_code || "";
+        td0.appendChild(code);
+        td0.appendChild(document.createTextNode(" "));
+        td0.appendChild(proposalStatusPill(p.status));
+        tr.appendChild(td0);
+        tr.appendChild(el("td", null, p.expiry_display));
+        tr.appendChild(tdNum(p.limit_mid));
+        tr.appendChild(tdNum(p.premium));
+        tr.appendChild(tdNum(p.delta));
+        tr.appendChild(tdNum(p.iv));
+        tr.appendChild(tdNum(p.cash_needed));
+        tr.appendChild(tdNum(p.breakeven));
+        tr.appendChild(tdNum(p.buy_back_50));
+        tr.appendChild(tdNum(p.stop_15_below_strike));
+        propBody.appendChild(tr);
+      });
+    }
+
+    const combined = document.getElementById("pp-put-combined");
+    if (combined && puts.combined_summary) {
+      combined.innerHTML = "";
+      const strong = el("strong", null, "Both together:");
+      combined.appendChild(strong);
+      const rest = puts.combined_summary.replace(/^Both together:\s*/i, "");
+      combined.appendChild(document.createTextNode(" " + rest));
+    }
+
+    const altBody = document.getElementById("pp-put-alternatives");
+    if (altBody) {
+      altBody.innerHTML = "";
+      (puts.alternatives || []).forEach((a) => {
+        const tr = document.createElement("tr");
+        tr.appendChild(el("td", null, a.contract));
+        tr.appendChild(tdNum(a.mid));
+        tr.appendChild(tdNum(a.delta));
+        tr.appendChild(tdNum(a.premium));
+        tr.appendChild(tdNum(a.cash_needed));
+        tr.appendChild(tdNum(a.breakeven));
+        altBody.appendChild(tr);
+      });
+    }
+
+    const caveats = document.getElementById("pp-put-caveats");
+    if (caveats) {
+      caveats.innerHTML = "";
+      (puts.caveats || []).forEach((c) => {
+        const li = document.createElement("li");
+        if (c && typeof c === "object" && c.lead) {
+          li.appendChild(el("strong", null, c.lead));
+          li.appendChild(document.createTextNode(" " + (c.text || "")));
+        } else {
+          li.textContent = typeof c === "string" ? c : "";
+        }
+        caveats.appendChild(li);
+      });
+    }
+
+    const sources = document.getElementById("pp-put-sources");
+    if (sources && puts.sources) sources.textContent = puts.sources;
+
+    const journalMount = document.getElementById("pp-wheel-journal-mount");
+    const journal = data.journal || {};
+    if (journalMount) {
+      journalMount.innerHTML = "";
+      const p = document.createElement("p");
+      const pathCode = document.createElement("code");
+      pathCode.textContent = journal.path || "";
+      p.appendChild(document.createTextNode("The wheel journal is set up at "));
+      p.appendChild(pathCode);
+      p.appendChild(document.createTextNode(" on the shared box, but it has "));
+      const strong = el("strong", null, "no trade rows yet");
+      p.appendChild(strong);
+      p.appendChild(
+        document.createTextNode(
+          ", only its column headings. There are " +
+            String(journal.trade_count != null ? journal.trade_count : 0) +
+            " logged trades, so there is no win rate, average win/loss or profit factor to report yet."
+        )
+      );
+      journalMount.appendChild(p);
+      const wrap = el("div", "algo-table-wrap");
+      const table = el("table", "algo-table");
+      const thead = document.createElement("thead");
+      const headRow = document.createElement("tr");
+      headRow.appendChild(el("th", null, "Journal columns"));
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+      const tbody = document.createElement("tbody");
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      const cols = document.createElement("code");
+      cols.textContent = journal.columns || "";
+      td.appendChild(cols);
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      journalMount.appendChild(wrap);
+    }
+  }
+
+  function failMoomooPaper() {
+    setPageMeta(null, true);
+    showUnavailable(document.getElementById("pp-moomoo-accounts"), "data/moomoo-paper.json");
+    showUnavailable(document.getElementById("pp-put-status-mount"), "data/moomoo-paper.json");
+    showUnavailable(document.getElementById("pp-put-proposals"), "data/moomoo-paper.json");
+    showUnavailable(document.getElementById("pp-put-alternatives"), "data/moomoo-paper.json");
+    showUnavailable(document.getElementById("pp-wheel-journal-mount"), "data/moomoo-paper.json");
+    const marketCtx = document.getElementById("pp-put-market-context");
+    if (marketCtx) marketCtx.textContent = "";
+    const combined = document.getElementById("pp-put-combined");
+    if (combined) combined.textContent = "";
+    const caveats = document.getElementById("pp-put-caveats");
+    if (caveats) caveats.innerHTML = "";
+    const sources = document.getElementById("pp-put-sources");
+    if (sources) sources.textContent = "";
+    const accountsSource = document.getElementById("pp-moomoo-accounts-source");
+    if (accountsSource) accountsSource.textContent = "";
+  }
+
+  async function loadMoomooPaper() {
+    if (!document.getElementById("pp-moomoo-accounts")) return;
+    try {
+      const res = await fetch("../data/moomoo-paper.json", { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      setPageMeta(data.meta, false);
+      renderMoomooPaper(data);
+    } catch (err) {
+      failMoomooPaper();
+    }
+  }
+
+  function renderTradingViewPaper(data) {
+    const alertsBody = document.getElementById("pp-tv-alerts");
+    const alerts = data.alerts || {};
+    if (alertsBody) {
+      alertsBody.innerHTML = "";
+      (alerts.items || []).forEach((a) => {
+        const tr = document.createElement("tr");
+        tr.appendChild(el("td", null, a.symbol));
+        tr.appendChild(el("td", null, a.name));
+        tr.appendChild(tdNum(String(a.strike)));
+        const tdStatus = document.createElement("td");
+        tdStatus.appendChild(alertStatusPill(a.status));
+        tr.appendChild(tdStatus);
+        tr.appendChild(el("td", null, a.fired_at_display));
+        tr.appendChild(el("td", null, a.expires_display));
+        tr.appendChild(el("td", null, a.why));
+        alertsBody.appendChild(tr);
+      });
+    }
+    const alertsSource = document.getElementById("pp-tv-alerts-source");
+    if (alertsSource && alerts.source) {
+      alertsSource.textContent = "Source: " + alerts.source;
+    }
+
+    const screener = data.screener || {};
+    const runDate = document.getElementById("pp-screener-run-date");
+    if (runDate) runDate.textContent = screener.run_display || "—";
+    const total = document.getElementById("pp-screener-total");
+    if (total) total.textContent = String(screener.total_count != null ? screener.total_count : "—");
+    const priceDate = document.getElementById("pp-screener-price-date");
+    if (priceDate) priceDate.textContent = screener.price_date_note || "—";
+    const topBody = document.getElementById("pp-screener-top");
+    if (topBody) {
+      topBody.innerHTML = "";
+      (screener.top || []).forEach((r) => {
+        const tr = document.createElement("tr");
+        tr.appendChild(el("td", null, r.symbol));
+        tr.appendChild(el("td", null, r.company));
+        tr.appendChild(tdNum(r.close_usd));
+        tr.appendChild(tdNum(r.day_change));
+        tr.appendChild(tdNum(r.rsi));
+        tr.appendChild(tdNum(r.cash_one_put));
+        topBody.appendChild(tr);
+      });
+    }
+    const foot = document.getElementById("pp-screener-footnote");
+    if (foot && screener.footnote) foot.textContent = screener.footnote;
+
+    const pine = data.pine_script || {};
+    const pineBody = document.getElementById("pp-pine-status");
+    if (pineBody) {
+      pineBody.innerHTML = "";
+      const rows = [
+        ["Saved in TradingView", pine.saved],
+        [
+          "Script ID",
+          (pine.script_id ? pine.script_id + ", " : "") + "version " + (pine.version || "") + " · " + (pine.pine_version || ""),
+        ],
+        ["Patterns", pine.patterns],
+        ["Markers", pine.markers],
+        ["Alert options", pine.alert_options],
+        ["Trend filter", pine.trend_filter],
+        ["On the chart?", pine.on_chart],
+      ];
+      rows.forEach(([label, value]) => {
+        const tr = document.createElement("tr");
+        const th = document.createElement("th");
+        th.scope = "row";
+        th.textContent = label;
+        tr.appendChild(th);
+        const td = document.createElement("td");
+        if (label === "Script ID" && pine.script_id) {
+          const code = document.createElement("code");
+          code.textContent = pine.script_id;
+          td.appendChild(code);
+          td.appendChild(document.createTextNode(", version " + pine.version + " · " + pine.pine_version));
+        } else {
+          td.textContent = value || "";
+        }
+        tr.appendChild(td);
+        pineBody.appendChild(tr);
+      });
+    }
+    const aaplHead = document.getElementById("pp-pine-aapl-heading");
+    if (aaplHead && pine.aapl_test_heading) aaplHead.textContent = pine.aapl_test_heading;
+    const aaplBody = document.getElementById("pp-pine-aapl-test");
+    if (aaplBody) {
+      aaplBody.innerHTML = "";
+      (pine.aapl_test_pairs || []).forEach((pair) => {
+        const tr = document.createElement("tr");
+        tr.appendChild(el("td", null, pair.date_left));
+        tr.appendChild(el("td", null, pair.pattern_left));
+        tr.appendChild(el("td", null, pair.date_right));
+        tr.appendChild(el("td", null, pair.pattern_right));
+        aaplBody.appendChild(tr);
+      });
+    }
+    const aaplNote = document.getElementById("pp-pine-aapl-note");
+    if (aaplNote) aaplNote.textContent = pine.aapl_test_note || "";
+    const symNotes = document.getElementById("pp-pine-symbol-notes");
+    if (symNotes) {
+      symNotes.innerHTML = "";
+      (pine.symbol_notes || []).forEach((n) => {
+        const li = document.createElement("li");
+        li.appendChild(el("strong", null, n.symbol + ":"));
+        li.appendChild(document.createTextNode(" " + n.text));
+        symNotes.appendChild(li);
+      });
+    }
+
+    const steps = document.getElementById("pp-next-steps");
+    if (steps) {
+      steps.innerHTML = "";
+      (data.next_steps || []).forEach((s) => {
+        const li = document.createElement("li");
+        if (s.emphasis) li.appendChild(el("strong", null, s.emphasis));
+        li.appendChild(document.createTextNode(" " + (s.text || "")));
+        steps.appendChild(li);
+      });
+    }
+  }
+
+  function failTradingViewPaper() {
+    setPageMeta(null, true);
+    showUnavailable(document.getElementById("pp-tv-alerts"), "data/tradingview-paper.json");
+    showUnavailable(document.getElementById("pp-screener-top"), "data/tradingview-paper.json");
+    showUnavailable(document.getElementById("pp-pine-status"), "data/tradingview-paper.json");
+    showUnavailable(document.getElementById("pp-pine-aapl-test"), "data/tradingview-paper.json");
+    showUnavailable(document.getElementById("pp-next-steps"), "data/tradingview-paper.json");
+    const alertsSource = document.getElementById("pp-tv-alerts-source");
+    if (alertsSource) alertsSource.textContent = "";
+    const foot = document.getElementById("pp-screener-footnote");
+    if (foot) foot.textContent = "";
+    const runDate = document.getElementById("pp-screener-run-date");
+    if (runDate) runDate.textContent = "—";
+    const total = document.getElementById("pp-screener-total");
+    if (total) total.textContent = "—";
+    const priceDate = document.getElementById("pp-screener-price-date");
+    if (priceDate) priceDate.textContent = "—";
+    const symNotes = document.getElementById("pp-pine-symbol-notes");
+    if (symNotes) symNotes.innerHTML = "";
+    const aaplNote = document.getElementById("pp-pine-aapl-note");
+    if (aaplNote) aaplNote.textContent = "";
+  }
+
+  async function loadTradingViewPaper() {
+    if (!document.getElementById("pp-tv-alerts")) return;
+    try {
+      const res = await fetch("../data/tradingview-paper.json", { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      setPageMeta(data.meta, false);
+      renderTradingViewPaper(data);
+    } catch (err) {
+      failTradingViewPaper();
+    }
   }
 
   /* ---------- Versions ---------- */
@@ -268,6 +696,8 @@
 
   async function init() {
     loadVersions();
+    await loadMoomooPaper();
+    await loadTradingViewPaper();
     const journal = await loadCandleJournal();
     setupNotes(journal);
   }

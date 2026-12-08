@@ -34,9 +34,10 @@
         Analysis and monitoring only. No orders were placed.
       </p>
       <p class="algo-hero-links">
-        Snapshot: <span class="tabular-nums">Tue 8 Dec 2026, ~12:45 PM AEDT</span> (Melbourne) ·
-        alerts checked by the Chart Coach at ~12:37 PM AEDT
+        Snapshot: <span class="tabular-nums" id="pp-data-as-of">…</span>
+        <span id="pp-data-as-of-context"></span>
       </p>
+      <p class="pp-last-refreshed algo-muted" id="pp-last-refreshed" aria-live="polite"></p>
       <p class="pp-version-row">
         <span class="pp-version-badge" id="pp-version-badge">Version 1</span>
         <span id="pp-version-date">Updated Tue, 8 Dec 2026 (Melbourne)</span>
@@ -63,62 +64,7 @@
               <th scope="col">Why this level</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>AAPL</td>
-              <td>AAPL put strike 325 (wheel)</td>
-              <td class="pp-num">325</td>
-              <td><span class="pp-pill pp-pill-waiting">Active · not fired</span></td>
-              <td>—</td>
-              <td>Tue 5 Jan 2027, 11:03 AM</td>
-              <td>Swing lows around 325 (~6% below Fri 4 Dec close US$345.87)</td>
-            </tr>
-            <tr>
-              <td>AAPL</td>
-              <td>AAPL put strike 310 (wheel)</td>
-              <td class="pp-num">310</td>
-              <td><span class="pp-pill pp-pill-waiting">Active · not fired</span></td>
-              <td>—</td>
-              <td>Tue 5 Jan 2027, 11:03 AM</td>
-              <td>Swing low 309.9, near the 200-day average at 307</td>
-            </tr>
-            <tr>
-              <td>NVDA</td>
-              <td>NVDA put strike 132 (wheel)</td>
-              <td class="pp-num">132</td>
-              <td><span class="pp-pill pp-pill-fired">Active · fired</span></td>
-              <td>Tue 8 Dec 2026, 3:11 AM</td>
-              <td>Tue 5 Jan 2027, 11:03 AM</td>
-              <td>The ~5% target below Fri 4 Dec close US$138.81</td>
-            </tr>
-            <tr>
-              <td>NVDA</td>
-              <td>NVDA put strike 125 (wheel)</td>
-              <td class="pp-num">125</td>
-              <td><span class="pp-pill pp-pill-waiting">Active · not fired</span></td>
-              <td>—</td>
-              <td>Wed 6 Jan 2027, 11:05 AM</td>
-              <td>Near the swing low at 124.5 (~10%)</td>
-            </tr>
-            <tr>
-              <td>TSLA</td>
-              <td>TSLA put strike 390 (wheel)</td>
-              <td class="pp-num">390</td>
-              <td><span class="pp-pill pp-pill-fired">Active · fired</span></td>
-              <td>Tue 8 Dec 2026, 1:30 AM (US open)</td>
-              <td>Wed 6 Jan 2027, 11:05 AM</td>
-              <td>Near the swing low at 389.9 (~5%)</td>
-            </tr>
-            <tr>
-              <td>TSLA</td>
-              <td>TSLA put strike 370 (wheel)</td>
-              <td class="pp-num">370</td>
-              <td><span class="pp-pill pp-pill-fired">Active · fired</span></td>
-              <td>Tue 8 Dec 2026, 7:52 AM</td>
-              <td>Wed 6 Jan 2027, 11:05 AM</td>
-              <td>Near the swing low at 368.6, just under the 50- and 200-day averages (~381–382)</td>
-            </tr>
-          </tbody>
+          <tbody id="pp-tv-alerts"></tbody>
         </table>
       </div>
       <ul class="algo-ul-warn">
@@ -126,16 +72,16 @@
         <li>No alerts are set for CBA or BHP (ASX). ASX options work differently from US options.</li>
         <li>After Monday's drop, TSLA closed at US$368.12, just below its 370 alert, and NVDA closed at US$130.87, between its 132 and 125 alerts.</li>
       </ul>
-      <p class="algo-muted">Source: TradingView MCP <code>mcp-tv-list-alerts</code>, read by the Chart Coach bot on Tue 8 Dec 2026 ~12:37 PM AEDT. Level reasons from the Chart Coach's 6–7 Dec messages.</p>
+      <p class="algo-muted" id="pp-tv-alerts-source"></p>
     </section>
 
     <!-- 2. Screener -->
     <section class="algo-section panel" aria-labelledby="screener-heading">
       <h2 id="screener-heading">2 · Screener results</h2>
-      <p>
-        This was a <strong>one-off run on Sat 5 Dec 2026 (10:53 PM AEDT)</strong>, not a saved live screen.
+      <p id="pp-screener-intro">
+        This was a <strong>one-off run on <span id="pp-screener-run-date">…</span></strong>, not a saved live screen.
         It looked for liquid S&amp;P 500 stocks (NYSE/NASDAQ) with a 10-day average volume of at least 5 million shares and RSI between 35 and 65.
-        It found <strong>143</strong> names. Prices are Friday 4 Dec 2026 US closes.
+        It found <strong id="pp-screener-total">…</strong> names. Prices are <span id="pp-screener-price-date">…</span>.
       </p>
       <div class="algo-table-wrap">
         <table class="algo-table">
@@ -149,24 +95,10 @@
               <th scope="col">Cash to cover one put</th>
             </tr>
           </thead>
-          <tbody>
-            <tr><td>SNDK</td><td>Sandisk</td><td class="pp-num">102.46</td><td class="pp-num">+1.33%</td><td class="pp-num">45.5</td><td class="pp-num">~US$10.2k</td></tr>
-            <tr><td>INTC</td><td>Intel</td><td class="pp-num">58.51</td><td class="pp-num">−7.22%</td><td class="pp-num">42.7</td><td class="pp-num">~US$5.9k</td></tr>
-            <tr><td>F</td><td>Ford Motor</td><td class="pp-num">11.98</td><td class="pp-num">+5.83%</td><td class="pp-num">50.3</td><td class="pp-num">~US$1.2k</td></tr>
-            <tr><td>AMZN</td><td>Amazon</td><td class="pp-num">254.52</td><td class="pp-num">−1.65%</td><td class="pp-num">48.0</td><td class="pp-num">~US$25k</td></tr>
-            <tr><td>AAPL</td><td>Apple</td><td class="pp-num">345.87</td><td class="pp-num">−0.28%</td><td class="pp-num">46.9</td><td class="pp-num">~US$34.6k</td></tr>
-            <tr><td>T</td><td>AT&amp;T</td><td class="pp-num">22.90</td><td class="pp-num">+0.04%</td><td class="pp-num">55.1</td><td class="pp-num">~US$2.3k</td></tr>
-            <tr><td>MU</td><td>Micron Technology</td><td class="pp-num">727.08</td><td class="pp-num">−4.47%</td><td class="pp-num">47.9</td><td class="pp-num">~US$73k</td></tr>
-            <tr><td>NFLX</td><td>Netflix</td><td class="pp-num">57.98</td><td class="pp-num">−3.01%</td><td class="pp-num">36.4</td><td class="pp-num">~US$5.8k</td></tr>
-            <tr><td>GOOGL</td><td>Alphabet</td><td class="pp-num">285.39</td><td class="pp-num">−2.17%</td><td class="pp-num">45.6</td><td class="pp-num">~US$29k</td></tr>
-            <tr><td>AMD</td><td>Advanced Micro Devices</td><td class="pp-num">451.14</td><td class="pp-num">−8.01%</td><td class="pp-num">45.6</td><td class="pp-num">~US$45k</td></tr>
-          </tbody>
+          <tbody id="pp-screener-top"></tbody>
         </table>
       </div>
-      <p class="algo-muted">
-        Top 10 by average volume, as saved in <code>screener-and-quotes-2026-12-05.json</code>. The cheapest liquid wheel candidates were
-        <strong>F, T, NFLX and INTC</strong>. NVDA (US$138.81, −7.81%, RSI 34.6) sat just below the RSI cutoff. "Liquid" here is based on stock volume and S&amp;P 500 membership; TradingView doesn't show market cap or options liquidity.
-      </p>
+      <p class="algo-muted" id="pp-screener-footnote"></p>
     </section>
 
     <!-- 3. Pine script -->
@@ -174,37 +106,19 @@
       <h2 id="pine-heading">3 · "Candlestick Patterns (Wheel Coach)" Pine script</h2>
       <div class="algo-table-wrap">
         <table class="algo-table">
-          <tbody>
-            <tr><th scope="row">Saved in TradingView</th><td>Yes, as a new script. Compiled with no errors; nothing was overwritten. Checked Tue 8 Dec 2026, 11:21 AM AEDT.</td></tr>
-            <tr><th scope="row">Script ID</th><td><code>USER;9e63a04ee41242e3acb8fd706f72a722</code>, version 1.0 · Pine v6, overlay indicator</td></tr>
-            <tr><th scope="row">Patterns</th><td>Hammer, shooting star, doji, bullish engulfing, bearish engulfing, morning star, evening star</td></tr>
-            <tr><th scope="row">Markers</th><td>Bullish patterns: green markers below the candle. Bearish: red markers above it. Doji: small grey circle.</td></tr>
-            <tr><th scope="row">Alert options</th><td>One per pattern (e.g. "Hammer Detected"), plus "Any Bullish Pattern" and "Any Bearish Pattern"</td></tr>
-            <tr><th scope="row">Trend filter</th><td>On by default: reversal patterns also need a short trend in the expected direction. Turn off with "Use trend filter".</td></tr>
-            <tr><th scope="row">On the chart?</th><td>Not yet added to a chart by Aung.</td></tr>
-          </tbody>
+          <tbody id="pp-pine-status"></tbody>
         </table>
       </div>
-      <h3>Test run on AAPL daily (last 60 trading days, US 14 Sep – 7 Dec 2026): 12 pattern bars</h3>
+      <h3 id="pp-pine-aapl-heading">Test run on AAPL daily</h3>
       <div class="algo-table-wrap">
         <table class="algo-table">
           <thead><tr><th scope="col">US trading day</th><th scope="col">Pattern</th><th scope="col">US trading day</th><th scope="col">Pattern</th></tr></thead>
-          <tbody>
-            <tr><td>Wed 16 Sep</td><td>Doji</td><td>Wed 7 Oct</td><td>Doji</td></tr>
-            <tr><td>Tue 22 Sep</td><td>Doji</td><td>Tue 20 Oct</td><td>Doji</td></tr>
-            <tr><td>Wed 23 Sep</td><td>Evening star</td><td>Mon 26 Oct</td><td>Doji</td></tr>
-            <tr><td>Fri 25 Sep</td><td>Morning star</td><td>Fri 30 Oct</td><td>Hammer</td></tr>
-            <tr><td>Thu 1 Oct</td><td>Doji</td><td>Fri 27 Nov</td><td>Doji</td></tr>
-            <tr><td>Mon 5 Oct</td><td>Doji</td><td>Tue 1 Dec</td><td>Doji</td></tr>
-          </tbody>
+          <tbody id="pp-pine-aapl-test"></tbody>
         </table>
       </div>
-      <p class="algo-muted">Shooting star, bullish engulfing and bearish engulfing did not appear on AAPL in this window. The latest bar, Mon 7 Dec, had no pattern.</p>
+      <p class="algo-muted" id="pp-pine-aapl-note"></p>
       <h3>On TSLA and NVDA daily (Mon 7 Dec close)</h3>
-      <ul class="algo-ol">
-        <li><strong>TSLA:</strong> hammer on Mon 7 Dec (low 357.70 bought back). Earlier: doji Tue 24 Nov, hammer Tue 17 Nov.</li>
-        <li><strong>NVDA:</strong> no pattern in the last four sessions. Earlier: bullish engulfing Mon 30 Nov (failed, price kept falling), doji Tue 1 Dec.</li>
-      </ul>
+      <ul class="algo-ol" id="pp-pine-symbol-notes"></ul>
       <h3>How to use it</h3>
       <ol class="algo-ol">
         <li><strong>Add to chart:</strong> open a chart → <strong>Indicators</strong> → <strong>My scripts</strong> → <strong>Candlestick Patterns (Wheel Coach)</strong>.</li>
@@ -215,13 +129,7 @@
     <!-- 4. Next steps -->
     <section class="algo-section panel" aria-labelledby="next-heading">
       <h2 id="next-heading">4 · Next steps</h2>
-      <ol class="algo-ol">
-        <li><strong>Pick the strikes:</strong> Chart Coach and Paper Coach both suggest the <strong>TSLA $330 put</strong> and <strong>NVDA $115 put</strong>, 15 Jan 2027 (safer: TSLA $320, NVDA $110). Waiting for Aung's choice.</li>
-        <li><strong>Re-check prices at the open:</strong> US opens Wed 9 Dec, 1:30 AM AEDT. Check the live bid/ask before any paper trade.</li>
-        <li><strong>Add the candlestick script</strong> to the TSLA and NVDA daily charts and look for reversal candles near the strike.</li>
-        <li><strong>Watch tonight's TSLA candle:</strong> an up close would confirm Monday's hammer; another down close would cancel it.</li>
-        <li><strong>Decide on CBA and BHP:</strong> set up alerts or stick with US names for now.</li>
-      </ol>
+      <ol class="algo-ol" id="pp-next-steps"></ol>
     </section>
 
     <!-- Version history -->

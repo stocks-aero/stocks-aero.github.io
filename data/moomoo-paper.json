@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "as_of_display": "Tue 8 Dec 2026, ~12:45 PM AEDT",
+    "as_of_context": "(Melbourne) · US market closed; last US session Mon 7 Dec · next US open Wed 9 Dec, 1:30 AM AEDT",
+    "last_refreshed_iso": "2026-12-08T12:45:00+11:00",
+    "last_refreshed_display": "Tue 8 Dec 2026, ~12:45 PM AEDT (Melbourne)"
+  },
+  "sim_accounts": {
+    "source": "Moomoo MCP paper tools (sim_trade_cash_info, sim_trade_position_list, sim_trade_order_list, sim_trade_history_order_list), read-only.",
+    "accounts": [
+      {
+        "label": "US paper",
+        "account_id": "563517",
+        "description": "US Margin Account [Paper Trading], market 100",
+        "cash_total_assets": "1,000,000",
+        "max_buying_power": "2,000,000",
+        "positions": "None",
+        "orders": "None today; no order history",
+        "checked_display": "Tue 8 Dec 2026, ~12:43 PM AEDT"
+      },
+      {
+        "label": "AU paper",
+        "account_id": "563519",
+        "description": "AU Stock Paper Trading, market 15",
+        "cash_total_assets": "1,000,000",
+        "max_buying_power": "1,000,000",
+        "positions": "None",
+        "orders": "No order history (7 Dec)",
+        "checked_display": "Sat 5 Dec 2026, ~10:55 PM AEDT"
+      },
+      {
+        "label": "HK paper",
+        "account_id": "563518",
+        "description": null,
+        "cash_total_assets": "Not checked",
+        "max_buying_power": "Not checked",
+        "positions": "Not checked",
+        "orders": "Not checked",
+        "checked_display": "—"
+      }
+    ]
+  },
+  "put_proposals": {
+    "status_headline": "Status: proposed, waiting for Aung's approval.",
+    "status_detail": "On Tue 8 Dec at 12:38 PM AEDT, Aung chose cash-secured puts on both TSLA and NVDA instead of the earlier AAPL $325 idea. The Paper Coach then proposed the two trades below. Nothing has been placed.",
+    "market_context": "Both stocks fell hard on Mon 7 Dec: TSLA closed at US$368.12 (−10.36%) and NVDA at US$130.87 (−5.72%). Stock prices are Monday 7 Dec US closes; option quotes are from the close, updated Tue 8 Dec about 7:49–8:12 AM AEDT.",
+    "proposals": [
+      {
+        "ticker": "TSLA",
+        "title": "Sell 1 TSLA $330 put",
+        "instrument_code": "US.TSLA270115P330000",
+        "strike": 330,
+        "expiry": "2027-01-15",
+        "expiry_display": "Fri 15 Jan 2027 (38 days)",
+        "limit_mid": "$9.05",
+        "premium": "$905",
+        "delta": "−0.23",
+        "iv": "51%",
+        "cash_needed": "$33,000",
+        "breakeven": "$320.95",
+        "buy_back_50": "~$4.53",
+        "stop_15_below_strike": "$280.50",
+        "status": "proposed"
+      },
+      {
+        "ticker": "NVDA",
+        "title": "Sell 1 NVDA $115 put",
+        "instrument_code": "US.NVDA270115P115000",
+        "strike": 115,
+        "expiry": "2027-01-15",
+        "expiry_display": "Fri 15 Jan 2027 (38 days)",
+        "limit_mid": "$4.90",
+        "premium": "$490",
+        "delta": "−0.25",
+        "iv": "69%",
+        "cash_needed": "$11,500",
+        "breakeven": "$110.10",
+        "buy_back_50": "~$2.45",
+        "stop_15_below_strike": "$97.75",
+        "status": "proposed"
+      }
+    ],
+    "combined_summary": "Both together: premium $1,395 · cash needed $44,500 (4.45% of the $1M cash) · combined risk at the 15% stops ≈ $5,280 (about 26% of the $20,000 2% cap).",
+    "alternatives": [
+      {
+        "contract": "TSLA $320 put, 15 Jan 2027",
+        "mid": "7.20",
+        "delta": "−0.19",
+        "premium": "$720",
+        "cash_needed": "$32,000",
+        "breakeven": "$312.80"
+      },
+      {
+        "contract": "NVDA $110 put, 15 Jan 2027",
+        "mid": "3.68",
+        "delta": "−0.20",
+        "premium": "$368",
+        "cash_needed": "$11,000",
+        "breakeven": "$106.33"
+      }
+    ],
+    "caveats": [
+      {
+        "lead": "TSLA and NVDA move together:",
+        "text": "both are high-beta tech stocks and both fell on Monday, so count the risk as one combined amount."
+      },
+      {
+        "lead": "Wide TSLA spread:",
+        "text": "the TSLA $330 put bid/ask was 8.75 / 9.35, so a fill at $9.05 is not guaranteed. Re-check the mid after the open (Wed 9 Dec, 1:30 AM AEDT)."
+      },
+      {
+        "lead": "Earnings:",
+        "text": "TSLA's and NVDA's next reports are likely after 15 Jan 2027, based on last year's timing, but the dates are not confirmed."
+      },
+      {
+        "lead": "Order settings (ready, not sent):",
+        "text": "account 563517, market 100, sell, limit, 1 contract, intraday only."
+      }
+    ],
+    "sources": "Sources: Paper Coach bot (3.3 Money · Paper Coach (Moomoo)) proposal, 8 Dec 2026 ~12:43 PM AEDT; Chart Coach bot (3.2 Money · Chart Coach (TradingView)) picks, 8 Dec 12:44 PM AEDT; Moomoo option snapshots for the 15 Jan 2027 puts (Mon 7 Dec close)."
+  },
+  "journal": {
+    "path": "/workspace/wheel-journal/journal.csv",
+    "summary": "The wheel journal is set up on the shared box, but it has no trade rows yet, only its column headings. There are 0 logged trades, so there is no win rate, average win/loss or profit factor to report yet.",
+    "trade_count": 0,
+    "columns": "date, account_id, ticker, action, strike, expiry, contracts, premium, collateral, max_risk, delta, theta, iv, outcome, pnl, emotion, notes"
+  }
+}

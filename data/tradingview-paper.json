@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "as_of_display": "Tue 8 Dec 2026, ~12:45 PM AEDT",
+    "as_of_context": "(Melbourne) · alerts checked by the Chart Coach at ~12:37 PM AEDT",
+    "last_refreshed_iso": "2026-12-08T12:45:00+11:00",
+    "last_refreshed_display": "Tue 8 Dec 2026, ~12:45 PM AEDT (Melbourne)"
+  },
+  "alerts": {
+    "source": "TradingView MCP mcp-tv-list-alerts, read by the Chart Coach bot on Tue 8 Dec 2026 ~12:37 PM AEDT. Level reasons from the Chart Coach's 6–7 Dec messages.",
+    "items": [
+      {
+        "symbol": "AAPL",
+        "name": "AAPL put strike 325 (wheel)",
+        "strike": 325,
+        "condition": "cross down",
+        "status": "active_not_fired",
+        "fired_at_display": "—",
+        "expires_display": "Tue 5 Jan 2027, 11:03 AM",
+        "why": "Swing lows around 325 (~6% below Fri 4 Dec close US$345.87)"
+      },
+      {
+        "symbol": "AAPL",
+        "name": "AAPL put strike 310 (wheel)",
+        "strike": 310,
+        "condition": "cross down",
+        "status": "active_not_fired",
+        "fired_at_display": "—",
+        "expires_display": "Tue 5 Jan 2027, 11:03 AM",
+        "why": "Swing low 309.9, near the 200-day average at 307"
+      },
+      {
+        "symbol": "NVDA",
+        "name": "NVDA put strike 132 (wheel)",
+        "strike": 132,
+        "condition": "cross down",
+        "status": "active_fired",
+        "fired_at_display": "Tue 8 Dec 2026, 3:11 AM",
+        "expires_display": "Tue 5 Jan 2027, 11:03 AM",
+        "why": "The ~5% target below Fri 4 Dec close US$138.81"
+      },
+      {
+        "symbol": "NVDA",
+        "name": "NVDA put strike 125 (wheel)",
+        "strike": 125,
+        "condition": "cross down",
+        "status": "active_not_fired",
+        "fired_at_display": "—",
+        "expires_display": "Wed 6 Jan 2027, 11:05 AM",
+        "why": "Near the swing low at 124.5 (~10%)"
+      },
+      {
+        "symbol": "TSLA",
+        "name": "TSLA put strike 390 (wheel)",
+        "strike": 390,
+        "condition": "cross down",
+        "status": "active_fired",
+        "fired_at_display": "Tue 8 Dec 2026, 1:30 AM (US open)",
+        "expires_display": "Wed 6 Jan 2027, 11:05 AM",
+        "why": "Near the swing low at 389.9 (~5%)"
+      },
+      {
+        "symbol": "TSLA",
+        "name": "TSLA put strike 370 (wheel)",
+        "strike": 370,
+        "condition": "cross down",
+        "status": "active_fired",
+        "fired_at_display": "Tue 8 Dec 2026, 7:52 AM",
+        "expires_display": "Wed 6 Jan 2027, 11:05 AM",
+        "why": "Near the swing low at 368.6, just under the 50- and 200-day averages (~381–382)"
+      }
+    ]
+  },
+  "screener": {
+    "run_display": "Sat 5 Dec 2026 (10:53 PM AEDT)",
+    "total_count": 143,
+    "price_date_note": "Friday 4 Dec 2026 US closes",
+    "top": [
+      { "symbol": "SNDK", "company": "Sandisk", "close_usd": "102.46", "day_change": "+1.33%", "rsi": "45.5", "cash_one_put": "~US$10.2k" },
+      { "symbol": "INTC", "company": "Intel", "close_usd": "58.51", "day_change": "−7.22%", "rsi": "42.7", "cash_one_put": "~US$5.9k" },
+      { "symbol": "F", "company": "Ford Motor", "close_usd": "11.98", "day_change": "+5.83%", "rsi": "50.3", "cash_one_put": "~US$1.2k" },
+      { "symbol": "AMZN", "company": "Amazon", "close_usd": "254.52", "day_change": "−1.65%", "rsi": "48.0", "cash_one_put": "~US$25k" },
+      { "symbol": "AAPL", "company": "Apple", "close_usd": "345.87", "day_change": "−0.28%", "rsi": "46.9", "cash_one_put": "~US$34.6k" },
+      { "symbol": "T", "company": "AT&T", "close_usd": "22.90", "day_change": "+0.04%", "rsi": "55.1", "cash_one_put": "~US$2.3k" },
+      { "symbol": "MU", "company": "Micron Technology", "close_usd": "727.08", "day_change": "−4.47%", "rsi": "47.9", "cash_one_put": "~US$73k" },
+      { "symbol": "NFLX", "company": "Netflix", "close_usd": "57.98", "day_change": "−3.01%", "rsi": "36.4", "cash_one_put": "~US$5.8k" },
+      { "symbol": "GOOGL", "company": "Alphabet", "close_usd": "285.39", "day_change": "−2.17%", "rsi": "45.6", "cash_one_put": "~US$29k" },
+      { "symbol": "AMD", "company": "Advanced Micro Devices", "close_usd": "451.14", "day_change": "−8.01%", "rsi": "45.6", "cash_one_put": "~US$45k" }
+    ],
+    "footnote": "Top 10 by average volume, as saved in screener-and-quotes-2026-12-05.json. The cheapest liquid wheel candidates were F, T, NFLX and INTC. NVDA (US$138.81, −7.81%, RSI 34.6) sat just below the RSI cutoff. \"Liquid\" here is based on stock volume and S&P 500 membership; TradingView doesn't show market cap or options liquidity."
+  },
+  "pine_script": {
+    "saved": "Yes, as a new script. Compiled with no errors; nothing was overwritten. Checked Tue 8 Dec 2026, 11:21 AM AEDT.",
+    "script_id": "USER;9e63a04ee41242e3acb8fd706f72a722",
+    "version": "1.0",
+    "pine_version": "Pine v6, overlay indicator",
+    "patterns": "Hammer, shooting star, doji, bullish engulfing, bearish engulfing, morning star, evening star",
+    "markers": "Bullish patterns: green markers below the candle. Bearish: red markers above it. Doji: small grey circle.",
+    "alert_options": "One per pattern (e.g. \"Hammer Detected\"), plus \"Any Bullish Pattern\" and \"Any Bearish Pattern\"",
+    "trend_filter": "On by default: reversal patterns also need a short trend in the expected direction. Turn off with \"Use trend filter\".",
+    "on_chart": "Not yet added to a chart by Aung.",
+    "aapl_test_heading": "Test run on AAPL daily (last 60 trading days, US 14 Sep – 7 Dec 2026): 12 pattern bars",
+    "aapl_test_pairs": [
+      { "date_left": "Wed 16 Sep", "pattern_left": "Doji", "date_right": "Wed 7 Oct", "pattern_right": "Doji" },
+      { "date_left": "Tue 22 Sep", "pattern_left": "Doji", "date_right": "Tue 20 Oct", "pattern_right": "Doji" },
+      { "date_left": "Wed 23 Sep", "pattern_left": "Evening star", "date_right": "Mon 26 Oct", "pattern_right": "Doji" },
+      { "date_left": "Fri 25 Sep", "pattern_left": "Morning star", "date_right": "Fri 30 Oct", "pattern_right": "Hammer" },
+      { "date_left": "Thu 1 Oct", "pattern_left": "Doji", "date_right": "Fri 27 Nov", "pattern_right": "Doji" },
+      { "date_left": "Mon 5 Oct", "pattern_left": "Doji", "date_right": "Tue 1 Dec", "pattern_right": "Doji" }
+    ],
+    "aapl_test_note": "Shooting star, bullish engulfing and bearish engulfing did not appear on AAPL in this window. The latest bar, Mon 7 Dec, had no pattern.",
+    "symbol_notes": [
+      { "symbol": "TSLA", "text": "hammer on Mon 7 Dec (low 357.70 bought back). Earlier: doji Tue 24 Nov, hammer Tue 17 Nov." },
+      { "symbol": "NVDA", "text": "no pattern in the last four sessions. Earlier: bullish engulfing Mon 30 Nov (failed, price kept falling), doji Tue 1 Dec." }
+    ]
+  },
+  "next_steps": [
+    {
+      "emphasis": "Pick the strikes:",
+      "text": "Chart Coach and Paper Coach both suggest the TSLA $330 put and NVDA $115 put, 15 Jan 2027 (safer: TSLA $320, NVDA $110). Waiting for Aung's choice."
+    },
+    {
+      "emphasis": "Re-check prices at the open:",
+      "text": "US opens Wed 9 Dec, 1:30 AM AEDT. Check the live bid/ask before any paper trade."
+    },
+    {
+      "emphasis": "Add the candlestick script",
+      "text": "to the TSLA and NVDA daily charts and look for reversal candles near the strike."
+    },
+    {
+      "emphasis": "Watch tonight's TSLA candle:",
+      "text": "an up close would confirm Monday's hammer; another down close would cancel it."
+    },
+    {
+      "emphasis": "Decide on CBA and BHP:",
+      "text": "set up alerts or stick with US names for now."
+    }
+  ]
+}
