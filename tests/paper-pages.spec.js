@@ -36,7 +36,9 @@ test.describe("Paper trading & Beginner Stock Learner pages", () => {
   for (const { path } of PAPER_PAGES) {
     test(`redirects unauthenticated visitors from ${path}`, async ({ page }) => {
       await page.goto(path, { waitUntil: "domcontentloaded" });
-      await expect(page).toHaveURL(/\/(index\.html)?$/);
+      const u = new URL(page.url());
+      expect(u.searchParams.get("return")).toBe(path);
+      expect(u.pathname.replace(/\/$/, "") === "" || /index\.html$/.test(u.pathname)).toBeTruthy();
     });
   }
 

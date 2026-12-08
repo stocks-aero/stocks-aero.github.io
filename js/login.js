@@ -7,8 +7,15 @@
   const submitBtn = document.getElementById("login-submit");
   const togglePw = document.getElementById("toggle-pw");
 
+  function afterLoginTarget() {
+    return (
+      window.StocksAeroAuth?.getPostLoginRedirect("dashboard.html") ||
+      "dashboard.html"
+    );
+  }
+
   if (window.StocksAeroAuth?.isAuthenticated()) {
-    window.location.replace("dashboard.html");
+    window.location.replace(afterLoginTarget());
     return;
   }
 
@@ -42,7 +49,7 @@
       const ok = await window.StocksAeroAuth.verifyCredentials(user, pass);
       if (ok) {
         window.StocksAeroAuth.setSession(rememberEl.checked, user);
-        window.location.replace("dashboard.html");
+        window.location.replace(afterLoginTarget());
       } else {
         showError("Invalid username or password.");
       }

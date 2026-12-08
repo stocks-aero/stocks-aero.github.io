@@ -19,7 +19,10 @@ test.describe("Stocks Aero dashboard", () => {
     });
 
     await page.goto("/dashboard.html");
-    await expect(page).toHaveURL(/\/(index\.html)?$/);
+    const loginReturn = decodeURIComponent(
+      new URL(page.url()).searchParams.get("return") || ""
+    );
+    expect(loginReturn).toMatch(/\/dashboard(\.html)?$/);
 
     await installLoginFixtureAuth(page);
     await page.goto("/index.html");

@@ -4,6 +4,72 @@
 (function (global) {
   const SESSION_KEY = "stocksAeroAuth";
   const AUTH_OK = "authenticated";
+  const RETURN_PARAM = "return";
+  const DEFAULT_POST_LOGIN = "dashboard.html";
+
+  /**
+   * Same-origin relative path only (pathname + search + hash). Rejects open redirects.
+   */
+  function sanitizeReturnPath(path) {
+    if (path == null || typeof path !== "string") return null;
+    let p = path.trim();
+    if (!p) return null;
+    try {
+      p = decodeURIComponent(p);
+    } catch {
+      return null;
+    }
+    if (!p.startsWith("/")) return null;
+    if (p.startsWith("//")) return null;
+    if (p.includes("://")) return null;
+    if (p.includes("\\")) return null;
+    if (/[\x00-\x1f\x7f]/.test(p)) return null;
+    return p;
+  }
+
+  function currentReturnPath() {
+    const loc = global.location;
+    return sanitizeReturnPath(loc.pathname + loc.search + loc.hash);
+  }
+
+  function loginLandingUrl(loginHref) {
+    const base = loginHref || "index.html";
+    let resolved;
+    try {
+      resolved = new URL(base, global.location.href);
+    } catch {
+      resolved = new URL("/index.html", global.location.origin);
+    }
+    // Site root keeps ?return= on static hosts that strip query from /index.html redirects.
+    if (/\/index\.html$/i.test(resolved.pathname)) {
+      return new URL("/", resolved.origin);
+    }
+    return resolved;
+  }
+
+  function buildLoginRedirect(loginHref, returnPath) {
+    const safe =
+      returnPath === undefined
+        ? currentReturnPath()
+        : sanitizeReturnPath(returnPath);
+    const target = loginLandingUrl(loginHref);
+    if (safe) {
+      target.searchParams.set(RETURN_PARAM, safe);
+    }
+    return target.pathname + target.search + target.hash;
+  }
+
+  function getPostLoginRedirect(fallback) {
+    const fb = fallback || DEFAULT_POST_LOGIN;
+    try {
+      const raw = new URLSearchParams(global.location.search).get(RETURN_PARAM);
+      if (raw == null || raw === "") return fb;
+      const safe = sanitizeReturnPath(raw);
+      return safe || fb;
+    } catch {
+      return fb;
+    }
+  }
 
   async function sha256Hex(text) {
     const buf = await global.crypto.subtle.digest(
@@ -94,7 +160,7 @@
 
   function requireAuth(redirectTo) {
     if (!isAuthenticated()) {
-      global.location.replace(redirectTo || "index.html");
+      global.location.replace(buildLoginRedirect(redirectTo || "index.html"));
       return false;
     }
     return true;
@@ -109,5 +175,10 @@
     isAuthenticated,
     getSessionUsername,
     requireAuth,
+    sanitizeReturnPath,
+    buildLoginRedirect,
+    getPostLoginRedirect,
+    RETURN_PARAM,
+    DEFAULT_POST_LOGIN,
   };
 })(window);
