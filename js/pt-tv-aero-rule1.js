@@ -5,7 +5,56 @@
   "use strict";
 
   const ACCOUNT_KEY = "stocksAeroRule1AccountUsd";
+  const USER_EDITED_KEY = "stocksAeroRule1UserEdited";
   const DEFAULT_ACCOUNT = 1000000;
+
+  const SAMPLES = {
+    pass: {
+      id: "pass",
+      label: "PASS — TSLA CSP (example)",
+      ticker: "TSLA",
+      strategy: "csp",
+      account: 1000000,
+      strike: 400,
+      credit: 8,
+      contracts: 1,
+      autoStop: true,
+      accountId: "TradingView Paper (example)",
+      emotion: "calm",
+      notes: "Example wheel CSP — illustration only.",
+    },
+    block: {
+      id: "block",
+      label: "BLOCK — NVDA CSP (example)",
+      ticker: "NVDA",
+      strategy: "csp",
+      account: 1000000,
+      strike: 170,
+      credit: 3.5,
+      contracts: 20,
+      autoStop: true,
+      accountId: "TradingView Paper (example)",
+      emotion: "anxious",
+      notes: "Example oversized size — illustration only.",
+    },
+    cc: {
+      id: "cc",
+      label: "PASS — NVDA covered call (example)",
+      ticker: "NVDA",
+      strategy: "cc",
+      account: 1000000,
+      entry: 175,
+      strike: 185,
+      credit: 2.5,
+      contracts: 2,
+      autoStop: true,
+      accountId: "TradingView Paper (example)",
+      emotion: "confident",
+      notes: "Example covered call on assigned shares — illustration only.",
+    },
+  };
+
+  let loadingSample = false;
 
   function $(id) {
     return document.getElementById(id);
@@ -71,6 +120,116 @@
 
   function todayIso() {
     return new Date().toLocaleDateString("en-CA", { timeZone: "Australia/Melbourne" });
+  }
+
+  function readUserEdited() {
+    try {
+      return global.localStorage.getItem(USER_EDITED_KEY) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function markUserEdited() {
+    try {
+      global.localStorage.setItem(USER_EDITED_KEY, "1");
+    } catch {
+      /* ignore */
+    }
+    setSampleBadge(false);
+  }
+
+  function clearUserEdited() {
+    try {
+      global.localStorage.removeItem(USER_EDITED_KEY);
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function setSampleBadge(show) {
+    const el = $("r1-sample-badge");
+    if (el) el.hidden = !show;
+  }
+
+  function sampleToInputs(s) {
+    const basis = s.strategy === "cc" ? s.entry : s.strike;
+    const stop = s.autoStop ? basis * 0.85 : s.stop;
+    return {
+      strategy: s.strategy,
+      strike: s.strike,
+      credit: s.credit,
+      contracts: s.contracts,
+      account: s.account,
+      entry: s.entry,
+      stop,
+      ticker: s.ticker,
+      expiry: s.expiry || "",
+      emotion: s.emotion || "",
+      notes: s.notes || "",
+      accountId: s.accountId || "",
+      currentPrice: NaN,
+      delta: "",
+      theta: "",
+      iv: "",
+      autoStop: s.autoStop !== false,
+    };
+  }
+
+  function applySampleToForm(sample) {
+    loadingSample = true;
+    $("r1-strategy").value = sample.strategy;
+    $("r1-ticker").value = sample.ticker;
+    $("r1-account").value = String(sample.account);
+    saveAccount(sample.account);
+    $("r1-strike").value = String(sample.strike);
+    $("r1-credit").value = String(sample.credit);
+    $("r1-contracts").value = String(sample.contracts);
+    $("r1-auto-stop").checked = sample.autoStop !== false;
+    if ($("r1-entry")) $("r1-entry").value = sample.entry != null ? String(sample.entry) : "";
+    $("r1-account-id").value = sample.accountId || "";
+    $("r1-emotion").value = sample.emotion || "";
+    $("r1-notes").value = sample.notes || "";
+    loadingSample = false;
+    render();
+  }
+
+  function clearForm() {
+    loadingSample = true;
+    $("r1-form")?.reset();
+    $("r1-account").value = String(readAccount());
+    $("r1-contracts").value = "1";
+    $("r1-auto-stop").checked = true;
+    loadingSample = false;
+    markUserEdited();
+    render();
+  }
+
+  function renderSampleTable() {
+    const body = $("r1-sample-scenarios-body");
+    if (!body) return;
+    body.innerHTML = "";
+    Object.values(SAMPLES).forEach((s) => {
+      const i = sampleToInputs(s);
+      const errs = validate(i);
+      if (errs.length) return;
+      const c = compute(i);
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${escapeHtml(s.label)}</td>
+        <td class="pp-num">${fmtUsd(c.totalRisk)}</td>
+        <td class="pp-num">${fmtPct(c.riskPct)}</td>
+        <td class="pp-num">${c.maxContracts}</td>
+        <td><span class="pp-pill ${c.pass ? "pp-pill-bull" : "pp-pill-fired"}">${c.pass ? "PASS" : "BLOCK"}</span></td>
+        <td><button type="button" class="pp-btn r1-load-sample" data-sample="${s.id}">Load</button></td>`;
+      body.appendChild(tr);
+    });
+  }
+
+  function escapeHtml(t) {
+    return String(t)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;");
   }
 
   function collectInputs() {
@@ -307,8 +466,14 @@
       account.addEventListener("input", render);
     }
 
-    form?.addEventListener("input", render);
-    form?.addEventListener("change", render);
+    form?.addEventListener("input", (ev) => {
+      if (!loadingSample) markUserEdited();
+      render();
+    });
+    form?.addEventListener("change", (ev) => {
+      if (!loadingSample) markUserEdited();
+      render();
+    });
 
     $("r1-auto-stop")?.addEventListener("change", render);
 
@@ -319,6 +484,30 @@
         const pass = !errors.length && compute(i).pass;
         updateApproval(pass);
       });
+    });
+
+    $("r1-load-pass")?.addEventListener("click", () => {
+      applySampleToForm(SAMPLES.pass);
+      setSampleBadge(true);
+    });
+    $("r1-load-block")?.addEventListener("click", () => {
+      applySampleToForm(SAMPLES.block);
+      setSampleBadge(true);
+    });
+    $("r1-load-cc")?.addEventListener("click", () => {
+      applySampleToForm(SAMPLES.cc);
+      setSampleBadge(true);
+    });
+    $("r1-clear")?.addEventListener("click", () => clearForm());
+
+    $("r1-sample-scenarios-body")?.addEventListener("click", (ev) => {
+      const btn = ev.target.closest(".r1-load-sample");
+      if (!btn) return;
+      const id = btn.dataset.sample;
+      if (SAMPLES[id]) {
+        applySampleToForm(SAMPLES[id]);
+        setSampleBadge(true);
+      }
     });
 
     $("r1-copy-journal")?.addEventListener("click", async () => {
@@ -347,7 +536,13 @@
       }
     });
 
-    render();
+    renderSampleTable();
+    if (!readUserEdited()) {
+      applySampleToForm(SAMPLES.pass);
+      setSampleBadge(true);
+    } else {
+      render();
+    }
   }
 
   if (document.readyState === "loading") {
@@ -355,4 +550,6 @@
   } else {
     bind();
   }
+
+  global.StocksAeroRule1 = { SAMPLES, sampleToInputs, validate, compute, clearUserEdited };
 })(window);

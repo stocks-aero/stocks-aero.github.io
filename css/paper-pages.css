@@ -482,6 +482,21 @@
   border-top: 1px solid var(--border);
   padding-top: 0.75rem;
 }
+.r1-sample-badge {
+  margin: 0 0 0.65rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: var(--radius);
+  border: 1px dashed var(--accent);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.r1-sample-badge[hidden] {
+  display: none !important;
+}
+.r1-sample-actions {
+  margin-bottom: 0.75rem;
+}
 
 /* PT-TV-Aero theta tracker (rule 2) */
 .r2-table {

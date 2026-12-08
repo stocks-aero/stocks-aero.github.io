@@ -47,6 +47,13 @@
 
     <section class="algo-section panel" aria-labelledby="form-heading">
       <h2 id="form-heading">Trade inputs</h2>
+      <p id="r1-sample-badge" class="r1-sample-badge" hidden>Sample data — edit any field to replace with your own trade.</p>
+      <div class="r2-io-row r1-sample-actions" role="group" aria-label="Example scenarios">
+        <button type="button" class="pp-btn" id="r1-load-pass">Load PASS sample</button>
+        <button type="button" class="pp-btn" id="r1-load-block">Load BLOCK sample</button>
+        <button type="button" class="pp-btn" id="r1-load-cc">Load covered call sample</button>
+        <button type="button" class="pp-btn" id="r1-clear">Clear</button>
+      </div>
       <form id="r1-form" class="r1-form" novalidate>
         <div class="r1-form-grid">
           <label class="r1-field">
@@ -123,6 +130,26 @@
         </div>
       </form>
       <div id="r1-errors" class="r1-errors" role="alert" hidden></div>
+    </section>
+
+    <section class="algo-section panel" aria-labelledby="samples-heading">
+      <h2 id="samples-heading">Sample scenarios (computed)</h2>
+      <p class="algo-muted">Illustration only — same math as the calculator above. Click Load to copy into the form.</p>
+      <div class="algo-table-wrap">
+        <table class="algo-table r2-table">
+          <thead>
+            <tr>
+              <th scope="col">Scenario</th>
+              <th scope="col">Total risk</th>
+              <th scope="col">% of account</th>
+              <th scope="col">Max contracts @ 2%</th>
+              <th scope="col">Verdict</th>
+              <th scope="col"></th>
+            </tr>
+          </thead>
+          <tbody id="r1-sample-scenarios-body"></tbody>
+        </table>
+      </div>
     </section>
 
     <section class="algo-section panel" aria-labelledby="results-heading">

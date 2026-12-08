@@ -2,14 +2,12 @@ import { test, expect } from "@playwright/test";
 import { signIn } from "./helpers/auth.js";
 
 const PATH = "/PT-TV-Aero_rule1/";
+const USER_EDITED_KEY = "stocksAeroRule1UserEdited";
 
-async function fillBasePass(page) {
-  await page.locator("#r1-account").fill("1000000");
-  await page.locator("#r1-ticker").fill("TSLA");
-  await page.locator("#r1-strike").fill("100");
-  await page.locator("#r1-credit").fill("2");
-  await page.locator("#r1-contracts").fill("1");
-  await page.locator("#r1-auto-stop").check();
+async function freshGate(page) {
+  await page.goto(PATH);
+  await page.evaluate((key) => localStorage.removeItem(key), USER_EDITED_KEY);
+  await page.reload();
 }
 
 test.describe("PT-TV-Aero 2% risk gate", () => {
@@ -19,54 +17,83 @@ test.describe("PT-TV-Aero 2% risk gate", () => {
     expect(u.searchParams.get("return")).toBe("/PT-TV-Aero_rule1/");
   });
 
-  test("shows PASS within 2% budget", async ({ page }) => {
+  test("prefills PASS sample on first visit with badge", async ({ page }) => {
     await signIn(page);
-    await page.goto(PATH);
-    await fillBasePass(page);
-    await expect(page.locator("#r1-verdict")).toBeVisible();
+    await freshGate(page);
+    await expect(page.locator("#r1-sample-badge")).toBeVisible();
+    await expect(page.locator("#r1-ticker")).toHaveValue("TSLA");
+    await expect(page.locator("#r1-strike")).toHaveValue("400");
     await expect(page.locator("#r1-verdict")).toHaveText("PASS");
-    await expect(page.locator("#r1-verdict")).toHaveClass(/r1-verdict-pass/);
-    await expect(page.locator("#r1-out-total-risk")).toContainText("1,300");
-    await expect(page.locator("#r1-errors")).toBeHidden();
+    await expect(page.locator("#r1-out-total-risk")).toContainText("5,200");
   });
 
-  test("shows BLOCK when risk exceeds 2% budget", async ({ page }) => {
+  test("sample badge hides after user edits a field", async ({ page }) => {
+    await signIn(page);
+    await freshGate(page);
+    await expect(page.locator("#r1-sample-badge")).toBeVisible();
+    await page.locator("#r1-ticker").fill("AAPL");
+    await expect(page.locator("#r1-sample-badge")).toBeHidden();
+  });
+
+  test("Load BLOCK sample shows BLOCK verdict", async ({ page }) => {
     await signIn(page);
     await page.goto(PATH);
-    await fillBasePass(page);
-    await page.locator("#r1-contracts").fill("20");
+    await page.getByRole("button", { name: "Load BLOCK sample" }).click();
     await expect(page.locator("#r1-verdict")).toHaveText("BLOCK");
-    await expect(page.locator("#r1-verdict")).toHaveClass(/r1-verdict-block/);
-    await expect(page.locator("#r1-verdict-detail")).toContainText(/at most 15 contract/);
+    await expect(page.locator("#r1-out-total-risk")).toContainText("44,000");
+    await expect(page.locator("#r1-verdict-detail")).toContainText(/at most 9 contract/);
   });
 
-  test("computes max contracts at 2%", async ({ page }) => {
+  test("Load covered call sample shows PASS", async ({ page }) => {
     await signIn(page);
     await page.goto(PATH);
-    await fillBasePass(page);
-    await expect(page.locator("#r1-out-max-contracts")).toHaveText("15");
-    await expect(page.locator("#r1-out-budget")).toContainText("20,000");
+    await page.getByRole("button", { name: "Load covered call sample" }).click();
+    await expect(page.locator("#r1-verdict")).toHaveText("PASS");
+    await expect(page.locator("#r1-ticker")).toHaveValue("NVDA");
+    await expect(page.locator("#r1-entry")).toHaveValue("175");
   });
 
-  test("hides verdict until inputs are valid", async ({ page }) => {
+  test("sample scenarios table lists computed verdicts", async ({ page }) => {
     await signIn(page);
     await page.goto(PATH);
+    const body = page.locator("#r1-sample-scenarios-body");
+    await expect(body.locator("tr")).toHaveCount(3);
+    await expect(body).toContainText("PASS");
+    await expect(body).toContainText("BLOCK");
+  });
+
+  test("Clear resets form and hides verdict until valid", async ({ page }) => {
+    await signIn(page);
+    await freshGate(page);
+    await page.getByRole("button", { name: "Clear" }).click();
     await expect(page.locator("#r1-verdict")).toBeHidden();
-    await page.locator("#r1-strike").fill("100");
-    await expect(page.locator("#r1-verdict")).toBeHidden();
-    await fillBasePass(page);
-    await expect(page.locator("#r1-verdict")).toBeVisible();
+    await page.locator("#r1-ticker").fill("TSLA");
+    await page.locator("#r1-strike").fill("400");
+    await page.locator("#r1-credit").fill("8");
+    await page.locator("#r1-contracts").fill("1");
+    await expect(page.locator("#r1-verdict")).toHaveText("PASS");
   });
 
   test("approval badge requires PASS and checklist", async ({ page }) => {
     await signIn(page);
     await page.goto(PATH);
-    await fillBasePass(page);
+    await page.getByRole("button", { name: "Load PASS sample" }).click();
     await expect(page.locator("#r1-approved-badge")).toBeHidden();
     await page.locator("#r1-chk-paper").check();
     await page.locator("#r1-chk-two").check();
     await page.locator("#r1-chk-holiday").check();
     await page.locator("#r1-chk-journal").check();
     await expect(page.locator("#r1-approved-badge")).toBeVisible();
+  });
+
+  test("copy journal line works with sample loaded", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await signIn(page);
+    await page.goto(PATH);
+    await page.getByRole("button", { name: "Load PASS sample" }).click();
+    await page.getByRole("button", { name: "Copy journal line" }).click();
+    const text = await page.evaluate(() => navigator.clipboard.readText());
+    expect(text).toContain("TSLA");
+    expect(text).toContain("sell_cash_secured_put");
   });
 });
