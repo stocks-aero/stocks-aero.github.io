@@ -116,13 +116,11 @@
     const badge = mount.querySelector("." + BADGE_CLASS);
     if (!badge) return;
     if (!result.ok) {
-      if (result.forbidden) {
-        badge.textContent = "👁 —";
-        badge.title = "Visitor counts are disabled in GoatCounter settings.";
-        badge.hidden = false;
-      } else {
-        badge.hidden = true;
-      }
+      badge.textContent = "👁 —";
+      badge.title = result.forbidden
+        ? "Visitor counts are disabled in GoatCounter settings."
+        : "Visitor count unavailable right now.";
+      badge.hidden = false;
       return;
     }
     badge.textContent = formatBadgeText(result);

@@ -47,7 +47,7 @@ test.describe("Visitor counter badge", () => {
     await expect(page.getByRole("heading", { level: 2, name: /Session Timeline/i })).toBeVisible({
       timeout: 10000,
     });
-    await expect(page.locator(".sa-visitor-badge")).toBeHidden();
+    await expect(page.locator(".sa-visitor-badge")).toContainText("—");
     expect(errors).toEqual([]);
   });
 
