@@ -1,20 +1,29 @@
 #!/usr/bin/env node
 /**
- * Inserts the GoatCounter count script immediately before </body> on every HTML page
+ * Inserts visitor-counter.js + GoatCounter count script before </body> on every HTML page
  * and regenerates data/tracked-pages.json for the Visitors page table.
  */
 import { readFileSync, writeFileSync, readdirSync, statSync } from "fs";
 import { join, dirname, relative } from "path";
 import { fileURLToPath } from "url";
-import { GOATCOUNTER_BODY_LINE, GOATCOUNTER_SCRIPT } from "./goatcounter-snippet.mjs";
+import {
+  GOATCOUNTER_BODY_LINE,
+  GOATCOUNTER_SCRIPT,
+  VISITOR_COUNTER_MARKER,
+  visitorCounterBodyLine,
+  visitorCounterScriptSrc,
+} from "./goatcounter-snippet.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const TRACKED_JSON = join(ROOT, "data/tracked-pages.json");
 
-const EXISTING_RE = new RegExp(
+const GOATCOUNTER_EXISTING_RE = new RegExp(
   `\\n  <script data-goatcounter="https://stocksaero\\.goatcounter\\.com/count" async src="//gc\\.zgo\\.at/count\\.js"><\\/script>\\n`,
   "g"
 );
+
+const VISITOR_COUNTER_RE =
+  /\n  <script src="[^"]*visitor-counter\.js" defer><\/script>\n/g;
 
 function walk(dir, acc = []) {
   for (const name of readdirSync(dir)) {
@@ -35,18 +44,41 @@ function htmlFileToSitePath(filePath) {
 
 function patch(filePath) {
   let html = readFileSync(filePath, "utf8");
-  html = html.replace(EXISTING_RE, "\n");
-  if (html.includes(GOATCOUNTER_SCRIPT)) {
-    writeFileSync(filePath, html);
-    return false;
+  let changed = false;
+
+  html = html.replace(GOATCOUNTER_EXISTING_RE, "\n");
+  html = html.replace(VISITOR_COUNTER_RE, "\n");
+
+  const counterLine = visitorCounterBodyLine(filePath, ROOT);
+  const hasGoat = html.includes(GOATCOUNTER_SCRIPT);
+  const hasVisitor = html.includes(VISITOR_COUNTER_MARKER);
+
+  if (html.includes("visitors-page.js") && hasVisitor) {
+    const visitorsPageRe =
+      /\n  <script src="([^"]*visitor-counter\.js)" defer><\/script>\n(?=\n  <script src="[^"]*visitors-page\.js")/;
+    if (!visitorsPageRe.test(html)) {
+      html = html.replace(
+        /\n  <script src="([^"]*visitors-page\.js)" defer><\/script>\n/,
+        `\n  <script src="${visitorCounterScriptSrc(filePath, ROOT)}" defer></script>\n  <script src="$1" defer></script>\n`
+      );
+      changed = true;
+    }
   }
-  if (!html.includes("</body>")) {
-    console.warn(`Skip (no </body>): ${relative(ROOT, filePath)}`);
-    return false;
+
+  if (!hasVisitor) {
+    if (hasGoat) {
+      html = html.replace(GOATCOUNTER_SCRIPT, counterLine + GOATCOUNTER_SCRIPT);
+    } else if (html.includes("</body>")) {
+      html = html.replace("</body>", `${counterLine}${GOATCOUNTER_BODY_LINE}</body>`);
+    }
+    changed = true;
+  } else if (!hasGoat && html.includes("</body>")) {
+    html = html.replace("</body>", `${GOATCOUNTER_BODY_LINE}</body>`);
+    changed = true;
   }
-  html = html.replace("</body>", `${GOATCOUNTER_BODY_LINE}</body>`);
+
   writeFileSync(filePath, html);
-  return true;
+  return changed;
 }
 
 function writeTrackedManifest(htmlFiles) {
@@ -66,4 +98,6 @@ for (const file of htmlFiles) {
   if (patch(file)) patched += 1;
 }
 writeTrackedManifest(htmlFiles);
-console.log(`GoatCounter: inserted on ${patched} HTML page(s), ${htmlFiles.length} total tracked paths.`);
+console.log(
+  `Tracking: updated ${patched} HTML page(s); ${htmlFiles.length} paths in tracked-pages.json.`
+);

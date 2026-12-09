@@ -6,6 +6,9 @@ import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { GOATCOUNTER_BODY_LINE } from "./goatcounter-snippet.mjs";
 
+const VISITOR_COUNTER_SUB = `  <script src="../../js/visitor-counter.js" defer></script>\n`;
+const VISITOR_COUNTER_ROOT = `  <script src="../js/visitor-counter.js" defer></script>\n`;
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
 const jsonPath = join(root, "SPACEXXX/spacexxx-tradingview.json");
@@ -202,7 +205,7 @@ const symbolPageShell = (id, slug) => `<!DOCTYPE html>
   <script src="../../js/spacexxx-data.js"></script>
   <script src="https://s3.tradingview.com/tv.js" async></script>
   <script src="../../js/spacexxx-symbol-app.js"></script>
-${GOATCOUNTER_BODY_LINE}</body>
+${VISITOR_COUNTER_SUB}${GOATCOUNTER_BODY_LINE}</body>
 </html>
 `;
 
@@ -288,7 +291,7 @@ const indexHtml = `<!DOCTYPE html>
   <script src="../js/spacexxx-data.js"></script>
   <script src="https://s3.tradingview.com/tv.js" async></script>
   <script src="../js/spacexxx-app.js"></script>
-${GOATCOUNTER_BODY_LINE}</body>
+${VISITOR_COUNTER_ROOT}${GOATCOUNTER_BODY_LINE}</body>
 </html>
 `;
 

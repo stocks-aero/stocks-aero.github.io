@@ -46,16 +46,33 @@
       </p>
     </section>
 
+    <p id="visitors-settings-note" class="visitors-settings-note" hidden>
+      Counts unavailable — enable <strong>Allow adding visitor counts on your website</strong> in GoatCounter settings.
+    </p>
+
     <section class="algo-section panel" aria-labelledby="vis-paths-heading">
-      <h2 id="vis-paths-heading">Tracked page paths</h2>
-      <p class="algo-muted">Each HTML page on this site includes the GoatCounter script and counts one view when loaded.</p>
+      <h2 id="vis-paths-heading">Unique visitors by page</h2>
+      <p class="algo-muted">
+        Each HTML page records one view via GoatCounter. Unique visitor counts are fetched from the public counter API
+        (cached up to a few hours).
+      </p>
+      <p class="visitors-site-total-row">
+        Site total (all pages): <strong id="visitors-site-total" class="tabular-nums">…</strong> unique visitors
+      </p>
       <div class="algo-table-wrap">
         <table class="algo-table visitors-paths-table">
           <thead>
-            <tr><th scope="col">Path</th></tr>
+            <tr>
+              <th scope="col">
+                <button type="button" class="visitors-sort-btn" data-sort="path" aria-sort="ascending">Path</button>
+              </th>
+              <th scope="col">
+                <button type="button" class="visitors-sort-btn" data-sort="count" aria-sort="none">Unique visitors</button>
+              </th>
+            </tr>
           </thead>
           <tbody id="visitors-paths-body">
-            <tr><td class="algo-muted">Loading…</td></tr>
+            <tr><td colspan="2" class="algo-muted">Loading…</td></tr>
           </tbody>
         </table>
       </div>
@@ -75,7 +92,8 @@
   <script>window.StocksAeroAuth?.requireAuth("../index.html");</script>
   <script src="../js/market-session.js"></script>
   <script src="../js/nav.js" data-active="dashboard"></script>
-  <script src="../js/visitors-page.js"></script>
+  <script src="../js/visitor-counter.js" defer></script>
+  <script src="../js/visitors-page.js" defer></script>
   <script data-goatcounter="https://stocksaero.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

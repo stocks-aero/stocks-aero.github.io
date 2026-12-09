@@ -10,6 +10,8 @@ import { dirname, join } from "path";
 import { fileURLToPath } from "url";
 import { GOATCOUNTER_BODY_LINE } from "./goatcounter-snippet.mjs";
 
+const VISITOR_COUNTER_LINE = `  <script src="../../../js/visitor-counter.js" defer></script>\n`;
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const DATA_PATH = join(ROOT, "GrokBots/bots-data.json");
@@ -348,7 +350,7 @@ function renderPage(bot, related) {
   <script>window.StocksAeroAuth?.requireAuth("../../../index.html");</script>
   <script src="../../../js/market-session.js"></script>
   <script src="../../../js/nav.js" data-active="grokbots"></script>
-${GOATCOUNTER_BODY_LINE}</body>
+${VISITOR_COUNTER_LINE}${GOATCOUNTER_BODY_LINE}</body>
 </html>
 `;
 }

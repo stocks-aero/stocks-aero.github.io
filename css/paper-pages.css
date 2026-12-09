@@ -604,3 +604,34 @@ a.pp-btn {
 .r3-bar-label {
   color: var(--text-muted);
 }
+
+.visitors-settings-note {
+  margin: 0 0 1rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-panel));
+  font-size: 0.88rem;
+}
+
+.visitors-site-total-row {
+  margin: 0 0 0.75rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.visitors-paths-table .visitors-sort-btn {
+  all: unset;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+}
+
+.visitors-paths-table .visitors-sort-btn:hover {
+  color: var(--accent);
+}
+
+.visitors-paths-table th {
+  white-space: nowrap;
+}

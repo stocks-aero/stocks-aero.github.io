@@ -7,6 +7,7 @@ const ROOT = process.cwd();
 const GOATCOUNTER_ATTR = 'data-goatcounter="https://stocksaero.goatcounter.com/count"';
 const GOATCOUNTER_SNIPPET =
   '<script data-goatcounter="https://stocksaero.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>';
+const VISITOR_COUNTER_MARKER = "visitor-counter.js";
 
 function walkHtml(dir, acc = []) {
   for (const name of readdirSync(dir)) {
@@ -24,6 +25,17 @@ test.describe("GoatCounter embed", () => {
     for (const file of walkHtml(ROOT)) {
       const html = readFileSync(file, "utf8");
       if (!html.includes(GOATCOUNTER_SNIPPET)) {
+        missing.push(relative(ROOT, file));
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  test("every HTML file loads visitor-counter.js", () => {
+    const missing = [];
+    for (const file of walkHtml(ROOT)) {
+      const html = readFileSync(file, "utf8");
+      if (!html.includes(VISITOR_COUNTER_MARKER)) {
         missing.push(relative(ROOT, file));
       }
     }
@@ -54,6 +66,15 @@ test.describe("Visitors page auth", () => {
   });
 
   test("renders tracked paths when authenticated", async ({ page }) => {
+    await page.route("**/stocksaero.goatcounter.com/counter/**", async (route) => {
+      const enc = route.request().url().split("/counter/")[1].replace(/\.json$/, "");
+      const path = decodeURIComponent(enc);
+      const count = path === "TOTAL" ? "99" : "3";
+      await route.fulfill({
+        contentType: "application/json",
+        body: JSON.stringify({ count, count_unique: count }),
+      });
+    });
     await signIn(page);
     await page.goto("/Visitors/");
     await expect(page).toHaveTitle(/Visitors/);
@@ -66,5 +87,7 @@ test.describe("Visitors page auth", () => {
     await expect(page.locator("#visitors-paths-body")).toContainText("/MoomooPaper/");
     await expect(page.locator("#visitors-paths-body")).toContainText("/Visitors/");
     await expect(page.locator("#visitors-paths-body")).toContainText("/PT-TV-Aero_rule1/");
+    await expect(page.locator("#visitors-site-total")).toHaveText("99");
+    await expect(page.locator(".vis-count-cell").first()).toBeVisible();
   });
 });
